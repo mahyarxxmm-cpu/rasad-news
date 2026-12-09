@@ -2,180 +2,95 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>رصد نیوز | آخرین اخبار</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#030d20;color:#f5f8ff;
- font-family:Tahoma,Arial,sans-serif;
-}
-header{
- padding:18px 15px;background:#061a3b;
- border-bottom:1px solid #087dff;
- display:flex;align-items:center;justify-content:space-between;
-}
+body{margin:0;background:#07111f;color:#f5f8ff;font-family:tahoma,Arial}
+header{background:#0d1c31;padding:18px 16px;border-bottom:1px solid #087dff}
 .logo{font-size:27px;font-weight:bold;color:#fff}
 .logo span{color:#08baff}
-header button{
- background:none;border:0;color:white;font-size:25px;
-}
-nav{
- display:flex;overflow-x:auto;gap:8px;padding:12px;
- background:#07152e;
-}
-nav button{
- flex-shrink:0;background:#102b50;color:white;
- border:1px solid #087dff;border-radius:20px;
- padding:10px 16px;font-size:14px;
-}
+.tagline{font-size:12px;color:#9eafc5;margin-top:7px}
+.search{margin:16px;padding:12px;border:1px solid #263b55;border-radius:12px;background:#101f34}
+.search input{width:100%;background:none;border:0;outline:none;color:white;font-size:15px}
+nav{display:flex;gap:9px;overflow-x:auto;padding:5px 15px 15px}
+nav button{white-space:nowrap;background:#142943;color:white;border:1px solid #294867;border-radius:20px;padding:10px 17px}
 nav button.active{background:#087dff}
-.container{padding:14px}
-.ad{
- display:block;text-decoration:none;text-align:center;
- padding:22px 10px;margin-bottom:20px;
- border:1px solid #08baff;border-radius:15px;
- background:linear-gradient(120deg,#06265a,#087dff,#061a3b);
- color:white;font-weight:bold;font-size:19px;
-}
-.ad small{display:block;margin-top:9px;font-size:13px}
-h2{font-size:19px;margin:20px 0 14px}
-.card{
- background:#081a36;border:1px solid #075fc4;
- border-radius:14px;margin-bottom:14px;overflow:hidden;
-}
-.card img{
- width:100%;height:175px;object-fit:cover;
- background:#102b50;
-}
-.card-content{padding:13px}
-.card h3{font-size:17px;line-height:1.9;margin:0 0 8px}
-.card p{font-size:13px;color:#c5d4e9;line-height:2}
-.meta{
- display:flex;justify-content:space-between;
- align-items:center;color:#9eb6d7;font-size:12px;
-}
-.actions{display:flex;align-items:center;gap:15px}
-.heart{
- background:none;border:0;color:white;font-size:24px;
- cursor:pointer;
-}
-.heart.saved{color:#ff3159}
-.read{
- background:#075fc4;color:white;border:0;
- padding:9px 14px;border-radius:8px;
-}
-.bottom{
- position:sticky;bottom:0;background:#06152e;
- display:flex;justify-content:space-around;
- padding:12px;border-top:1px solid #087dff;
-}
-.bottom button{
- background:none;border:0;color:white;font-size:14px;
-}
-.bottom button.active{color:#18baff}
-#favorites{display:none}
-.empty{text-align:center;color:#a9bdd9;padding:35px}
+h2{font-size:19px;margin:20px 16px}
+.news{margin:14px;background:#101f34;border:1px solid #263b55;border-radius:15px;overflow:hidden}
+.news img{width:100%;height:190px;object-fit:cover;background:#18395a}
+.content{padding:14px}
+.category{color:#08baff;font-size:12px}
+.title{font-size:18px;font-weight:bold;line-height:1.9;margin:9px 0}
+.description{font-size:13px;color:#b6c4d5;line-height:2}
+.date{font-size:11px;color:#8194aa;margin-top:12px}
+footer{text-align:center;color:#8094ac;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
 
 <header>
-<button aria-label="منو">☰</button>
-<div class="logo">رصد <span>نیوز</span></div>
-<button aria-label="جستجو" onclick="searchNews()">⌕</button>
+ <div class="logo">رصد <span>نیوز</span></div>
+ <div class="tagline">آخرین اخبار ایران و جهان</div>
 </header>
 
-<nav id="categories">
-<button class="active" onclick="filterNews('همه',this)">خانه</button>
-<button onclick="filterNews('سیاسی',this)">سیاسی</button>
-<button onclick="filterNews('اقتصادی',this)">اقتصادی</button>
-<button onclick="filterNews('ورزشی',this)">ورزشی</button>
-<button onclick="filterNews('فرهنگی',this)">فرهنگی</button>
-<button onclick="filterNews('بین‌الملل',this)">بین‌الملل</button>
-</nav>
-
-<main class="container">
-<a class="ad" href="tel:09331247460">
-تبلیغات در رصد نیوز
-<small>برای ثبت تبلیغات تماس بگیرید</small>
-</a>
-
-<section id="home">
-<h2>آخرین خبرها</h2>
-<div id="newsList"></div>
-</section>
-
-<section id="favorites">
-<h2>علاقه‌مندی‌های من</h2>
-<div id="favoriteList"></div>
-</section>
-</main>
-
-<div class="bottom">
-<button id="homeBtn" class="active" onclick="showPage('home')">⌂ خانه</button>
-<button id="favBtn" onclick="showPage('favorites')">♡ علاقه‌مندی‌ها</button>
+<div class="search">
+ <input id="search" placeholder="جست‌وجوی خبر..." oninput="filterNews()">
 </div>
 
+<nav>
+ <button class="active" onclick="choose(this,'همه')">همه اخبار</button>
+ <button onclick="choose(this,'سیاسی')">سیاسی</button>
+ <button onclick="choose(this,'اقتصادی')">اقتصادی</button>
+ <button onclick="choose(this,'ورزشی')">ورزشی</button>
+ <button onclick="choose(this,'فناوری')">فناوری</button>
+</nav>
+
+<h2>آخرین اخبار</h2>
+<div id="newsList"></div>
+
+<footer>
+رصد نیوز | رسانه خبری مستقل
+<br><br>
+تمام حقوق محفوظ است.
+</footer>
+
 <script>
-const news = [
- {id:1,title:"نمونه خبر سیاسی رصد نیوز",category:"سیاسی",desc:"این متن نمونه‌ای برای نمایش خلاصه خبر است. متن واقعی را مدیر سایت منتشر می‌کند.",date:"نمونه"},
- {id:2,title:"نمونه خبر اقتصادی",category:"اقتصادی",desc:"این قسمت خلاصه خبرهای اقتصادی را نمایش می‌دهد.",date:"نمونه"},
- {id:3,title:"نمونه خبر ورزشی",category:"ورزشی",desc:"در این قسمت اخبار ورزشی منتشر خواهند شد.",date:"نمونه"},
- {id:4,title:"نمونه خبر فرهنگی",category:"فرهنگی",desc:"خبرهای فرهنگی در این بخش نمایش داده می‌شوند.",date:"نمونه"},
- {id:5,title:"نمونه خبر بین‌الملل",category:"بین‌الملل",desc:"اخبار بین‌المللی در این قسمت قرار می‌گیرند.",date:"نمونه"}
+const news=[
+{cat:"فناوری",title:"تازه‌ترین اخبار دنیای فناوری",desc:"در این بخش تازه‌ترین رویدادهای دنیای فناوری و تکنولوژی منتشر می‌شود.",date:"نمونه خبر"},
+{cat:"اقتصادی",title:"تحولات اقتصادی در بازار",desc:"گزارش‌ها و تحلیل‌های اقتصادی را در رصد نیوز دنبال کنید.",date:"نمونه خبر"},
+{cat:"ورزشی",title:"جدیدترین اخبار ورزشی",desc:"آخرین رویدادها و اخبار دنیای ورزش در این بخش قرار می‌گیرد.",date:"نمونه خبر"},
+{cat:"سیاسی",title:"مهم‌ترین اخبار سیاسی",desc:"در این قسمت خبرهای سیاسی ایران و جهان منتشر خواهد شد.",date:"نمونه خبر"}
 ];
 
-let favorites=JSON.parse(localStorage.getItem("rasadFavorites")||"[]");
+let current="همه";
 
-function render(items,target){
- const box=document.getElementById(target);
- box.innerHTML="";
- if(!items.length){
-  box.innerHTML='<div class="empty">هنوز خبری ذخیره نشده است.</div>';
-  return;
- }
- items.forEach(n=>{
-  const saved=favorites.includes(n.id);
-  box.innerHTML+=`
-   <article class="card">
-    <div class="card-content">
-     <div class="meta"><span>${n.category}</span><button class="heart ${saved?'saved':''}" onclick="toggleFavorite(${n.id})">${saved?'♥':'♡'}</button></div>
-     <h3>${n.title}</h3>
-     <p>${n.desc}</p>
-     <div class="meta"><span>${n.date}</span><span>رصد نیوز</span></div>
-    </div>
-   </article>`;
- });
+function showNews(){
+ const q=document.getElementById("search").value.trim();
+ const list=news.filter(n=>(current==="همه"||n.cat===current)&&
+ (n.title+n.desc).includes(q));
+ document.getElementById("newsList").innerHTML=list.map(n=>`
+ <article class="news">
+ <div style="height:8px;background:linear-gradient(90deg,#087dff,#08baff)"></div>
+ <div class="content">
+ <div class="category">${n.cat}</div>
+ <div class="title">${n.title}</div>
+ <div class="description">${n.desc}</div>
+ <div class="date">${n.date}</div>
+ </div>
+ </article>`).join("")||"<p style='padding:20px'>خبری پیدا نشد.</p>";
 }
 
-function filterNews(category,button){
+function choose(btn,cat){
+ current=cat;
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- render(category==="همه"?news:news.filter(n=>n.category===category),"newsList");
- showPage("home");
+ btn.classList.add("active");
+ showNews();
 }
-function toggleFavorite(id){
- favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
- localStorage.setItem("rasadFavorites",JSON.stringify(favorites));
- render(news,"newsList");
- render(news.filter(n=>favorites.includes(n.id)),"favoriteList");
-}
-function showPage(page){
- document.getElementById("home").style.display=page==="home"?"block":"none";
- document.getElementById("favorites").style.display=page==="favorites"?"block":"none";
- document.getElementById("homeBtn").classList.toggle("active",page==="home");
- document.getElementById("favBtn").classList.toggle("active",page==="favorites");
- if(page==="favorites")render(news.filter(n=>favorites.includes(n.id)),"favoriteList");
-}
-function searchNews(){
- const q=prompt("عنوان خبر را جستجو کنید:");
- if(q){
-  render(news.filter(n=>n.title.includes(q)||n.desc.includes(q)),"newsList");
-  showPage("home");
- }
-}
-render(news,"newsList");
+
+function filterNews(){showNews()}
+showNews();
 </script>
+
 </body>
 </html>
