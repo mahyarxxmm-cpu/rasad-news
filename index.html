@@ -4,92 +4,297 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>رصد نیوز | آخرین اخبار</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#f5f8ff;font-family:tahoma,Arial}
-header{background:#0d1c31;padding:18px 16px;border-bottom:1px solid #087dff}
-.logo{font-size:27px;font-weight:bold;color:#fff}
-.logo span{color:#08baff}
-.tagline{font-size:12px;color:#9eafc5;margin-top:7px}
-.search{margin:16px;padding:12px;border:1px solid #263b55;border-radius:12px;background:#101f34}
-.search input{width:100%;background:none;border:0;outline:none;color:white;font-size:15px}
-nav{display:flex;gap:9px;overflow-x:auto;padding:5px 15px 15px}
-nav button{white-space:nowrap;background:#142943;color:white;border:1px solid #294867;border-radius:20px;padding:10px 17px}
-nav button.active{background:#087dff}
-h2{font-size:19px;margin:20px 16px}
-.news{margin:14px;background:#101f34;border:1px solid #263b55;border-radius:15px;overflow:hidden}
-.news img{width:100%;height:190px;object-fit:cover;background:#18395a}
-.content{padding:14px}
-.category{color:#08baff;font-size:12px}
-.title{font-size:18px;font-weight:bold;line-height:1.9;margin:9px 0}
-.description{font-size:13px;color:#b6c4d5;line-height:2}
-.date{font-size:11px;color:#8194aa;margin-top:12px}
-footer{text-align:center;color:#8094ac;padding:25px;font-size:12px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #030d20;
+  color: #fff;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+header {
+  background: #061a3b;
+  padding: 22px 16px;
+  border-bottom: 1px solid #087dff;
+}
+
+.logo {
+  color: #08baff;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.subtitle {
+  color: #a9c9ee;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.container {
+  padding: 16px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.search {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #174a83;
+  background: #071b37;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 18px 0;
+  padding-bottom: 8px;
+}
+
+.categories button {
+  white-space: nowrap;
+  border: 1px solid #174a83;
+  background: #071b37;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 20px;
+}
+
+.categories button.active {
+  background: #087dff;
+  border-color: #087dff;
+}
+
+.section-title {
+  font-size: 18px;
+  margin: 22px 0 15px;
+  color: #08baff;
+}
+
+.news-card {
+  background: #071a34;
+  border: 1px solid #12365e;
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 14px;
+}
+
+.news-card h3 {
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 8px 0;
+}
+
+.news-card p {
+  color: #b5c9df;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.tag {
+  color: #08baff;
+  font-size: 12px;
+}
+
+.news-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  color: #91abc8;
+  font-size: 12px;
+}
+
+.save {
+  border: none;
+  background: transparent;
+  color: #08baff;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.empty {
+  color: #9bb1ca;
+  text-align: center;
+  padding: 25px;
+}
+
+footer {
+  text-align: center;
+  color: #7892b1;
+  padding: 25px;
+  font-size: 12px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">رصد <span>نیوز</span></div>
- <div class="tagline">آخرین اخبار ایران و جهان</div>
+  <div class="logo">رصد نیوز</div>
+  <div class="subtitle">تازه‌ترین اخبار ایران و جهان</div>
 </header>
 
-<div class="search">
- <input id="search" placeholder="جست‌وجوی خبر..." oninput="filterNews()">
-</div>
+<main class="container">
 
-<nav>
- <button class="active" onclick="choose(this,'همه')">همه اخبار</button>
- <button onclick="choose(this,'سیاسی')">سیاسی</button>
- <button onclick="choose(this,'اقتصادی')">اقتصادی</button>
- <button onclick="choose(this,'ورزشی')">ورزشی</button>
- <button onclick="choose(this,'فناوری')">فناوری</button>
-</nav>
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="جست‌وجوی خبر..."
+  >
 
-<h2>آخرین اخبار</h2>
-<div id="newsList"></div>
+  <div class="categories" id="categories">
+    <button class="active" data-category="همه">همه</button>
+    <button data-category="سیاسی">سیاسی</button>
+    <button data-category="اقتصادی">اقتصادی</button>
+    <button data-category="ورزشی">ورزشی</button>
+    <button data-category="فرهنگی">فرهنگی</button>
+    <button data-category="بین‌الملل">بین‌الملل</button>
+  </div>
+
+  <h2 class="section-title" id="title">آخرین اخبار</h2>
+
+  <div id="news"></div>
+
+</main>
 
 <footer>
-رصد نیوز | رسانه خبری مستقل
-<br><br>
-تمام حقوق محفوظ است.
+  رصد نیوز | رسانه‌ای برای دنبال کردن خبرها
 </footer>
 
 <script>
-const news=[
-{cat:"فناوری",title:"تازه‌ترین اخبار دنیای فناوری",desc:"در این بخش تازه‌ترین رویدادهای دنیای فناوری و تکنولوژی منتشر می‌شود.",date:"نمونه خبر"},
-{cat:"اقتصادی",title:"تحولات اقتصادی در بازار",desc:"گزارش‌ها و تحلیل‌های اقتصادی را در رصد نیوز دنبال کنید.",date:"نمونه خبر"},
-{cat:"ورزشی",title:"جدیدترین اخبار ورزشی",desc:"آخرین رویدادها و اخبار دنیای ورزش در این بخش قرار می‌گیرد.",date:"نمونه خبر"},
-{cat:"سیاسی",title:"مهم‌ترین اخبار سیاسی",desc:"در این قسمت خبرهای سیاسی ایران و جهان منتشر خواهد شد.",date:"نمونه خبر"}
+const articles = [
+  {
+    id: 1,
+    category: "سیاسی",
+    title: "نمونه خبر سیاسی رصد نیوز",
+    description: "این متن برای نمایش نمونه خبر در سایت قرار گرفته است. پس از ساخت پنل مدیریت، خبرهای واقعی منتشر خواهند شد."
+  },
+  {
+    id: 2,
+    category: "اقتصادی",
+    title: "نمونه خبر اقتصادی",
+    description: "در این بخش خلاصه‌ای از خبر اقتصادی نمایش داده می‌شود."
+  },
+  {
+    id: 3,
+    category: "ورزشی",
+    title: "نمونه خبر ورزشی",
+    description: "آخرین خبرهای ورزشی در این قسمت قرار خواهند گرفت."
+  },
+  {
+    id: 4,
+    category: "فرهنگی",
+    title: "نمونه خبر فرهنگی",
+    description: "خبرهای فرهنگی و هنری در این دسته نمایش داده می‌شوند."
+  },
+  {
+    id: 5,
+    category: "بین‌الملل",
+    title: "نمونه خبر بین‌الملل",
+    description: "خبرهای مربوط به رویدادهای جهان در این قسمت قرار می‌گیرند."
+  }
 ];
 
-let current="همه";
+let selectedCategory = "همه";
+let showFavorites = false;
 
-function showNews(){
- const q=document.getElementById("search").value.trim();
- const list=news.filter(n=>(current==="همه"||n.cat===current)&&
- (n.title+n.desc).includes(q));
- document.getElementById("newsList").innerHTML=list.map(n=>`
- <article class="news">
- <div style="height:8px;background:linear-gradient(90deg,#087dff,#08baff)"></div>
- <div class="content">
- <div class="category">${n.cat}</div>
- <div class="title">${n.title}</div>
- <div class="description">${n.desc}</div>
- <div class="date">${n.date}</div>
- </div>
- </article>`).join("")||"<p style='padding:20px'>خبری پیدا نشد.</p>";
+function getSaved() {
+  try {
+    return JSON.parse(localStorage.getItem("rasad_saved")) || [];
+  } catch {
+    return [];
+  }
 }
 
-function choose(btn,cat){
- current=cat;
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");
- showNews();
+function toggleSave(id) {
+  let saved = getSaved();
+
+  if (saved.includes(id)) {
+    saved = saved.filter(item => item !== id);
+  } else {
+    saved.push(id);
+  }
+
+  localStorage.setItem("rasad_saved", JSON.stringify(saved));
+  renderNews();
 }
 
-function filterNews(){showNews()}
-showNews();
+function renderNews() {
+  const search = document
+    .getElementById("search")
+    .value.trim()
+    .toLowerCase();
+
+  const saved = getSaved();
+
+  let filtered = articles.filter(article => {
+    const categoryMatch =
+      selectedCategory === "همه" ||
+      article.category === selectedCategory;
+
+    const searchMatch =
+      article.title.toLowerCase().includes(search) ||
+      article.description.toLowerCase().includes(search);
+
+    const favoriteMatch =
+      !showFavorites || saved.includes(article.id);
+
+    return categoryMatch && searchMatch && favoriteMatch;
+  });
+
+  const newsBox = document.getElementById("news");
+
+  if (filtered.length === 0) {
+    newsBox.innerHTML =
+      '<div class="empty">خبری برای نمایش وجود ندارد.</div>';
+    return;
+  }
+
+  newsBox.innerHTML = filtered.map(article => `
+    <article class="news-card">
+      <div class="tag">${article.category}</div>
+      <h3>${article.title}</h3>
+      <p>${article.description}</p>
+      <div class="news-footer">
+        <span>رصد نیوز</span>
+        <button
+          class="save"
+          onclick="toggleSave(${article.id})"
+          aria-label="ذخیره خبر"
+        >${saved.includes(article.id) ? "★" : "☆"}</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.querySelectorAll(".categories button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".categories button")
+      .forEach(item => item.classList.remove("active"));
+
+    button.classList.add("active");
+    selectedCategory = button.dataset.category;
+    showFavorites = false;
+    document.getElementById("title").textContent = "آخرین اخبار";
+    renderNews();
+  });
+});
+
+document.getElementById("search")
+  .addEventListener("input", renderNews);
+
+renderNews();
 </script>
 
 </body>
