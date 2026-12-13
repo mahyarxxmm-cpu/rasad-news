@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#eaf7fb">
 <meta name="description" content="رصد نیوز؛ تازه‌ترین اخبار ایران در حوزه‌های سیاسی، اقتصادی، ورزشی و فرهنگ">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>رصد نیوز | آخرین اخبار ایران</title>
 
 <style>
@@ -47,9 +50,8 @@ header{
 .logo{
  width:48px;height:48px;
  border-radius:16px;
- background:linear-gradient(145deg,#65c6ed,#65c4a4);
- display:grid;place-items:center;
- color:white;font-size:27px;
+ object-fit:cover;
+ display:block;
  box-shadow:0 5px 12px #48a9bf40;
 }
 
@@ -63,6 +65,53 @@ header{
  width:40px;height:40px;
  border-radius:13px;font-size:19px;
  color:var(--ink);
+}
+
+/* ساعت و تاریخ تهران */
+.tehran-clock-card{
+ margin-top:12px;
+ min-height:76px;
+ padding:10px 13px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ background:#ffffffd9;
+ border:1px solid #fff;
+ border-radius:18px;
+ box-shadow:0 5px 18px #4d9eb514;
+}
+.tehran-date{min-width:0}
+.tehran-date strong{display:block;font-size:13px;line-height:1.9}
+.tehran-date span{display:block;font-size:12px;color:var(--muted);margin-top:3px;direction:rtl}
+.analog-clock{
+ width:48px;height:48px;min-width:48px;
+ border:2px solid #9bcfe3;
+ border-radius:50%;
+ position:relative;
+ background:linear-gradient(145deg,#fff,#eaf7fb);
+ box-shadow:inset 0 0 0 3px #ffffff,0 3px 9px #4d9eb51c;
+}
+.analog-clock:before,.analog-clock:after{
+ content:"";position:absolute;left:50%;top:50%;
+ transform-origin:bottom center;border-radius:5px;
+}
+.analog-clock:before{
+ width:3px;height:13px;background:var(--ink);
+ transform:translate(-50%,-100%) rotate(var(--hour-angle,0deg));
+}
+.analog-clock:after{
+ width:2px;height:17px;background:var(--blue);
+ transform:translate(-50%,-100%) rotate(var(--minute-angle,0deg));
+}
+.clock-center{
+ position:absolute;width:5px;height:5px;border-radius:50%;
+ background:var(--green);left:50%;top:50%;transform:translate(-50%,-50%);
+}
+.clock-second{
+ position:absolute;left:50%;top:50%;width:1px;height:18px;
+ background:#e16b6b;transform-origin:top center;
+ transform:rotate(var(--second-angle,0deg));
 }
 
 .search-box{
@@ -195,6 +244,20 @@ header{
 
 .save-btn.saved{background:#dff4e9;color:#299c76}
 
+/* جایگاه تبلیغات: تا وقتی آگهی تعریف نشده کاملاً مخفی می‌ماند */
+.ad-slot{display:none}
+.ad-slot.is-visible{
+ display:block;
+ margin:14px 0;
+ padding:8px;
+ background:#fff;
+ border:1px solid #e3eff2;
+ border-radius:17px;
+}
+.ad-slot a{display:block;text-decoration:none;color:inherit}
+.ad-slot img{display:block;width:100%;height:auto;max-height:190px;object-fit:cover;border-radius:12px}
+.ad-slot p{font-size:12px;line-height:1.8;padding:7px 4px 2px;color:var(--ink)}
+
 .empty{
  text-align:center;
  padding:35px 10px;
@@ -271,7 +334,7 @@ footer{
 
 <header>
  <div class="brand">
-  <div class="logo">🌍</div>
+  <img class="logo" src="assets/icon-192.png" alt="آیکون رصد نیوز">
   <div>
    <h1>رصد نیوز</h1>
    <p>رسانه خبری ایران</p>
@@ -279,10 +342,24 @@ footer{
  </div>
 
  <div class="header-actions">
-  <button class="icon-btn" onclick="focusSearch()">⌕</button>
-  <button class="icon-btn" onclick="showMenu()">☰</button>
+  <button class="icon-btn" onclick="focusSearch()" aria-label="جستجو">⌕</button>
+  <button class="icon-btn" onclick="showMenu()" aria-label="منو">☰</button>
  </div>
 </header>
+
+<div class="tehran-clock-card" aria-label="ساعت و تاریخ رسمی تهران">
+ <div class="tehran-date">
+  <strong id="tehranDate">در حال دریافت تاریخ...</strong>
+  <span id="tehranTime">در حال دریافت ساعت...</span>
+ </div>
+ <div class="analog-clock" id="analogClock" aria-hidden="true">
+  <span class="clock-center"></span>
+  <span class="clock-second"></span>
+ </div>
+</div>
+
+<!-- جایگاه تبلیغ بالای صفحه؛ در حالت بدون آگهی مخفی است -->
+<div class="ad-slot" id="ad-top"></div>
 
 <div class="search-box">
  <input id="searchInput" type="search" placeholder="جستجو در اخبار...">
@@ -325,6 +402,9 @@ footer{
  </div>
 </article>
 
+<!-- جایگاه تبلیغ بین خبرها؛ بدون آگهی نمایش داده نمی‌شود -->
+<div class="ad-slot" id="ad-middle"></div>
+
 <article class="news-card" data-category="اقتصادی">
  <div class="news-image">📊</div>
  <div class="news-info">
@@ -365,6 +445,9 @@ footer{
 </article>
 
 </div>
+
+<!-- جایگاه تبلیغ انتهای فهرست خبرها -->
+<div class="ad-slot" id="ad-bottom"></div>
 </div>
 
 <div id="savedContent" style="display:none">
@@ -374,7 +457,10 @@ footer{
  <div id="savedList" class="news-list"></div>
 </div>
 
-<div id="articleView" class="article-view"></div>
+<div id="articleView" class="article-view">
+ <!-- جایگاه تبلیغ داخل صفحه خبر؛ در نبود آگهی مخفی است -->
+ <div class="ad-slot" id="ad-article"></div>
+</div>
 
 <footer>
  <strong>رصد نیوز</strong>
@@ -404,6 +490,83 @@ footer{
 <script>
 let currentCategory = "همه";
 
+/* ساعت و تاریخ بر اساس منطقه زمانی تهران، مستقل از ساعت گوشی */
+function updateTehranClock(){
+ const now = new Date();
+ const dateText = new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
+  timeZone:"Asia/Tehran",
+  weekday:"long",
+  year:"numeric",
+  month:"long",
+  day:"numeric"
+ }).format(now);
+
+ const parts = new Intl.DateTimeFormat("en-GB",{
+  timeZone:"Asia/Tehran",
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit",
+  hourCycle:"h23"
+ }).formatToParts(now);
+
+ const values = {};
+ parts.forEach(part => values[part.type] = part.value);
+ const hour = Number(values.hour || 0);
+ const minute = Number(values.minute || 0);
+ const second = Number(values.second || 0);
+
+ document.getElementById("tehranDate").textContent = dateText;
+ document.getElementById("tehranTime").textContent =
+  "ساعت تهران: " + new Intl.NumberFormat("fa-IR").format(hour) + ":" +
+  new Intl.NumberFormat("fa-IR").format(minute) + ":" +
+  new Intl.NumberFormat("fa-IR").format(second);
+
+ const clock = document.getElementById("analogClock");
+ clock.style.setProperty("--hour-angle",(hour%12)*30 + minute*0.5 + "deg");
+ clock.style.setProperty("--minute-angle",minute*6 + second*0.1 + "deg");
+ clock.style.setProperty("--second-angle",second*6 + "deg");
+}
+updateTehranClock();
+setInterval(updateTehranClock,1000);
+
+/*
+  تبلیغات:
+  این جایگاه‌ها تا وقتی محتوای تبلیغاتی تعریف نشده کاملاً پنهان‌اند.
+  فعلاً برای آزمایش، مدیر سایت می‌تواند در آرایه زیر اطلاعات آگهی را وارد کند.
+  اتصال انتشار از پنل مدیریت به این بخش نیازمند ساخت پنل و پایگاه داده جداگانه است.
+*/
+const rasadAds = {
+ top: null,
+ middle: null,
+ bottom: null,
+ article: null
+};
+
+function renderAd(slotId, ad){
+ const slot = document.getElementById(slotId);
+ if(!slot || !ad || !ad.image) return;
+ const safeLink = ad.link ? String(ad.link) : "#";
+ const safeText = ad.text ? String(ad.text) : "";
+ const image = document.createElement("img");
+ image.src = ad.image;
+ image.alt = safeText || "تبلیغ";
+ const link = document.createElement("a");
+ link.href = safeLink;
+ if(safeLink !== "#") { link.target = "_blank"; link.rel = "noopener noreferrer"; }
+ link.appendChild(image);
+ if(safeText){
+  const caption = document.createElement("p");
+  caption.textContent = safeText;
+  link.appendChild(caption);
+ }
+ slot.replaceChildren(link);
+ slot.classList.add("is-visible");
+}
+renderAd("ad-top",rasadAds.top);
+renderAd("ad-middle",rasadAds.middle);
+renderAd("ad-bottom",rasadAds.bottom);
+renderAd("ad-article",rasadAds.article);
+
 function focusSearch(){
  document.getElementById("searchInput").focus();
  window.scrollTo({top:0,behavior:"smooth"});
@@ -418,7 +581,7 @@ function filterNews(category,button){
 
  if(button) button.classList.add("active");
 
- document.querySelectorAll(".news-card").forEach(function(card){
+ document.querySelectorAll("#newsList .news-card").forEach(function(card){
   card.style.display =
    category==="همه" || card.dataset.category===category
    ? "flex":"none";
@@ -429,7 +592,7 @@ function filterNews(category,button){
 
 function searchNews(){
  let value=document.getElementById("searchInput").value.trim();
- let cards=document.querySelectorAll(".news-card");
+ let cards=document.querySelectorAll("#newsList .news-card");
 
  cards.forEach(function(card){
   let text=card.innerText;
@@ -451,7 +614,7 @@ function toggleSave(button){
 
 function saveBookmarks(){
  let saved=[];
- document.querySelectorAll(".save-btn.saved").forEach(function(button){
+ document.querySelectorAll("#newsList .save-btn.saved").forEach(function(button){
   saved.push(button.closest(".news-card").outerHTML);
  });
  localStorage.setItem("rasadSaved",JSON.stringify(saved));
@@ -504,4 +667,4 @@ function showMenu(){
 </script>
 
 </body>
-  </html>
+</html>
