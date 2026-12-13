@@ -9,33 +9,499 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 :root{
---blue:#258bd1;
---blue2:#65bce9;
---green:#55b99b;
---ink:#17354a;
---muted:#718795;
---bg:#eff8fa;
---white:#fff;
+ --blue:#258bd1;
+ --blue2:#65bce9;
+ --green:#55b99b;
+ --ink:#17354a;
+ --muted:#718795;
+ --bg:#eff8fa;
+ --white:#fff;
 }
+
 body{
-font-family:Tahoma,Arial,sans-serif;
-background:linear-gradient(145deg,#eaf7fc,#f1faf5);
-color:var(--ink);
-padding-bottom:85px;
+ font-family:Tahoma,Arial,sans-serif;
+ background:linear-gradient(145deg,#eaf7fc,#f1faf5);
+ color:var(--ink);
+ padding-bottom:90px;
 }
+
 button,input{font-family:inherit}
 button{cursor:pointer}
 .container{max-width:650px;margin:auto;padding:15px}
+
 header{
-display:flex;align-items:center;justify-content:space-between;
-padding:13px 15px;background:#ffffffd9;
-border:1px solid #fff;border-radius:22px;
-box-shadow:0 5px 22px #4d9eb51a;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:13px 15px;
+ background:#ffffffd9;
+ border:1px solid #fff;
+ border-radius:22px;
+ box-shadow:0 5px 22px #4d9eb51a;
 }
+
 .brand{display:flex;align-items:center;gap:10px}
+
 .logo{
-width:48px;height:48px;border-radius:16px;
-background:linear-gradient(145deg,#65c6ed,#65c4a4);
-display:grid;place-items:center;color:white;font-size:27px;
-box-shadow:0 5px 12px #48a9bf40;
+ width:48px;height:48px;
+ border-radius:16px;
+ background:linear-gradient(145deg,#65c6ed,#65c4a4);
+ display:grid;place-items:center;
+ color:white;font-size:27px;
+ box-shadow:0 5px 12px #48a9bf40;
+}
+
+.brand h1{font-size:20px;font-weight:900}
+.brand p{font-size:11px;color:var(--muted);margin-top:5px}
+
+.header-actions{display:flex;gap:8px}
+
+.icon-btn{
+ border:0;background:#edf7fb;
+ width:40px;height:40px;
+ border-radius:13px;font-size:19px;
+ color:var(--ink);
+}
+
+.search-box{
+ display:flex;gap:8px;
+ margin-top:17px;
+ background:white;
+ padding:9px;
+ border-radius:17px;
+ border:1px solid #dceef3;
+}
+
+.search-box input{
+ flex:1;min-width:0;
+ border:0;outline:0;
+ font-size:14px;
+ background:transparent;
+ color:var(--ink);
+}
+
+.search-box button{
+ border:0;background:var(--blue);
+ color:white;padding:10px 15px;
+ border-radius:12px;
+}
+
+.categories{
+ display:flex;gap:8px;
+ overflow-x:auto;
+ padding:17px 0 12px;
+ scrollbar-width:none;
+}
+
+.categories::-webkit-scrollbar{display:none}
+
+.category{
+ border:1px solid #dcecf0;
+ border-radius:30px;
+ padding:10px 17px;
+ white-space:nowrap;
+ background:#fff;
+ color:var(--ink);
+ font-size:13px;
+}
+
+.category.active{
+ background:linear-gradient(120deg,#258bd1,#55b99b);
+ color:white;border-color:transparent;
+}
+
+.hero{
+ margin-top:8px;
+ padding:21px;
+ border-radius:23px;
+ background:linear-gradient(120deg,#d9f1fb,#dff5e9);
+ border:1px solid white;
+ box-shadow:0 7px 22px #68aabe18;
+}
+
+.hero small{color:#4288a5;font-size:12px}
+.hero h2{font-size:21px;margin:12px 0 8px;line-height:1.8}
+.hero p{font-size:12px;color:#577181;line-height:2}
+
+.section-title{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ margin:23px 2px 14px;
+}
+
+.section-title h2{font-size:18px}
+.section-title span{font-size:11px;color:var(--muted)}
+
+.news-list{display:grid;gap:13px}
+
+.news-card{
+ background:#fff;
+ border:1px solid #e3eff2;
+ border-radius:19px;
+ padding:12px;
+ display:flex;
+ gap:12px;
+ box-shadow:0 5px 18px #3e8fa00c;
+}
+
+.news-image{
+ width:112px;min-width:112px;
+ height:112px;border-radius:15px;
+ display:grid;place-items:center;
+ font-size:35px;
+ background:linear-gradient(145deg,#d6effb,#d9f2e7);
+}
+
+.news-info{flex:1;min-width:0}
+
+.news-category{
+ display:inline-block;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:10px;
+ background:#e9f6fb;
+ color:#258bd1;
+}
+
+.news-info h3{
+ font-size:14px;
+ line-height:1.9;
+ margin:8px 0;
+}
+
+.news-info p{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.9;
+}
+
+.news-meta{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:9px;
+ font-size:10px;
+ color:#82949e;
+}
+
+.save-btn{
+ border:0;background:#edf7fb;
+ width:31px;height:29px;
+ border-radius:9px;
+ font-size:16px;
+}
+
+.save-btn.saved{background:#dff4e9;color:#299c76}
+
+.empty{
+ text-align:center;
+ padding:35px 10px;
+ color:var(--muted);
+ background:#fff;
+ border-radius:18px;
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;left:0;right:0;
+ z-index:10;
+ background:#ffffffed;
+ backdrop-filter:blur(12px);
+ border-top:1px solid #dcebf0;
+ display:flex;
+ justify-content:space-around;
+ padding:11px 5px calc(11px + env(safe-area-inset-bottom));
+}
+
+.nav-item{
+ border:0;background:none;
+ color:#82949e;
+ font-size:11px;
+ display:flex;flex-direction:column;
+ align-items:center;gap:5px;
+}
+
+.nav-item b{font-size:20px;font-weight:normal}
+.nav-item.active{color:var(--blue)}
+
+.article-view{
+ display:none;
+ background:white;
+ border-radius:20px;
+ padding:17px;
+ margin-top:15px;
+}
+
+.article-view img{
+ width:100%;height:190px;
+ object-fit:cover;border-radius:15px;
+}
+
+.article-view h2{font-size:19px;line-height:2;margin:13px 0}
+.article-view p{font-size:13px;line-height:2.4;color:#526b7a}
+.back-btn{
+ border:0;background:#eaf6fb;
+ color:var(--blue);
+ padding:10px 15px;
+ border-radius:12px;
+ margin-bottom:13px;
+}
+
+footer{
+ text-align:center;
+ padding:30px 10px;
+ font-size:11px;
+ line-height:2.2;
+ color:#82949e;
+}
+
+@media(max-width:380px){
+ .news-image{width:90px;min-width:90px;height:100px}
+ .news-info h3{font-size:12px}
+ .brand h1{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+ <div class="brand">
+  <div class="logo">🌍</div>
+  <div>
+   <h1>رصد نیوز</h1>
+   <p>رسانه خبری ایران</p>
+  </div>
+ </div>
+
+ <div class="header-actions">
+  <button class="icon-btn" onclick="focusSearch()">⌕</button>
+  <button class="icon-btn" onclick="showMenu()">☰</button>
+ </div>
+</header>
+
+<div class="search-box">
+ <input id="searchInput" type="search" placeholder="جستجو در اخبار...">
+ <button onclick="searchNews()">جستجو</button>
+</div>
+
+<div class="categories">
+ <button class="category active" onclick="filterNews('همه',this)">همه</button>
+ <button class="category" onclick="filterNews('سیاسی',this)">سیاسی</button>
+ <button class="category" onclick="filterNews('اقتصادی',this)">اقتصادی</button>
+ <button class="category" onclick="filterNews('ورزشی',this)">ورزشی</button>
+ <button class="category" onclick="filterNews('فرهنگ',this)">فرهنگ</button>
+</div>
+
+<section class="hero">
+ <small>🌱 رسانه خبری رصد نیوز</small>
+ <h2>نگاهی دقیق‌تر به خبرهای ایران</h2>
+ <p>تازه‌ترین خبرها را در حوزه‌های سیاسی، اقتصادی، ورزشی و فرهنگ دنبال کنید.</p>
+</section>
+
+<div id="homeContent">
+
+<div class="section-title">
+ <h2>آخرین اخبار</h2>
+ <span>رصد نیوز</span>
+</div>
+
+<div class="news-list" id="newsList">
+
+<article class="news-card" data-category="سیاسی">
+ <div class="news-image">📰</div>
+ <div class="news-info">
+  <span class="news-category">سیاسی</span>
+  <h3>عنوان خبر سیاسی نمونه</h3>
+  <p>خلاصه کوتاهی از خبر در این قسمت قرار می‌گیرد.</p>
+  <div class="news-meta">
+   <span>نمونه خبر</span>
+   <button class="save-btn" onclick="toggleSave(this)">☆</button>
+  </div>
+ </div>
+</article>
+
+<article class="news-card" data-category="اقتصادی">
+ <div class="news-image">📊</div>
+ <div class="news-info">
+  <span class="news-category">اقتصادی</span>
+  <h3>عنوان خبر اقتصادی نمونه</h3>
+  <p>خلاصه کوتاهی از خبر در این قسمت قرار می‌گیرد.</p>
+  <div class="news-meta">
+   <span>نمونه خبر</span>
+   <button class="save-btn" onclick="toggleSave(this)">☆</button>
+  </div>
+ </div>
+</article>
+
+<article class="news-card" data-category="ورزشی">
+ <div class="news-image">⚽</div>
+ <div class="news-info">
+  <span class="news-category">ورزشی</span>
+  <h3>عنوان خبر ورزشی نمونه</h3>
+  <p>خلاصه کوتاهی از خبر در این قسمت قرار می‌گیرد.</p>
+  <div class="news-meta">
+   <span>نمونه خبر</span>
+   <button class="save-btn" onclick="toggleSave(this)">☆</button>
+  </div>
+ </div>
+</article>
+
+<article class="news-card" data-category="فرهنگ">
+ <div class="news-image">🎭</div>
+ <div class="news-info">
+  <span class="news-category">فرهنگ</span>
+  <h3>عنوان خبر فرهنگی نمونه</h3>
+  <p>خلاصه کوتاهی از خبر در این قسمت قرار می‌گیرد.</p>
+  <div class="news-meta">
+   <span>نمونه خبر</span>
+   <button class="save-btn" onclick="toggleSave(this)">☆</button>
+  </div>
+ </div>
+</article>
+
+</div>
+</div>
+
+<div id="savedContent" style="display:none">
+ <div class="section-title">
+  <h2>خبرهای ذخیره‌شده</h2>
+ </div>
+ <div id="savedList" class="news-list"></div>
+</div>
+
+<div id="articleView" class="article-view"></div>
+
+<footer>
+ <strong>رصد نیوز</strong>
+ <br>
+ رسانه خبری ایران
+ <br>
+ تمامی حقوق محفوظ است.
+</footer>
+
+</div>
+
+<nav class="bottom-nav">
+ <button class="nav-item active" onclick="showHome(this)">
+  <b>⌂</b>خانه
+ </button>
+ <button class="nav-item" onclick="showCategories(this)">
+  <b>▦</b>دسته‌بندی‌ها
+ </button>
+ <button class="nav-item" onclick="focusSearch()">
+  <b>⌕</b>جستجو
+ </button>
+ <button class="nav-item" onclick="showSaved(this)">
+  <b>☆</b>ذخیره‌ها
+ </button>
+</nav>
+
+<script>
+let currentCategory = "همه";
+
+function focusSearch(){
+ document.getElementById("searchInput").focus();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function filterNews(category,button){
+ currentCategory=category;
+
+ document.querySelectorAll(".category").forEach(function(item){
+  item.classList.remove("active");
+ });
+
+ if(button) button.classList.add("active");
+
+ document.querySelectorAll(".news-card").forEach(function(card){
+  card.style.display =
+   category==="همه" || card.dataset.category===category
+   ? "flex":"none";
+ });
+
+ showHomeNav();
+}
+
+function searchNews(){
+ let value=document.getElementById("searchInput").value.trim();
+ let cards=document.querySelectorAll(".news-card");
+
+ cards.forEach(function(card){
+  let text=card.innerText;
+  let categoryMatch=currentCategory==="همه" ||
+   card.dataset.category===currentCategory;
+
+  card.style.display =
+   text.includes(value) && categoryMatch ? "flex":"none";
+ });
+}
+
+document.getElementById("searchInput").addEventListener("input",searchNews);
+
+function toggleSave(button){
+ button.classList.toggle("saved");
+ button.textContent=button.classList.contains("saved")?"★":"☆";
+ saveBookmarks();
+}
+
+function saveBookmarks(){
+ let saved=[];
+ document.querySelectorAll(".save-btn.saved").forEach(function(button){
+  saved.push(button.closest(".news-card").outerHTML);
+ });
+ localStorage.setItem("rasadSaved",JSON.stringify(saved));
+}
+
+function showSaved(button){
+ document.getElementById("homeContent").style.display="none";
+ document.getElementById("articleView").style.display="none";
+ document.getElementById("savedContent").style.display="block";
+
+ let list=document.getElementById("savedList");
+ list.innerHTML=localStorage.getItem("rasadSaved")
+  ? JSON.parse(localStorage.getItem("rasadSaved")).join("")
+  : '<div class="empty">هنوز خبری ذخیره نکرده‌اید.</div>';
+
+ setActiveNav(button);
+}
+
+function showHome(button){
+ document.getElementById("homeContent").style.display="block";
+ document.getElementById("savedContent").style.display="none";
+ document.getElementById("articleView").style.display="none";
+ setActiveNav(button);
+}
+
+function showHomeNav(){
+ document.getElementById("homeContent").style.display="block";
+ document.getElementById("savedContent").style.display="none";
+ document.getElementById("articleView").style.display="none";
+}
+
+function setActiveNav(button){
+ document.querySelectorAll(".nav-item").forEach(function(item){
+  item.classList.remove("active");
+ });
+ if(button) button.classList.add("active");
+}
+
+function showCategories(button){
+ showHomeNav();
+ setActiveNav(button);
+ document.querySelector(".categories").scrollIntoView({
+  behavior:"smooth",block:"center"
+ });
+}
+
+function showMenu(){
+ alert("منوی رصد نیوز");
+}
+</script>
+
+</body>
+  </html>
