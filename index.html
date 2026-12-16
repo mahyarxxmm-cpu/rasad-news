@@ -13,11 +13,7 @@
 <title>رصد نیوز | آخرین اخبار ایران</title>
 
 <style>
-*{
- box-sizing:border-box;
- margin:0;
- padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
 :root{
  --blue:#258bd1;
@@ -25,7 +21,6 @@
  --green:#55b99b;
  --ink:#17354a;
  --muted:#718795;
- --bg:#eff8fa;
  --white:#fff;
 }
 
@@ -45,14 +40,14 @@ button{cursor:pointer}
  padding:15px;
 }
 
-/* سربرگ سایت */
+/* سربرگ حرفه‌ای */
 header{
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:10px;
- padding:13px 15px;
- background:#ffffffd9;
+ padding:12px 14px;
+ background:linear-gradient(120deg,#fff,#f5fcff);
  border:1px solid #fff;
  border-radius:22px;
  box-shadow:0 5px 22px #4d9eb51a;
@@ -62,17 +57,54 @@ header{
 .brand{
  display:flex;
  align-items:center;
+ gap:10px;
  flex:1;
  min-width:0;
 }
 
 .logo{
- width:250px;
- height:105px;
- max-width:100%;
+ width:92px;
+ height:82px;
+ flex-shrink:0;
  object-fit:contain;
  display:block;
- border-radius:0;
+}
+
+.brand-copy{
+ display:flex;
+ flex-direction:column;
+ gap:7px;
+ min-width:0;
+}
+
+.brand-name{
+ font-size:23px;
+ font-weight:900;
+ color:#176da9;
+ letter-spacing:-1px;
+ white-space:nowrap;
+ text-shadow:0 2px 8px #258bd125;
+}
+
+.brand-name span{
+ background:linear-gradient(110deg,#1769ad,#258bd1,#55b99b);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.brand-caption{
+ font-size:10px;
+ color:#78909e;
+ white-space:nowrap;
+ letter-spacing:.2px;
+}
+
+.brand-line{
+ width:55px;
+ height:3px;
+ border-radius:5px;
+ background:linear-gradient(90deg,#258bd1,#55b99b);
 }
 
 .header-actions{
@@ -89,11 +121,11 @@ header{
  border-radius:13px;
  font-size:19px;
  color:var(--ink);
+ display:grid;
+ place-items:center;
 }
 
 .icon-btn.contact-icon{
- display:grid;
- place-items:center;
  background:linear-gradient(145deg,#e8f7ff,#eaf8f3);
  color:#1685c6;
  box-shadow:inset 0 0 0 1px #dceff6,0 4px 10px #258bd11a;
@@ -115,7 +147,6 @@ header{
  min-height:50px;
  display:flex;
  align-items:center;
- justify-content:flex-start;
 }
 
 .tehran-date{
@@ -178,9 +209,7 @@ header{
  scrollbar-width:none;
 }
 
-.categories::-webkit-scrollbar{
- display:none;
-}
+.categories::-webkit-scrollbar{display:none}
 
 .category{
  border:1px solid #dcecf0;
@@ -233,9 +262,7 @@ header{
  margin:23px 2px 14px;
 }
 
-.section-title h2{
- font-size:18px;
-}
+.section-title h2{font-size:18px}
 
 .section-title span{
  font-size:11px;
@@ -319,9 +346,7 @@ header{
 }
 
 /* تبلیغات */
-.ad-slot{
- display:none;
-}
+.ad-slot{display:none}
 
 .ad-slot.is-visible{
  display:block;
@@ -401,9 +426,7 @@ header{
  stroke-linejoin:round;
 }
 
-.nav-item.active{
- color:var(--blue);
-}
+.nav-item.active{color:var(--blue)}
 
 .nav-item.active svg{
  stroke-width:2.3;
@@ -466,9 +489,7 @@ footer{
  justify-content:center;
 }
 
-.contact-modal.open{
- display:flex;
-}
+.contact-modal.open{display:flex}
 
 .contact-backdrop{
  position:absolute;
@@ -558,21 +579,18 @@ footer{
  overflow-wrap:anywhere;
 }
 
-/* نمایش در گوشی‌های کوچک */
+/* گوشی‌های کوچک */
 @media(max-width:380px){
-
  .logo{
-  width:190px;
-  height:85px;
+  width:70px;
+  height:70px;
  }
 
- .tehran-date span{
-  font-size:13px;
- }
+ .brand-name{font-size:20px}
+ .brand-caption{font-size:9px}
 
- .tehran-date strong{
-  font-size:12px;
- }
+ .tehran-date span{font-size:13px}
+ .tehran-date strong{font-size:12px}
 
  .news-image{
   width:90px;
@@ -580,10 +598,7 @@ footer{
   height:100px;
  }
 
- .header-actions{
-  gap:6px;
- }
-
+ .header-actions{gap:6px}
  .icon-btn{
   width:38px;
   height:38px;
@@ -593,7 +608,6 @@ footer{
 </head>
 
 <body>
-
 <div class="container">
 
 <header>
@@ -603,12 +617,20 @@ footer{
    src="./rasad-news-logo-4k-1.png"
    alt="لوگوی رصد نیوز"
   >
+
+  <div class="brand-copy">
+   <div class="brand-name"><span>رصد نیوز</span></div>
+   <div class="brand-line"></div>
+   <div class="brand-caption">روایت دقیق؛ نگاهی فراتر به خبرها</div>
+  </div>
  </div>
 
  <div class="header-actions">
-
   <button class="icon-btn" onclick="focusSearch()" aria-label="جستجو">
-   ⌕
+   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="10.8" cy="10.8" r="7.2"/>
+    <path d="m16.2 16.2 4.3 4.3"/>
+   </svg>
   </button>
 
   <button class="icon-btn contact-icon" onclick="showContact()" aria-label="ارتباط با ما">
@@ -619,7 +641,6 @@ footer{
     <path d="M17 19a5 5 0 0 1-5 3h-1"/>
    </svg>
   </button>
-
  </div>
 </header>
 
@@ -638,31 +659,20 @@ footer{
 </div>
 
 <div class="categories">
-
  <button class="category active" onclick="filterNews('همه',this)">همه</button>
-
  <button class="category" onclick="filterNews('سیاسی',this)">سیاسی</button>
-
  <button class="category" onclick="filterNews('اقتصادی',this)">اقتصادی</button>
-
  <button class="category" onclick="filterNews('ورزشی',this)">ورزشی</button>
-
  <button class="category" onclick="filterNews('فرهنگ',this)">فرهنگ</button>
-
 </div>
 
 <section class="hero">
  <small>🌱 رسانه خبری رصد نیوز</small>
-
  <h2>نگاهی دقیق‌تر به خبرهای ایران</h2>
-
- <p>
-  تازه‌ترین خبرها را در حوزه‌های سیاسی، اقتصادی، ورزشی و فرهنگ دنبال کنید.
- </p>
+ <p>تازه‌ترین خبرها را در حوزه‌های سیاسی، اقتصادی، ورزشی و فرهنگ دنبال کنید.</p>
 </section>
 
 <div id="homeContent">
-
  <div class="section-title">
   <h2>آخرین اخبار</h2>
   <span>رصد نیوز</span>
@@ -672,14 +682,10 @@ footer{
 
   <article class="news-card" data-category="سیاسی">
    <div class="news-image">📰</div>
-
    <div class="news-info">
     <span class="news-category">سیاسی</span>
-
     <h3>عنوان خبر سیاسی نمونه</h3>
-
     <p>خلاصه کوتاهی از خبر در این قسمت قرار می‌گیرد.</p>
-
     <div class="news-meta">
      <span>نمونه خبر</span>
      <button class="save-btn" onclick="toggleSave(this)">☆</button>
@@ -691,14 +697,10 @@ footer{
 
   <article class="news-card" data-category="اقتصادی">
    <div class="news-image">📊</div>
-
    <div class="news-info">
     <span class="news-category">اقتصادی</span>
-
     <h3>عنوان خبر اقتصادی نمونه</h3>
-
     <p>خلاصه کوتاهی از خبر در این قسمت قرار می‌گیرد.</p>
-
     <div class="news-meta">
      <span>نمونه خبر</span>
      <button class="save-btn" onclick="toggleSave(this)">☆</button>
@@ -708,14 +710,10 @@ footer{
 
   <article class="news-card" data-category="ورزشی">
    <div class="news-image">⚽</div>
-
    <div class="news-info">
     <span class="news-category">ورزشی</span>
-
     <h3>عنوان خبر ورزشی نمونه</h3>
-
     <p>خلاصه کوتاهی از خبر در این قسمت قرار می‌گیرد.</p>
-
     <div class="news-meta">
      <span>نمونه خبر</span>
      <button class="save-btn" onclick="toggleSave(this)">☆</button>
@@ -725,52 +723,39 @@ footer{
 
   <article class="news-card" data-category="فرهنگ">
    <div class="news-image">🎭</div>
-
    <div class="news-info">
     <span class="news-category">فرهنگ</span>
-
     <h3>عنوان خبر فرهنگی نمونه</h3>
-
     <p>خلاصه کوتاهی از خبر در این قسمت قرار می‌گیرد.</p>
-
     <div class="news-meta">
      <span>نمونه خبر</span>
      <button class="save-btn" onclick="toggleSave(this)">☆</button>
     </div>
    </div>
   </article>
-
  </div>
 
  <div class="ad-slot" id="ad-bottom"></div>
-
 </div>
 
 <div id="savedContent" style="display:none">
-
  <div class="section-title">
   <h2>خبرهای ذخیره‌شده</h2>
  </div>
-
  <div id="savedList" class="news-list"></div>
-
 </div>
 
 <div id="articleView" class="article-view">
  <div class="ad-slot" id="ad-article"></div>
 </div>
 
-<!-- پنجره ارتباط با ما -->
 <div class="contact-modal" id="contactModal" aria-hidden="true">
-
  <div class="contact-backdrop" onclick="closeContact()"></div>
 
  <section class="contact-panel" role="dialog" aria-modal="true">
-
   <button class="contact-close" onclick="closeContact()">×</button>
 
   <div class="contact-head">
-
    <div class="contact-head-icon">
     <svg viewBox="0 0 24 24">
      <path d="M4.5 13v-1.5a7.5 7.5 0 0 1 15 0V13"/>
@@ -784,7 +769,6 @@ footer{
     <h2>ارتباط با رصد نیوز</h2>
     <p>برای ارتباط با ما یکی از راه‌های زیر را انتخاب کنید.</p>
    </div>
-
   </div>
 
   <a class="contact-link" href="tel:09331247460">
@@ -796,7 +780,6 @@ footer{
    <span>ایمیل</span>
    <strong>mahyar13897@gmail.com</strong>
   </a>
-
  </section>
 </div>
 
@@ -807,12 +790,9 @@ footer{
  <br>
  تمامی حقوق محفوظ است.
 </footer>
-
 </div>
 
-<!-- منوی پایین -->
 <nav class="bottom-nav">
-
  <button class="nav-item active" onclick="showHome(this)">
   <svg viewBox="0 0 24 24">
    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
@@ -844,19 +824,16 @@ footer{
   </svg>
   <span>ذخیره‌ها</span>
  </button>
-
 </nav>
 
 <script>
-
-let currentCategory = "همه";
+let currentCategory="همه";
 
 /* تاریخ و ساعت ایران */
 function updateTehranClock(){
+ const now=new Date();
 
- const now = new Date();
-
- const dateText = new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
+ const dateText=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
   timeZone:"Asia/Tehran",
   weekday:"long",
   year:"numeric",
@@ -864,7 +841,7 @@ function updateTehranClock(){
   day:"numeric"
  }).format(now);
 
- const timeText = new Intl.DateTimeFormat("fa-IR",{
+ const timeText=new Intl.DateTimeFormat("fa-IR",{
   timeZone:"Asia/Tehran",
   hour:"2-digit",
   minute:"2-digit",
@@ -872,18 +849,15 @@ function updateTehranClock(){
   hourCycle:"h23"
  }).format(now);
 
- document.getElementById("tehranDate").textContent = dateText;
-
- document.getElementById("tehranTime").textContent = timeText;
+ document.getElementById("tehranDate").textContent=dateText;
+ document.getElementById("tehranTime").textContent=timeText;
 }
 
 updateTehranClock();
-
 setInterval(updateTehranClock,1000);
 
-
 /* محل‌های تبلیغات */
-const rasadAds = {
+const rasadAds={
  top:null,
  middle:null,
  bottom:null,
@@ -891,33 +865,24 @@ const rasadAds = {
 };
 
 function renderAd(slotId,ad){
-
  const slot=document.getElementById(slotId);
-
- if(!slot || !ad || !ad.image) return;
+ if(!slot || !ad || !ad.image)return;
 
  const image=document.createElement("img");
-
  image.src=ad.image;
  image.alt=ad.text || "تبلیغ";
 
  const link=document.createElement("a");
-
  link.href=ad.link || "#";
-
  link.appendChild(image);
 
  if(ad.text){
-
   const caption=document.createElement("p");
-
   caption.textContent=ad.text;
-
   link.appendChild(caption);
  }
 
  slot.replaceChildren(link);
-
  slot.classList.add("is-visible");
 }
 
@@ -926,147 +891,102 @@ renderAd("ad-middle",rasadAds.middle);
 renderAd("ad-bottom",rasadAds.bottom);
 renderAd("ad-article",rasadAds.article);
 
-
 /* جستجو */
 function focusSearch(){
-
  document.getElementById("searchInput").focus();
-
- window.scrollTo({
-  top:0,
-  behavior:"smooth"
- });
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function filterNews(category,button){
-
  currentCategory=category;
 
  document.querySelectorAll(".category").forEach(function(item){
-
   item.classList.remove("active");
-
  });
 
- if(button){
-
-  button.classList.add("active");
- }
+ if(button)button.classList.add("active");
 
  document.querySelectorAll("#newsList .news-card").forEach(function(card){
-
-  card.style.display =
+  card.style.display=
    category==="همه" || card.dataset.category===category
-   ? "flex":"none";
-
+   ?"flex":"none";
  });
 
  showHomeNav();
 }
 
 function searchNews(){
-
  let value=document.getElementById("searchInput").value.trim();
 
  document.querySelectorAll("#newsList .news-card").forEach(function(card){
-
   let categoryMatch=currentCategory==="همه" ||
    card.dataset.category===currentCategory;
 
-  card.style.display =
+  card.style.display=
    card.innerText.includes(value) && categoryMatch
-   ? "flex":"none";
-
+   ?"flex":"none";
  });
 }
 
 document.getElementById("searchInput").addEventListener("input",searchNews);
 
-
 /* ذخیره خبرها */
 function toggleSave(button){
-
  button.classList.toggle("saved");
-
  button.textContent=button.classList.contains("saved")?"★":"☆";
-
  saveBookmarks();
 }
 
 function saveBookmarks(){
-
  let saved=[];
 
  document.querySelectorAll("#newsList .save-btn.saved").forEach(function(button){
-
   saved.push(button.closest(".news-card").outerHTML);
-
  });
 
  localStorage.setItem("rasadSaved",JSON.stringify(saved));
 }
 
 function showSaved(button){
-
  document.getElementById("homeContent").style.display="none";
-
  document.getElementById("articleView").style.display="none";
-
  document.getElementById("savedContent").style.display="block";
 
  let list=document.getElementById("savedList");
 
  list.innerHTML=localStorage.getItem("rasadSaved")
-  ? JSON.parse(localStorage.getItem("rasadSaved")).join("")
-  : '<div class="empty">هنوز خبری ذخیره نکرده‌اید.</div>';
+  ?JSON.parse(localStorage.getItem("rasadSaved")).join("")
+  :'<div class="empty">هنوز خبری ذخیره نکرده‌اید.</div>';
 
  setActiveNav(button);
 }
 
-
 /* خانه */
 function showHome(button){
-
  document.getElementById("homeContent").style.display="block";
-
  document.getElementById("savedContent").style.display="none";
-
  document.getElementById("articleView").style.display="none";
-
  setActiveNav(button);
 }
 
 function showHomeNav(){
-
  document.getElementById("homeContent").style.display="block";
-
  document.getElementById("savedContent").style.display="none";
-
  document.getElementById("articleView").style.display="none";
 }
 
-
-/* انتخاب منوی پایین */
+/* منوی پایین */
 function setActiveNav(button){
-
  document.querySelectorAll(".nav-item").forEach(function(item){
-
   item.classList.remove("active");
-
  });
 
- if(button){
-
-  button.classList.add("active");
- }
+ if(button)button.classList.add("active");
 }
-
 
 /* دسته‌بندی‌ها */
 function showCategories(button){
-
  showHomeNav();
-
  setActiveNav(button);
 
  document.querySelector(".categories").scrollIntoView({
@@ -1075,26 +995,18 @@ function showCategories(button){
  });
 }
 
-
 /* ارتباط با ما */
 function showContact(){
-
  const modal=document.getElementById("contactModal");
-
  modal.classList.add("open");
-
  modal.setAttribute("aria-hidden","false");
 }
 
 function closeContact(){
-
  const modal=document.getElementById("contactModal");
-
  modal.classList.remove("open");
-
  modal.setAttribute("aria-hidden","true");
 }
-
 </script>
 
 </body>
