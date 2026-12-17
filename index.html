@@ -1049,3 +1049,16 @@ function closeContact(){
 document.addEventListener("keydown",function(event){
 
  if(event.key= 
+     modal.classList.remove("open");
+ modal.setAttribute("aria-hidden","true");
+}
+
+document.addEventListener("keydown",function(event){
+ if(event.key==="Escape"){
+  closeContact();
+ }
+});
+</script>
+
+</body>
+</html>
