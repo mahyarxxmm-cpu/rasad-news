@@ -40,18 +40,18 @@ button{cursor:pointer}
  padding:15px;
 }
 
-/* سربرگ حرفه‌ای */
+/* سربرگ و لوگوی اصلی */
 header{
  display:flex;
  align-items:center;
  justify-content:space-between;
- gap:10px;
- padding:12px 14px;
+ gap:8px;
+ padding:12px 13px;
  background:linear-gradient(120deg,#fff,#f5fcff);
  border:1px solid #fff;
  border-radius:22px;
  box-shadow:0 5px 22px #4d9eb51a;
- min-height:105px;
+ min-height:125px;
 }
 
 .brand{
@@ -63,8 +63,8 @@ header{
 }
 
 .logo{
- width:92px;
- height:82px;
+ width:112px;
+ height:105px;
  flex-shrink:0;
  object-fit:contain;
  display:block;
@@ -73,17 +73,18 @@ header{
 .brand-copy{
  display:flex;
  flex-direction:column;
+ align-items:flex-start;
  gap:7px;
  min-width:0;
 }
 
 .brand-name{
- font-size:23px;
+ font-size:27px;
  font-weight:900;
  color:#176da9;
  letter-spacing:-1px;
  white-space:nowrap;
- text-shadow:0 2px 8px #258bd125;
+ text-shadow:0 2px 9px #258bd125;
 }
 
 .brand-name span{
@@ -93,23 +94,24 @@ header{
  color:transparent;
 }
 
+.brand-line{
+ width:75px;
+ height:4px;
+ border-radius:5px;
+ background:linear-gradient(90deg,#258bd1,#55b99b);
+ box-shadow:0 2px 7px #258bd133;
+}
+
 .brand-caption{
  font-size:10px;
  color:#78909e;
  white-space:nowrap;
- letter-spacing:.2px;
-}
-
-.brand-line{
- width:55px;
- height:3px;
- border-radius:5px;
- background:linear-gradient(90deg,#258bd1,#55b99b);
+ letter-spacing:.1px;
 }
 
 .header-actions{
  display:flex;
- gap:8px;
+ gap:7px;
  flex-shrink:0;
 }
 
@@ -581,13 +583,29 @@ footer{
 
 /* گوشی‌های کوچک */
 @media(max-width:380px){
- .logo{
-  width:70px;
-  height:70px;
+
+ header{
+  padding:10px 9px;
+  min-height:105px;
  }
 
- .brand-name{font-size:20px}
+ .logo{
+  width:88px;
+  height:88px;
+ }
+
+ .brand{gap:7px}
+
+ .brand-name{font-size:21px}
  .brand-caption{font-size:9px}
+ .brand-line{width:60px}
+
+ .header-actions{gap:5px}
+
+ .icon-btn{
+  width:36px;
+  height:36px;
+ }
 
  .tehran-date span{font-size:13px}
  .tehran-date strong{font-size:12px}
@@ -596,12 +614,6 @@ footer{
   width:90px;
   min-width:90px;
   height:100px;
- }
-
- .header-actions{gap:6px}
- .icon-btn{
-  width:38px;
-  height:38px;
  }
 }
 </style>
@@ -612,6 +624,7 @@ footer{
 
 <header>
  <div class="brand">
+
   <img
    class="logo"
    src="./rasad-news-logo-4k-1.png"
@@ -623,9 +636,11 @@ footer{
    <div class="brand-line"></div>
    <div class="brand-caption">روایت دقیق؛ نگاهی فراتر به خبرها</div>
   </div>
+
  </div>
 
  <div class="header-actions">
+
   <button class="icon-btn" onclick="focusSearch()" aria-label="جستجو">
    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
     <circle cx="10.8" cy="10.8" r="7.2"/>
@@ -641,6 +656,7 @@ footer{
     <path d="M17 19a5 5 0 0 1-5 3h-1"/>
    </svg>
   </button>
+
  </div>
 </header>
 
@@ -673,6 +689,7 @@ footer{
 </section>
 
 <div id="homeContent">
+
  <div class="section-title">
   <h2>آخرین اخبار</h2>
   <span>رصد نیوز</span>
@@ -733,6 +750,7 @@ footer{
     </div>
    </div>
   </article>
+
  </div>
 
  <div class="ad-slot" id="ad-bottom"></div>
@@ -750,12 +768,15 @@ footer{
 </div>
 
 <div class="contact-modal" id="contactModal" aria-hidden="true">
+
  <div class="contact-backdrop" onclick="closeContact()"></div>
 
  <section class="contact-panel" role="dialog" aria-modal="true">
+
   <button class="contact-close" onclick="closeContact()">×</button>
 
   <div class="contact-head">
+
    <div class="contact-head-icon">
     <svg viewBox="0 0 24 24">
      <path d="M4.5 13v-1.5a7.5 7.5 0 0 1 15 0V13"/>
@@ -769,6 +790,7 @@ footer{
     <h2>ارتباط با رصد نیوز</h2>
     <p>برای ارتباط با ما یکی از راه‌های زیر را انتخاب کنید.</p>
    </div>
+
   </div>
 
   <a class="contact-link" href="tel:09331247460">
@@ -780,6 +802,7 @@ footer{
    <span>ایمیل</span>
    <strong>mahyar13897@gmail.com</strong>
   </a>
+
  </section>
 </div>
 
@@ -790,9 +813,11 @@ footer{
  <br>
  تمامی حقوق محفوظ است.
 </footer>
+
 </div>
 
 <nav class="bottom-nav">
+
  <button class="nav-item active" onclick="showHome(this)">
   <svg viewBox="0 0 24 24">
    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
@@ -824,6 +849,7 @@ footer{
   </svg>
   <span>ذخیره‌ها</span>
  </button>
+
 </nav>
 
 <script>
@@ -831,6 +857,7 @@ let currentCategory="همه";
 
 /* تاریخ و ساعت ایران */
 function updateTehranClock(){
+
  const now=new Date();
 
  const dateText=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
@@ -865,7 +892,9 @@ const rasadAds={
 };
 
 function renderAd(slotId,ad){
+
  const slot=document.getElementById(slotId);
+
  if(!slot || !ad || !ad.image)return;
 
  const image=document.createElement("img");
@@ -893,11 +922,17 @@ renderAd("ad-article",rasadAds.article);
 
 /* جستجو */
 function focusSearch(){
+
  document.getElementById("searchInput").focus();
- window.scrollTo({top:0,behavior:"smooth"});
+
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
 }
 
 function filterNews(category,button){
+
  currentCategory=category;
 
  document.querySelectorAll(".category").forEach(function(item){
@@ -907,6 +942,7 @@ function filterNews(category,button){
  if(button)button.classList.add("active");
 
  document.querySelectorAll("#newsList .news-card").forEach(function(card){
+
   card.style.display=
    category==="همه" || card.dataset.category===category
    ?"flex":"none";
@@ -916,9 +952,11 @@ function filterNews(category,button){
 }
 
 function searchNews(){
+
  let value=document.getElementById("searchInput").value.trim();
 
  document.querySelectorAll("#newsList .news-card").forEach(function(card){
+
   let categoryMatch=currentCategory==="همه" ||
    card.dataset.category===currentCategory;
 
@@ -932,12 +970,16 @@ document.getElementById("searchInput").addEventListener("input",searchNews);
 
 /* ذخیره خبرها */
 function toggleSave(button){
+
  button.classList.toggle("saved");
+
  button.textContent=button.classList.contains("saved")?"★":"☆";
+
  saveBookmarks();
 }
 
 function saveBookmarks(){
+
  let saved=[];
 
  document.querySelectorAll("#newsList .save-btn.saved").forEach(function(button){
@@ -948,6 +990,7 @@ function saveBookmarks(){
 }
 
 function showSaved(button){
+
  document.getElementById("homeContent").style.display="none";
  document.getElementById("articleView").style.display="none";
  document.getElementById("savedContent").style.display="block";
@@ -963,13 +1006,16 @@ function showSaved(button){
 
 /* خانه */
 function showHome(button){
+
  document.getElementById("homeContent").style.display="block";
  document.getElementById("savedContent").style.display="none";
  document.getElementById("articleView").style.display="none";
+
  setActiveNav(button);
 }
 
 function showHomeNav(){
+
  document.getElementById("homeContent").style.display="block";
  document.getElementById("savedContent").style.display="none";
  document.getElementById("articleView").style.display="none";
@@ -977,6 +1023,7 @@ function showHomeNav(){
 
 /* منوی پایین */
 function setActiveNav(button){
+
  document.querySelectorAll(".nav-item").forEach(function(item){
   item.classList.remove("active");
  });
@@ -986,6 +1033,7 @@ function setActiveNav(button){
 
 /* دسته‌بندی‌ها */
 function showCategories(button){
+
  showHomeNav();
  setActiveNav(button);
 
@@ -997,17 +1045,14 @@ function showCategories(button){
 
 /* ارتباط با ما */
 function showContact(){
+
  const modal=document.getElementById("contactModal");
+
  modal.classList.add("open");
  modal.setAttribute("aria-hidden","false");
 }
 
 function closeContact(){
- const modal=document.getElementById("contactModal");
- modal.classList.remove("open");
- modal.setAttribute("aria-hidden","true");
-}
-</script>
 
-</body>
-</html>
+ const modal=document.getElementById("contactModal");
+ 
