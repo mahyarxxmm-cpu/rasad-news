@@ -40,51 +40,41 @@ button{cursor:pointer}
  padding:15px;
 }
 
-/* سربرگ و لوگوی اصلی */
+/* سربرگ بدون عکس */
 header{
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:8px;
- padding:12px 13px;
+ padding:18px 16px;
  background:linear-gradient(120deg,#fff,#f5fcff);
  border:1px solid #fff;
  border-radius:22px;
  box-shadow:0 5px 22px #4d9eb51a;
- min-height:125px;
+ min-height:115px;
 }
 
 .brand{
  display:flex;
  align-items:center;
- gap:10px;
  flex:1;
  min-width:0;
-}
-
-.logo{
- width:112px;
- height:105px;
- flex-shrink:0;
- object-fit:contain;
- display:block;
 }
 
 .brand-copy{
  display:flex;
  flex-direction:column;
  align-items:flex-start;
- gap:7px;
+ gap:9px;
  min-width:0;
 }
 
 .brand-name{
- font-size:27px;
+ font-size:30px;
  font-weight:900;
  color:#176da9;
  letter-spacing:-1px;
  white-space:nowrap;
- text-shadow:0 2px 9px #258bd125;
 }
 
 .brand-name span{
@@ -95,32 +85,30 @@ header{
 }
 
 .brand-line{
- width:75px;
+ width:95px;
  height:4px;
  border-radius:5px;
  background:linear-gradient(90deg,#258bd1,#55b99b);
- box-shadow:0 2px 7px #258bd133;
 }
 
 .brand-caption{
- font-size:10px;
+ font-size:11px;
  color:#78909e;
  white-space:nowrap;
- letter-spacing:.1px;
 }
 
 .header-actions{
  display:flex;
- gap:7px;
+ gap:8px;
  flex-shrink:0;
 }
 
 .icon-btn{
  border:0;
  background:#edf7fb;
- width:42px;
- height:42px;
- border-radius:13px;
+ width:44px;
+ height:44px;
+ border-radius:14px;
  font-size:19px;
  color:var(--ink);
  display:grid;
@@ -143,7 +131,7 @@ header{
  stroke-linejoin:round;
 }
 
-/* تاریخ و ساعت دیجیتال */
+/* تاریخ و ساعت */
 .tehran-clock-card{
  margin-top:12px;
  min-height:50px;
@@ -229,7 +217,7 @@ header{
  border-color:transparent;
 }
 
-/* بخش معرفی */
+/* معرفی */
 .hero{
  margin-top:8px;
  padding:21px;
@@ -415,7 +403,6 @@ header{
  align-items:center;
  gap:5px;
  min-width:68px;
- transition:color .2s;
 }
 
 .nav-item svg{
@@ -583,28 +570,20 @@ footer{
 
 /* گوشی‌های کوچک */
 @media(max-width:380px){
-
  header{
-  padding:10px 9px;
-  min-height:105px;
+  padding:14px 10px;
+  min-height:100px;
  }
 
- .logo{
-  width:88px;
-  height:88px;
- }
-
- .brand{gap:7px}
-
- .brand-name{font-size:21px}
+ .brand-name{font-size:24px}
  .brand-caption{font-size:9px}
- .brand-line{width:60px}
+ .brand-line{width:70px}
 
  .header-actions{gap:5px}
 
  .icon-btn{
-  width:36px;
-  height:36px;
+  width:37px;
+  height:37px;
  }
 
  .tehran-date span{font-size:13px}
@@ -620,23 +599,16 @@ footer{
 </head>
 
 <body>
+
 <div class="container">
 
 <header>
  <div class="brand">
-
-  <img
-   class="logo"
-   src="./rasad-news-logo-4k-1.png"
-   alt="لوگوی رصد نیوز"
-  >
-
   <div class="brand-copy">
    <div class="brand-name"><span>رصد نیوز</span></div>
    <div class="brand-line"></div>
    <div class="brand-caption">روایت دقیق؛ نگاهی فراتر به خبرها</div>
   </div>
-
  </div>
 
  <div class="header-actions">
@@ -773,7 +745,7 @@ footer{
 
  <section class="contact-panel" role="dialog" aria-modal="true">
 
-  <button class="contact-close" onclick="closeContact()">×</button>
+  <button class="contact-close" onclick="closeContact()" aria-label="بستن">×</button>
 
   <div class="contact-head">
 
@@ -923,7 +895,10 @@ renderAd("ad-article",rasadAds.article);
 /* جستجو */
 function focusSearch(){
 
- document.getElementById("searchInput").focus();
+ const input=document.getElementById("searchInput");
+
+ showHomeNav();
+ input.focus();
 
  window.scrollTo({
   top:0,
@@ -943,9 +918,13 @@ function filterNews(category,button){
 
  document.querySelectorAll("#newsList .news-card").forEach(function(card){
 
-  card.style.display=
-   category==="همه" || card.dataset.category===category
-   ?"flex":"none";
+  const categoryMatch=
+   category==="همه" || card.dataset.category===category;
+
+  const searchValue=document.getElementById("searchInput").value.trim();
+  const searchMatch=card.innerText.includes(searchValue);
+
+  card.style.display=categoryMatch && searchMatch ? "flex":"none";
  });
 
  showHomeNav();
@@ -953,16 +932,16 @@ function filterNews(category,button){
 
 function searchNews(){
 
- let value=document.getElementById("searchInput").value.trim();
+ const value=document.getElementById("searchInput").value.trim();
 
  document.querySelectorAll("#newsList .news-card").forEach(function(card){
 
-  let categoryMatch=currentCategory==="همه" ||
-   card.dataset.category===currentCategory;
+  const categoryMatch=
+   currentCategory==="همه" || card.dataset.category===currentCategory;
 
-  card.style.display=
-   card.innerText.includes(value) && categoryMatch
-   ?"flex":"none";
+  const searchMatch=card.innerText.includes(value);
+
+  card.style.display=categoryMatch && searchMatch ? "flex":"none";
  });
 }
 
@@ -980,7 +959,7 @@ function toggleSave(button){
 
 function saveBookmarks(){
 
- let saved=[];
+ const saved=[];
 
  document.querySelectorAll("#newsList .save-btn.saved").forEach(function(button){
   saved.push(button.closest(".news-card").outerHTML);
@@ -995,10 +974,18 @@ function showSaved(button){
  document.getElementById("articleView").style.display="none";
  document.getElementById("savedContent").style.display="block";
 
- let list=document.getElementById("savedList");
+ const list=document.getElementById("savedList");
 
- list.innerHTML=localStorage.getItem("rasadSaved")
-  ?JSON.parse(localStorage.getItem("rasadSaved")).join("")
+ let saved=[];
+
+ try{
+  saved=JSON.parse(localStorage.getItem("rasadSaved") || "[]");
+ }catch(error){
+  saved=[];
+ }
+
+ list.innerHTML=saved.length
+  ?saved.join("")
   :'<div class="empty">هنوز خبری ذخیره نکرده‌اید.</div>';
 
  setActiveNav(button);
@@ -1007,10 +994,7 @@ function showSaved(button){
 /* خانه */
 function showHome(button){
 
- document.getElementById("homeContent").style.display="block";
- document.getElementById("savedContent").style.display="none";
- document.getElementById("articleView").style.display="none";
-
+ showHomeNav();
  setActiveNav(button);
 }
 
@@ -1050,9 +1034,18 @@ function showContact(){
 
  modal.classList.add("open");
  modal.setAttribute("aria-hidden","false");
+ document.body.style.overflow="hidden";
 }
 
 function closeContact(){
 
  const modal=document.getElementById("contactModal");
- 
+
+ modal.classList.remove("open");
+ modal.setAttribute("aria-hidden","true");
+ document.body.style.overflow="";
+}
+
+document.addEventListener("keydown",function(event){
+
+ if(event.key= 
