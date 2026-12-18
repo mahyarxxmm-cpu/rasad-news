@@ -40,7 +40,7 @@ button{cursor:pointer}
  padding:15px;
 }
 
-/* سربرگ بدون عکس */
+/* سربرگ */
 header{
  display:flex;
  align-items:center;
@@ -607,7 +607,7 @@ footer{
   <div class="brand-copy">
    <div class="brand-name"><span>رصد نیوز</span></div>
    <div class="brand-line"></div>
-   <div class="brand-caption">روایت دقیق؛ نگاهی فراتر به خبرها</div>
+   <div class="brand-caption">پوشش تازه‌ترین اخبار ایران</div>
   </div>
  </div>
 
@@ -622,10 +622,8 @@ footer{
 
   <button class="icon-btn contact-icon" onclick="showContact()" aria-label="ارتباط با ما">
    <svg viewBox="0 0 24 24">
-    <path d="M4.5 13v-1.5a7.5 7.5 0 0 1 15 0V13"/>
-    <rect x="3" y="12" width="4" height="7" rx="2"/>
-    <rect x="17" y="12" width="4" height="7" rx="2"/>
-    <path d="M17 19a5 5 0 0 1-5 3h-1"/>
+    <path d="M4 5h16v11H9l-5 4z"/>
+    <path d="M8 9h8M8 12h5"/>
    </svg>
   </button>
 
@@ -655,7 +653,7 @@ footer{
 </div>
 
 <section class="hero">
- <small>🌱 رسانه خبری رصد نیوز</small>
+ <small>رسانه خبری رصد نیوز</small>
  <h2>نگاهی دقیق‌تر به خبرهای ایران</h2>
  <p>تازه‌ترین خبرها را در حوزه‌های سیاسی، اقتصادی، ورزشی و فرهنگ دنبال کنید.</p>
 </section>
@@ -751,10 +749,8 @@ footer{
 
    <div class="contact-head-icon">
     <svg viewBox="0 0 24 24">
-     <path d="M4.5 13v-1.5a7.5 7.5 0 0 1 15 0V13"/>
-     <rect x="3" y="12" width="4" height="7" rx="2"/>
-     <rect x="17" y="12" width="4" height="7" rx="2"/>
-     <path d="M17 19a5 5 0 0 1-5 3h-1"/>
+     <path d="M4 5h16v11H9l-5 4z"/>
+     <path d="M8 9h8M8 12h5"/>
     </svg>
    </div>
 
@@ -829,27 +825,31 @@ let currentCategory="همه";
 
 /* تاریخ و ساعت ایران */
 function updateTehranClock(){
+ try{
+  const now=new Date();
 
- const now=new Date();
+  const dateText=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
+   timeZone:"Asia/Tehran",
+   weekday:"long",
+   year:"numeric",
+   month:"long",
+   day:"numeric"
+  }).format(now);
 
- const dateText=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
-  timeZone:"Asia/Tehran",
-  weekday:"long",
-  year:"numeric",
-  month:"long",
-  day:"numeric"
- }).format(now);
+  const timeText=new Intl.DateTimeFormat("fa-IR",{
+   timeZone:"Asia/Tehran",
+   hour:"2-digit",
+   minute:"2-digit",
+   second:"2-digit",
+   hourCycle:"h23"
+  }).format(now);
 
- const timeText=new Intl.DateTimeFormat("fa-IR",{
-  timeZone:"Asia/Tehran",
-  hour:"2-digit",
-  minute:"2-digit",
-  second:"2-digit",
-  hourCycle:"h23"
- }).format(now);
-
- document.getElementById("tehranDate").textContent=dateText;
- document.getElementById("tehranTime").textContent=timeText;
+  document.getElementById("tehranDate").textContent=dateText;
+  document.getElementById("tehranTime").textContent=timeText;
+ }catch(error){
+  document.getElementById("tehranDate").textContent="تاریخ در دسترس نیست";
+  document.getElementById("tehranTime").textContent="--:--:--";
+ }
 }
 
 updateTehranClock();
@@ -864,7 +864,6 @@ const rasadAds={
 };
 
 function renderAd(slotId,ad){
-
  const slot=document.getElementById(slotId);
 
  if(!slot || !ad || !ad.image)return;
@@ -894,10 +893,10 @@ renderAd("ad-article",rasadAds.article);
 
 /* جستجو */
 function focusSearch(){
-
  const input=document.getElementById("searchInput");
 
  showHomeNav();
+ showHomeNavButton();
  input.focus();
 
  window.scrollTo({
@@ -907,7 +906,6 @@ function focusSearch(){
 }
 
 function filterNews(category,button){
-
  currentCategory=category;
 
  document.querySelectorAll(".category").forEach(function(item){
@@ -916,49 +914,38 @@ function filterNews(category,button){
 
  if(button)button.classList.add("active");
 
+ applyFilters();
+ showHomeNav();
+}
+
+function applyFilters(){
+ const searchValue=document.getElementById("searchInput").value.trim();
+
  document.querySelectorAll("#newsList .news-card").forEach(function(card){
-
   const categoryMatch=
-   category==="همه" || card.dataset.category===category;
+   currentCategory==="همه" || card.dataset.category===currentCategory;
 
-  const searchValue=document.getElementById("searchInput").value.trim();
   const searchMatch=card.innerText.includes(searchValue);
 
   card.style.display=categoryMatch && searchMatch ? "flex":"none";
  });
-
- showHomeNav();
 }
 
 function searchNews(){
-
- const value=document.getElementById("searchInput").value.trim();
-
- document.querySelectorAll("#newsList .news-card").forEach(function(card){
-
-  const categoryMatch=
-   currentCategory==="همه" || card.dataset.category===currentCategory;
-
-  const searchMatch=card.innerText.includes(value);
-
-  card.style.display=categoryMatch && searchMatch ? "flex":"none";
- });
+ showHomeNav();
+ applyFilters();
 }
 
 document.getElementById("searchInput").addEventListener("input",searchNews);
 
 /* ذخیره خبرها */
 function toggleSave(button){
-
  button.classList.toggle("saved");
-
  button.textContent=button.classList.contains("saved")?"★":"☆";
-
  saveBookmarks();
 }
 
 function saveBookmarks(){
-
  const saved=[];
 
  document.querySelectorAll("#newsList .save-btn.saved").forEach(function(button){
@@ -969,13 +956,11 @@ function saveBookmarks(){
 }
 
 function showSaved(button){
-
  document.getElementById("homeContent").style.display="none";
  document.getElementById("articleView").style.display="none";
  document.getElementById("savedContent").style.display="block";
 
  const list=document.getElementById("savedList");
-
  let saved=[];
 
  try{
@@ -993,21 +978,26 @@ function showSaved(button){
 
 /* خانه */
 function showHome(button){
-
  showHomeNav();
  setActiveNav(button);
 }
 
 function showHomeNav(){
-
  document.getElementById("homeContent").style.display="block";
  document.getElementById("savedContent").style.display="none";
  document.getElementById("articleView").style.display="none";
 }
 
+function showHomeNavButton(){
+ const buttons=document.querySelectorAll(".nav-item");
+ buttons.forEach(function(item){
+  item.classList.remove("active");
+ });
+ if(buttons[0])buttons[0].classList.add("active");
+}
+
 /* منوی پایین */
 function setActiveNav(button){
-
  document.querySelectorAll(".nav-item").forEach(function(item){
   item.classList.remove("active");
  });
@@ -1017,7 +1007,6 @@ function setActiveNav(button){
 
 /* دسته‌بندی‌ها */
 function showCategories(button){
-
  showHomeNav();
  setActiveNav(button);
 
@@ -1029,7 +1018,6 @@ function showCategories(button){
 
 /* ارتباط با ما */
 function showContact(){
-
  const modal=document.getElementById("contactModal");
 
  modal.classList.add("open");
@@ -1038,7 +1026,6 @@ function showContact(){
 }
 
 function closeContact(){
-
  const modal=document.getElementById("contactModal");
 
  modal.classList.remove("open");
@@ -1046,19 +1033,13 @@ function closeContact(){
  document.body.style.overflow="";
 }
 
-document.addEventListener("keydown",function(event){
-
- if(event.key= 
-     modal.classList.remove("open");
- modal.setAttribute("aria-hidden","true");
-}
-
+/* بستن پنجره با دکمه برگشت یا Escape */
 document.addEventListener("keydown",function(event){
  if(event.key==="Escape"){
   closeContact();
  }
 });
-</script>
 
+</script>
 </body>
-</html>
+ </html>
