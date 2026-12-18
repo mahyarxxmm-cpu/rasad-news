@@ -10,456 +10,440 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
---blue:#258bd1;
---green:#55b99b;
---ink:#17354a;
---muted:#718795;
+ --blue:#258bd1;
+ --green:#55b99b;
+ --ink:#17354a;
+ --muted:#718795;
 }
 body{
-font-family:Tahoma,Arial,sans-serif;
-background:linear-gradient(145deg,#eaf7fc,#f1faf5);
-color:var(--ink);
-padding-bottom:90px;
+ font-family:Tahoma,Arial,sans-serif;
+ background:linear-gradient(145deg,#eaf7fc,#f1faf5);
+ color:var(--ink);
+ padding-bottom:90px;
 }
 button,input{font-family:inherit}
 button{cursor:pointer}
 .container{max-width:760px;margin:auto;padding:14px}
 
-/* سربرگ */
-header{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
-padding:15px 17px;
-background:linear-gradient(120deg,#fff,#f5fcff);
-border:1px solid white;
-border-radius:22px;
-box-shadow:0 5px 22px #4d9eb51a;
-min-height:88px;
+/* سربرگ تصویری */
+.top-banner{
+ position:relative;
+ width:100%;
+ height:220px;
+ overflow:hidden;
+ border-radius:22px;
+ background:#d9eff8;
+ box-shadow:0 6px 24px #4d9eb51c;
 }
-.brand-name{
-font-size:29px;
-font-weight:900;
-letter-spacing:-1px;
-background:linear-gradient(110deg,#1769ad,#258bd1,#55b99b);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
+.top-banner img{
+ width:100%;
+ height:100%;
+ display:block;
+ object-fit:cover;
+ object-position:center;
 }
-.brand-line{
-width:105px;
-height:4px;
-border-radius:5px;
-background:linear-gradient(90deg,#258bd1,#55b99b);
-margin:7px 0;
-}
-.brand-caption{font-size:11px;color:#78909e}
 .support-btn{
-min-height:48px;
-padding:0 13px;
-border:1px solid #dceff6;
-border-radius:16px;
-background:linear-gradient(145deg,#e8f7ff,#eaf8f3);
-color:#1685c6;
-display:flex;
-align-items:center;
-gap:8px;
-font-size:12px;
-font-weight:bold;
+ position:absolute;
+ bottom:13px;
+ left:13px;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ padding:11px 15px;
+ border:1px solid #ffffff;
+ border-radius:15px;
+ background:#ffffffed;
+ color:#1685c6;
+ font-size:13px;
+ font-weight:bold;
+ box-shadow:0 4px 15px #17354a22;
 }
 .support-btn svg{
-width:24px;
-height:24px;
-fill:none;
-stroke:currentColor;
-stroke-width:1.8;
+ width:23px;height:23px;
+ fill:none;stroke:currentColor;
+ stroke-width:1.8;
 }
-
-/* آثار تاریخی */
-.heritage-wrap{
-margin-top:13px;
-padding:7px;
-background:white;
-border:1px solid #e1eff3;
-border-radius:20px;
-box-shadow:0 5px 18px #3e8fa00c;
-}
-.heritage-banner{
-width:100%;
-height:165px;
-border-radius:15px;
-background-image:url('./heritage-banner.webp');
-background-size:cover;
-background-position:center;
-background-repeat:no-repeat;
-}
-.heritage-caption{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:8px;
-padding:10px 5px 3px;
-color:#557284;
-font-size:11px;
-}
-.heritage-caption strong{color:#176da9;font-size:12px}
 
 /* ساعت و تاریخ */
 .tehran-clock-card{
-margin-top:12px;
-padding:13px 10px;
-background:#ffffffc9;
-border:1px solid white;
-border-radius:17px;
+ margin-top:13px;
+ padding:15px 13px;
+ background:#ffffffd9;
+ border:1px solid white;
+ border-radius:18px;
+ box-shadow:0 4px 16px #3e8fa00c;
 }
 .tehran-date{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
 }
-.tehran-date strong{font-size:12px}
+.date-part,.time-part{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ min-width:0;
+}
+.date-part svg,.time-part svg{
+ width:22px;height:22px;
+ flex-shrink:0;
+ fill:none;stroke:var(--blue);
+ stroke-width:2;
+}
+.tehran-date strong{
+ font-size:12px;
+ font-weight:normal;
+}
 .tehran-date span{
-direction:ltr;
-font-size:15px;
-font-weight:bold;
-color:var(--blue);
-white-space:nowrap;
+ direction:ltr;
+ font-size:14px;
+ font-weight:bold;
+ color:var(--blue);
+ white-space:nowrap;
+}
+.clock-divider{
+ width:1px;
+ height:34px;
+ background:#b9dce8;
 }
 
 /* جستجو */
 .search-box{
-display:flex;
-gap:8px;
-margin-top:15px;
-background:white;
-padding:9px;
-border-radius:17px;
-border:1px solid #dceef3;
+ display:flex;
+ gap:8px;
+ margin-top:15px;
+ background:white;
+ padding:9px;
+ border-radius:18px;
+ border:1px solid #dceef3;
+ box-shadow:0 4px 15px #3e8fa00c;
 }
 .search-box input{
-flex:1;
-min-width:0;
-border:0;
-outline:0;
-font-size:14px;
-background:transparent;
-color:var(--ink);
+ flex:1;
+ min-width:0;
+ border:0;
+ outline:0;
+ font-size:14px;
+ background:transparent;
+ color:var(--ink);
+ padding:8px;
 }
 .search-box button{
-border:0;
-background:linear-gradient(120deg,#258bd1,#55b99b);
-color:white;
-padding:10px 17px;
-border-radius:12px;
+ border:0;
+ background:linear-gradient(120deg,#258bd1,#55b99b);
+ color:white;
+ padding:11px 19px;
+ border-radius:13px;
 }
 
 /* دسته‌بندی */
 .categories{
-display:flex;
-gap:8px;
-overflow-x:auto;
-padding:16px 0 12px;
-scrollbar-width:none;
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ padding:17px 0 13px;
+ scrollbar-width:none;
 }
 .categories::-webkit-scrollbar{display:none}
 .category{
-border:1px solid #dcecf0;
-border-radius:30px;
-padding:10px 17px;
-white-space:nowrap;
-background:white;
-color:var(--ink);
-font-size:13px;
+ border:1px solid #dcecf0;
+ border-radius:30px;
+ padding:11px 19px;
+ white-space:nowrap;
+ background:white;
+ color:var(--ink);
+ font-size:13px;
 }
 .category.active{
-background:linear-gradient(120deg,#258bd1,#55b99b);
-color:white;
-border-color:transparent;
+ background:linear-gradient(120deg,#258bd1,#55b99b);
+ color:white;
+ border-color:transparent;
 }
 
-/* معرفی */
+/* معرفی سایت */
 .hero{
-margin-top:8px;
-padding:20px;
-border-radius:22px;
-background:linear-gradient(120deg,#d9f1fb,#dff5e9);
-border:1px solid white;
-box-shadow:0 7px 22px #68aabe18;
+ margin-top:8px;
+ padding:22px;
+ border-radius:22px;
+ background:linear-gradient(120deg,#d9f1fb,#dff5e9);
+ border:1px solid white;
+ box-shadow:0 7px 22px #68aabe18;
 }
 .hero small{color:#4288a5;font-size:12px}
-.hero h2{font-size:20px;margin:10px 0;line-height:1.9}
-.hero p{font-size:12px;color:#577181;line-height:2.2}
+.hero h2{font-size:21px;margin:10px 0;line-height:1.9}
+.hero p{font-size:13px;color:#577181;line-height:2.2}
 
 /* اخبار */
 .section-title{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin:23px 2px 14px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin:24px 2px 14px;
 }
-.section-title h2{font-size:18px}
+.section-title h2{font-size:19px}
 .section-title span{font-size:11px;color:var(--muted)}
 .news-list{display:grid;gap:13px}
 .news-card{
-background:white;
-border:1px solid #e3eff2;
-border-radius:19px;
-padding:12px;
-display:flex;
-gap:12px;
-box-shadow:0 5px 18px #3e8fa00c;
-cursor:pointer;
+ background:white;
+ border:1px solid #e3eff2;
+ border-radius:19px;
+ padding:12px;
+ display:flex;
+ gap:12px;
+ box-shadow:0 5px 18px #3e8fa00c;
+ cursor:pointer;
 }
 .news-image{
-width:105px;
-min-width:105px;
-height:105px;
-border-radius:14px;
-display:grid;
-place-items:center;
-font-size:34px;
-background:linear-gradient(145deg,#d6effb,#d9f2e7);
+ width:108px;
+ min-width:108px;
+ height:108px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ font-size:35px;
+ background:linear-gradient(145deg,#d6effb,#d9f2e7);
 }
 .news-info{flex:1;min-width:0}
 .news-category{
-display:inline-block;
-padding:5px 10px;
-border-radius:20px;
-font-size:10px;
-background:#e9f6fb;
-color:#258bd1;
+ display:inline-block;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:10px;
+ background:#e9f6fb;
+ color:#258bd1;
 }
 .news-info h3{font-size:14px;line-height:1.9;margin:7px 0}
 .news-info p{font-size:11px;color:var(--muted);line-height:1.9}
 .news-meta{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-top:8px;
-font-size:10px;
-color:#82949e;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:8px;
+ font-size:10px;
+ color:#82949e;
 }
 .save-btn{
-border:0;
-background:#edf7fb;
-width:32px;
-height:30px;
-border-radius:9px;
-font-size:17px;
-color:#557284;
+ border:0;
+ background:#edf7fb;
+ width:34px;
+ height:32px;
+ border-radius:9px;
+ font-size:19px;
+ color:#557284;
 }
 .save-btn.saved{background:#dff4e9;color:#299c76}
 
 /* جزئیات خبر */
 .article-view{
-display:none;
-background:white;
-border:1px solid #e3eff2;
-border-radius:21px;
-padding:17px;
-margin-top:15px;
-box-shadow:0 6px 22px #3e8fa00c;
+ display:none;
+ background:white;
+ border:1px solid #e3eff2;
+ border-radius:21px;
+ padding:17px;
+ margin-top:15px;
+ box-shadow:0 6px 22px #3e8fa00c;
 }
 .article-toolbar{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-bottom:15px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:15px;
 }
 .back-btn{
-border:0;
-background:#eaf6fb;
-color:#187fbd;
-padding:11px 16px;
-border-radius:12px;
-font-size:13px;
-font-weight:bold;
+ border:0;
+ background:#eaf6fb;
+ color:#187fbd;
+ padding:11px 16px;
+ border-radius:12px;
+ font-size:13px;
+ font-weight:bold;
 }
 .article-category{
-display:inline-block;
-padding:6px 11px;
-border-radius:20px;
-font-size:11px;
-background:#e9f6fb;
-color:#258bd1;
-margin-bottom:10px;
+ display:inline-block;
+ padding:6px 11px;
+ border-radius:20px;
+ font-size:11px;
+ background:#e9f6fb;
+ color:#258bd1;
+ margin-bottom:10px;
 }
 .article-view h1{font-size:20px;line-height:2;margin-bottom:12px}
 .article-lead{
-font-size:14px!important;
-font-weight:bold;
-color:#496879!important;
-background:#f2f9fb;
-padding:13px;
-border-radius:13px;
-margin:10px 0 15px;
+ font-size:14px!important;
+ font-weight:bold;
+ color:#496879!important;
+ background:#f2f9fb;
+ padding:13px;
+ border-radius:13px;
+ margin:10px 0 15px;
 }
 .article-view p{
-font-size:13px;
-line-height:2.5;
-color:#526b7a;
-margin-bottom:13px;
+ font-size:13px;
+ line-height:2.5;
+ color:#526b7a;
+ margin-bottom:13px;
 }
 .article-date{font-size:11px;color:#82949e}
 
 /* تبلیغات */
 .ad-slot{display:none}
 .ad-slot.is-visible{
-display:block;
-margin:14px 0;
-padding:8px;
-background:white;
-border:1px solid #e3eff2;
-border-radius:17px;
+ display:block;
+ margin:14px 0;
+ padding:8px;
+ background:white;
+ border:1px solid #e3eff2;
+ border-radius:17px;
 }
 .ad-slot img{
-display:block;
-width:100%;
-height:auto;
-max-height:190px;
-object-fit:cover;
-border-radius:12px;
+ display:block;
+ width:100%;
+ height:auto;
+ max-height:190px;
+ object-fit:cover;
+ border-radius:12px;
 }
 
 /* ارتباط با ما */
 .contact-modal{
-display:none;
-position:fixed;
-inset:0;
-z-index:100;
-align-items:flex-end;
-justify-content:center;
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:100;
+ align-items:flex-end;
+ justify-content:center;
 }
 .contact-modal.open{display:flex}
 .contact-backdrop{
-position:absolute;
-inset:0;
-background:#102b40a6;
-backdrop-filter:blur(4px);
+ position:absolute;
+ inset:0;
+ background:#102b40a6;
+ backdrop-filter:blur(4px);
 }
 .contact-panel{
-position:relative;
-width:min(100%,560px);
-padding:27px 20px calc(28px + env(safe-area-inset-bottom));
-background:white;
-border-radius:25px 25px 0 0;
-box-shadow:0 -8px 35px #17354a22;
+ position:relative;
+ width:min(100%,560px);
+ padding:28px 20px calc(28px + env(safe-area-inset-bottom));
+ background:white;
+ border-radius:25px 25px 0 0;
+ box-shadow:0 -8px 35px #17354a22;
+ animation:slideUp .22s ease;
+}
+@keyframes slideUp{
+ from{transform:translateY(40px);opacity:0}
+ to{transform:translateY(0);opacity:1}
 }
 .contact-close{
-position:absolute;
-left:17px;
-top:14px;
-border:0;
-width:36px;
-height:36px;
-border-radius:12px;
-background:#edf7fb;
-color:#31566c;
-font-size:24px;
+ position:absolute;
+ left:17px;
+ top:14px;
+ border:0;
+ width:36px;
+ height:36px;
+ border-radius:12px;
+ background:#edf7fb;
+ color:#31566c;
+ font-size:24px;
 }
 .contact-head{
-display:flex;
-align-items:center;
-gap:12px;
-margin-bottom:17px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:17px;
 }
 .contact-head-icon{
-width:48px;
-height:48px;
-border-radius:16px;
-display:grid;
-place-items:center;
-background:linear-gradient(145deg,#e6f7ff,#e4f7ef);
-color:#1685c6;
-font-size:24px;
+ width:48px;
+ height:48px;
+ border-radius:16px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(145deg,#e6f7ff,#e4f7ef);
+ color:#1685c6;
+ font-size:24px;
 }
 .contact-panel h2{font-size:18px;margin-bottom:5px}
 .contact-panel p{
-font-size:12px;
-line-height:2;
-color:var(--muted);
+ font-size:12px;
+ line-height:2;
+ color:var(--muted);
 }
 .contact-link{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-text-decoration:none;
-color:var(--ink);
-background:#f3f9fc;
-border:1px solid #e2f0f4;
-border-radius:15px;
-padding:15px;
-margin-top:10px;
-font-size:13px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ text-decoration:none;
+ color:var(--ink);
+ background:#f3f9fc;
+ border:1px solid #e2f0f4;
+ border-radius:15px;
+ padding:15px;
+ margin-top:10px;
+ font-size:13px;
 }
 .contact-link strong{
-direction:ltr;
-color:#187fbd;
-font-size:12px;
-overflow-wrap:anywhere;
+ direction:ltr;
+ color:#187fbd;
+ font-size:12px;
+ overflow-wrap:anywhere;
 }
 
 /* پایین سایت */
 footer{
-text-align:center;
-padding:28px 10px;
-font-size:11px;
-line-height:2.2;
-color:#82949e;
+ text-align:center;
+ padding:28px 10px;
+ font-size:11px;
+ line-height:2.2;
+ color:#82949e;
 }
 .bottom-nav{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-z-index:10;
-background:#ffffffed;
-backdrop-filter:blur(12px);
-border-top:1px solid #dcebf0;
-display:flex;
-justify-content:space-around;
-padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ z-index:10;
+ background:#ffffffed;
+ backdrop-filter:blur(12px);
+ border-top:1px solid #dcebf0;
+ display:flex;
+ justify-content:space-around;
+ padding:10px 5px calc(10px + env(safe-area-inset-bottom));
 }
 .nav-item{
-border:0;
-background:none;
-color:#82949e;
-font-size:11px;
-display:flex;
-flex-direction:column;
-align-items:center;
-gap:5px;
-min-width:68px;
+ border:0;
+ background:none;
+ color:#82949e;
+ font-size:11px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:5px;
+ min-width:68px;
 }
 .nav-item svg{
-width:24px;
-height:24px;
-fill:none;
-stroke:currentColor;
-stroke-width:1.8;
-stroke-linecap:round;
-stroke-linejoin:round;
+ width:24px;height:24px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
 .nav-item.active{color:var(--blue)}
 .empty{
-text-align:center;
-padding:35px 10px;
-color:var(--muted);
-background:white;
-border-radius:18px;
+ text-align:center;
+ padding:35px 10px;
+ color:var(--muted);
+ background:white;
+ border-radius:18px;
 }
 @media(max-width:390px){
-.container{padding:10px}
-header{padding:13px 12px;min-height:78px}
-.brand-name{font-size:25px}
-.brand-caption{font-size:10px}
-.support-btn{min-height:43px;padding:0 10px;font-size:11px}
-.heritage-banner{height:130px}
-.news-image{width:88px;min-width:88px;height:96px}
-.news-info h3{font-size:13px}
+ .container{padding:10px}
+ .top-banner{height:180px}
+ .news-image{width:88px;min-width:88px;height:96px}
+ .news-info h3{font-size:13px}
+ .tehran-date strong{font-size:10px}
+ .tehran-date span{font-size:12px}
 }
 </style>
 </head>
@@ -467,12 +451,10 @@ header{padding:13px 12px;min-height:78px}
 <body>
 <div class="container">
 
-<header>
- <div>
-  <div class="brand-name">رصد نیوز</div>
-  <div class="brand-line"></div>
-  <div class="brand-caption">پوشش تازه‌ترین اخبار ایران</div>
- </div>
+<header class="top-banner">
+ <img src="./rasad-news-header.jpg"
+      alt="رصد نیوز؛ پوشش تازه‌ترین اخبار ایران"
+      onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(120deg,#d9f1fb,#dff5e9)'">
 
  <button type="button" class="support-btn" onclick="showContact()">
   <svg viewBox="0 0 24 24">
@@ -485,20 +467,26 @@ header{padding:13px 12px;min-height:78px}
  </button>
 </header>
 
-<!-- تصویر آثار تاریخی -->
-<section class="heritage-wrap">
- <div class="heritage-banner" role="img" aria-label="آثار تاریخی و تمدن ایران"></div>
- <div class="heritage-caption">
-  <strong>ایران؛ سرزمین تاریخ و تمدن</strong>
-  <span>میراث ماندگار ایران</span>
- </div>
-</section>
-
 <!-- ساعت و تاریخ -->
 <div class="tehran-clock-card">
  <div class="tehran-date">
-  <strong id="tehranDate">در حال دریافت تاریخ...</strong>
-  <span id="tehranTime">--:--:--</span>
+  <div class="date-part">
+   <svg viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="16" rx="2"/>
+    <path d="M16 3v4M8 3v4M3 10h18"/>
+   </svg>
+   <strong id="tehranDate">در حال دریافت تاریخ...</strong>
+  </div>
+
+  <div class="clock-divider"></div>
+
+  <div class="time-part">
+   <svg viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 7v5l3 2"/>
+   </svg>
+   <span id="tehranTime">--:--:--</span>
+  </div>
  </div>
 </div>
 
@@ -526,7 +514,6 @@ header{padding:13px 12px;min-height:78px}
 </section>
 
 <div id="homeContent">
-
  <div class="section-title">
   <h2>آخرین اخبار</h2>
   <span>رصد نیوز</span>
@@ -612,7 +599,7 @@ header{padding:13px 12px;min-height:78px}
  <div class="ad-slot" id="ad-article"></div>
 </div>
 
-<!-- پنجره ارتباط با ما -->
+<!-- ارتباط با ما -->
 <div class="contact-modal" id="contactModal" aria-hidden="true">
  <div class="contact-backdrop" onclick="closeContact()"></div>
 
@@ -666,7 +653,7 @@ header{padding:13px 12px;min-height:78px}
   <span>دسته‌بندی‌ها</span>
  </button>
 
- <button class="nav-item" onclick="focusSearch()">
+ <button class="nav-item" onclick="focusSearch(this)">
   <svg viewBox="0 0 24 24">
    <circle cx="10.8" cy="10.8" r="7.2"/>
    <path d="m16.2 16.2 4.3 4.3"/>
@@ -685,39 +672,6 @@ header{padding:13px 12px;min-height:78px}
 <script>
 let currentCategory="همه";
 
-/* ساعت و تاریخ ایران */
-function updateTehranClock(){
- const dateEl=document.getElementById("tehranDate");
- const timeEl=document.getElementById("tehranTime");
-
- try{
-  const now=new Date();
-
-  dateEl.textContent=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
-   timeZone:"Asia/Tehran",
-   weekday:"long",
-   year:"numeric",
-   month:"long",
-   day:"numeric"
-  }).format(now);
-
-  timeEl.textContent=new Intl.DateTimeFormat("fa-IR",{
-   timeZone:"Asia/Tehran",
-   hour:"2-digit",
-   minute:"2-digit",
-   second:"2-digit",
-   hourCycle:"h23"
-  }).format(now);
-
- }catch(error){
-  dateEl.textContent="تاریخ در دسترس نیست";
-  timeEl.textContent="--:--:--";
- }
-}
-updateTehranClock();
-setInterval(updateTehranClock,1000);
-
-/* اطلاعات نمونه خبرها */
 const articleData={
  news1:{
   category:"سیاسی",
@@ -757,39 +711,88 @@ const articleData={
  }
 };
 
+/* ساعت و تاریخ ایران */
+function updateTehranClock(){
+ const dateEl=document.getElementById("tehranDate");
+ const timeEl=document.getElementById("tehranTime");
+
+ try{
+  const now=new Date();
+
+  dateEl.textContent=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
+   timeZone:"Asia/Tehran",
+   weekday:"long",
+   year:"numeric",
+   month:"long",
+   day:"numeric"
+  }).format(now);
+
+  timeEl.textContent=new Intl.DateTimeFormat("fa-IR",{
+   timeZone:"Asia/Tehran",
+   hour:"2-digit",
+   minute:"2-digit",
+   second:"2-digit",
+   hourCycle:"h23"
+  }).format(now);
+
+ }catch(error){
+  dateEl.textContent="تاریخ در دسترس نیست";
+  timeEl.textContent="--:--:--";
+ }
+}
+updateTehranClock();
+setInterval(updateTehranClock,1000);
+
 /* جستجو و دسته‌بندی */
 function applyFilters(){
  const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ let visible=0;
 
  document.querySelectorAll("#newsList .news-card").forEach(card=>{
   const categoryOK=currentCategory==="همه"||card.dataset.category===currentCategory;
   const textOK=card.innerText.toLowerCase().includes(q);
-  card.style.display=categoryOK&&textOK?"flex":"none";
+  const show=categoryOK&&textOK;
+  card.style.display=show?"flex":"none";
+  if(show)visible++;
  });
+
+ let empty=document.getElementById("noResults");
+ if(!visible){
+  if(!empty){
+   empty=document.createElement("div");
+   empty.id="noResults";
+   empty.className="empty";
+   empty.textContent="خبری با این مشخصات پیدا نشد.";
+   document.getElementById("newsList").appendChild(empty);
+  }
+ }else if(empty){
+  empty.remove();
+ }
 }
 
 function filterNews(category,button){
  currentCategory=category;
  document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
  if(button)button.classList.add("active");
- applyFilters();
  showHomeContent();
+ applyFilters();
 }
 
 function searchNews(){
  showHomeContent();
  applyFilters();
 }
+
 document.getElementById("searchInput").addEventListener("input",searchNews);
 
-function focusSearch(){
+function focusSearch(button){
  showHomeContent();
- setActiveNav(document.querySelectorAll(".nav-item")[2]);
+ setActiveNav(button);
  document.getElementById("searchInput").focus();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* نمایش جزئیات خبر */
+/* جزئیات خبر */
 function openArticle(id){
  const a=articleData[id];
  if(!a)return;
@@ -800,6 +803,12 @@ function openArticle(id){
  const view=document.getElementById("articleView");
  view.style.display="block";
 
+ fillArticle(a);
+ history.pushState({page:"article",id:id},"","#article-"+id);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function fillArticle(a){
  document.getElementById("articleCategory").textContent=a.category;
  document.getElementById("articleTitle").textContent=a.title;
  document.getElementById("articleLead").textContent=a.lead;
@@ -813,9 +822,6 @@ function openArticle(id){
   p.textContent=text;
   body.appendChild(p);
  });
-
- history.pushState({page:"article",id:id},"","#article-"+id);
- window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function backToNews(){
@@ -826,32 +832,15 @@ function backToNews(){
  }
 }
 
-function showArticleWithoutHistory(id){
- const a=articleData[id];
- if(!a)return;
-
- document.getElementById("homeContent").style.display="none";
- document.getElementById("savedContent").style.display="none";
- document.getElementById("articleView").style.display="block";
-
- document.getElementById("articleCategory").textContent=a.category;
- document.getElementById("articleTitle").textContent=a.title;
- document.getElementById("articleLead").textContent=a.lead;
- document.getElementById("articleDate").textContent="امروز";
-
- const body=document.getElementById("articleBody");
- body.replaceChildren();
-
- a.body.forEach(text=>{
-  const p=document.createElement("p");
-  p.textContent=text;
-  body.appendChild(p);
- });
-}
-
 window.addEventListener("popstate",()=>{
  if(location.hash.startsWith("#article-")){
-  showArticleWithoutHistory(location.hash.replace("#article-",""));
+  const id=location.hash.replace("#article-","");
+  if(articleData[id]){
+   document.getElementById("homeContent").style.display="none";
+   document.getElementById("savedContent").style.display="none";
+   document.getElementById("articleView").style.display="block";
+   fillArticle(articleData[id]);
+  }
  }else{
   showHomeContent();
  }
@@ -861,4 +850,14 @@ window.addEventListener("popstate",()=>{
 function getSaved(){
  try{
   return JSON.parse(localStorage.getItem("rasadSavedIds")||"[]");
- }ca
+ }catch(error){
+  return [];
+ }
+}
+
+function toggleSave(event,id){
+ event.stopPropagation();
+ let saved=getSaved();
+
+ if(saved.includes(id)){
+  saved=saved.filter(x=>x!==id
