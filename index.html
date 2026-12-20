@@ -2,20 +2,20 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#eaf7fb">
 <meta name="description" content="رصد نیوز؛ تازه‌ترین اخبار ایران در حوزه‌های سیاسی، اقتصادی، ورزشی و فرهنگ">
-<link rel="icon" type="image/png" href="./favicon.png">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="manifest" href="./manifest.webmanifest">
 <title>رصد نیوز | آخرین اخبار ایران</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--blue:#258bd1;--blue2:#65bce9;--green:#55b99b;--ink:#17354a;--muted:#718795}
 body{font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#eaf7fc,#f1faf5);color:var(--ink);padding-bottom:88px}
-button,input{font-family:inherit}button{cursor:pointer}.container{max-width:760px;margin:auto;padding:14px}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.container{max-width:760px;margin:auto;padding:14px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;background:linear-gradient(120deg,#fff,#f5fcff);border:1px solid #fff;border-radius:22px;box-shadow:0 5px 22px #4d9eb51a;min-height:88px}
-.brand{display:flex;align-items:center;min-width:0}.brand-copy{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.brand{display:flex;align-items:center;min-width:0}
+.brand-copy{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
 .brand-name{font-size:29px;font-weight:900;letter-spacing:-1px;white-space:nowrap;background:linear-gradient(110deg,#1769ad,#258bd1,#55b99b);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand-line{width:105px;height:4px;border-radius:5px;background:linear-gradient(90deg,#258bd1,#55b99b)}
 .brand-caption{font-size:11px;color:#78909e;white-space:nowrap}
@@ -31,161 +31,394 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .banner-support svg{width:22px;height:22px}
 .tehran-clock-card{margin-top:10px;min-height:56px;display:flex;align-items:center;padding:12px 15px;background:#fff;border:1px solid #e0eef2;border-radius:16px;box-shadow:0 4px 15px #3e8fa00b}
 .tehran-date{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
-.tehran-date strong{font-size:12px;font-weight:600;color:var(--ink);line-height:1.8}.tehran-date span{direction:ltr;font-size:15px;font-weight:800;color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums;background:#eef8fc;padding:7px 10px;border-radius:10px}
+.tehran-date strong{font-size:12px;font-weight:600;color:var(--ink);line-height:1.8}
+.tehran-date span{direction:ltr;font-size:15px;font-weight:800;color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums;background:#eef8fc;padding:7px 10px;border-radius:10px}
 .search-box{display:flex;gap:8px;margin-top:12px;background:#fff;padding:9px;border-radius:16px;border:1px solid #dceef3}
-.search-box input{flex:1;min-width:0;border:0;outline:0;font-size:14px;background:transparent;color:var(--ink)}
+.search-box input{flex:1;min-width:0;border:0;outline:0;font-size:16px;background:transparent;color:var(--ink)}
 .search-box button{border:0;background:linear-gradient(120deg,#258bd1,#55b99b);color:white;padding:10px 16px;border-radius:12px}
-.categories{display:flex;gap:8px;overflow-x:auto;padding:15px 0 11px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:15px 0 11px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
 .category{border:1px solid #dcecf0;border-radius:30px;padding:10px 17px;white-space:nowrap;background:#fff;color:var(--ink);font-size:13px}
 .category.active{background:linear-gradient(120deg,#258bd1,#55b99b);color:#fff;border-color:transparent}
 .hero{margin-top:8px;padding:19px;border-radius:22px;background:linear-gradient(120deg,#d9f1fb,#dff5e9);border:1px solid #fff;box-shadow:0 7px 22px #68aabe18}
-.hero small{color:#4288a5;font-size:12px}.hero h2{font-size:20px;margin:9px 0 6px;line-height:1.8}.hero p{font-size:12px;color:#577181;line-height:2}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 13px}.section-title h2{font-size:18px}.section-title span{font-size:11px;color:var(--muted)}
-.news-list{display:grid;gap:12px}.news-card{background:#fff;border:1px solid #e3eff2;border-radius:18px;padding:12px;display:flex;gap:12px;box-shadow:0 5px 18px #3e8fa00c;cursor:pointer;transition:transform .18s,box-shadow .18s}.news-card:active{transform:scale(.99)}
+.hero small{color:#4288a5;font-size:12px}
+.hero h2{font-size:20px;margin:9px 0 6px;line-height:1.8}
+.hero p{font-size:12px;color:#577181;line-height:2}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 13px}
+.section-title h2{font-size:18px}
+.section-title span{font-size:11px;color:var(--muted)}
+.news-list{display:grid;gap:12px}
+.news-card{background:#fff;border:1px solid #e3eff2;border-radius:18px;padding:12px;display:flex;gap:12px;box-shadow:0 5px 18px #3e8fa00c;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.news-card:active{transform:scale(.99)}
 .news-image{width:105px;min-width:105px;height:105px;border-radius:14px;display:grid;place-items:center;font-size:34px;background:linear-gradient(145deg,#d6effb,#d9f2e7)}
-.news-info{flex:1;min-width:0}.news-category{display:inline-block;padding:5px 10px;border-radius:20px;font-size:10px;background:#e9f6fb;color:#258bd1}
-.news-info h3{font-size:14px;line-height:1.9;margin:7px 0}.news-info p{font-size:11px;color:var(--muted);line-height:1.9}
-.news-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:10px;color:#82949e}.save-btn{border:0;background:#edf7fb;width:32px;height:30px;border-radius:9px;font-size:17px;color:#557284}.save-btn.saved{background:#dff4e9;color:#299c76}
-.ad-slot{display:none}.ad-slot.is-visible{display:block;margin:14px 0;padding:8px;background:#fff;border:1px solid #e3eff2;border-radius:17px}.ad-slot a{display:block;text-decoration:none;color:inherit}.ad-slot img{display:block;width:100%;height:auto;max-height:190px;object-fit:cover;border-radius:12px}.ad-slot p{font-size:12px;line-height:1.8;padding:7px 4px 2px;color:var(--ink)}
+.news-info{flex:1;min-width:0}
+.news-category{display:inline-block;padding:5px 10px;border-radius:20px;font-size:10px;background:#e9f6fb;color:#258bd1}
+.news-info h3{font-size:14px;line-height:1.9;margin:7px 0}
+.news-info p{font-size:11px;color:var(--muted);line-height:1.9}
+.news-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:10px;color:#82949e}
+.save-btn{border:0;background:#edf7fb;width:36px;height:34px;border-radius:10px;color:#557284;display:grid;place-items:center;flex-shrink:0}
+.save-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.save-btn.saved{background:#dff4e9;color:#299c76}
+.save-btn.saved svg{fill:#299c7622;stroke-width:2.2}
+.ad-slot{display:none}
+.ad-slot.is-visible{display:block;margin:14px 0;padding:8px;background:#fff;border:1px solid #e3eff2;border-radius:17px}
+.ad-slot a{display:block;text-decoration:none;color:inherit}
+.ad-slot img{display:block;width:100%;height:auto;max-height:190px;object-fit:cover;border-radius:12px}
+.ad-slot p{font-size:12px;line-height:1.8;padding:7px 4px 2px;color:var(--ink)}
 .empty{text-align:center;padding:35px 10px;color:var(--muted);background:#fff;border-radius:18px}
 .article-view{display:none;background:#fff;border:1px solid #e3eff2;border-radius:21px;padding:16px;margin-top:15px;box-shadow:0 6px 22px #3e8fa00c}
 .article-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
 .back-btn{border:0;background:#eaf6fb;color:#187fbd;padding:10px 15px;border-radius:12px;font-size:12px;font-weight:700}
-.article-date{font-size:11px;color:#82949e}.article-category{display:inline-block;padding:6px 11px;border-radius:20px;font-size:11px;background:#e9f6fb;color:#258bd1;margin-bottom:10px}
-.article-view h1{font-size:20px;line-height:2;margin:2px 0 12px;color:#17354a}.article-lead{font-size:14px!important;font-weight:600;color:#496879!important;background:#f2f9fb;padding:13px;border-radius:13px;margin:10px 0 15px}
-.article-view p{font-size:13px;line-height:2.5;color:#526b7a;margin:0 0 13px;white-space:pre-line}.article-source{border-top:1px solid #e8f0f3;padding-top:12px;margin-top:15px;font-size:11px;color:#82949e}
-.contact-modal{display:none;position:fixed;inset:0;z-index:40;align-items:flex-end;justify-content:center}.contact-modal.open{display:flex}.contact-backdrop{position:absolute;inset:0;background:#102b40a6;backdrop-filter:blur(4px)}
+.article-date{font-size:11px;color:#82949e}
+.article-category{display:inline-block;padding:6px 11px;border-radius:20px;font-size:11px;background:#e9f6fb;color:#258bd1;margin-bottom:10px}
+.article-view h1{font-size:20px;line-height:2;margin:2px 0 12px;color:#17354a}
+.article-lead{font-size:14px!important;font-weight:600;color:#496879!important;background:#f2f9fb;padding:13px;border-radius:13px;margin:10px 0 15px}
+.article-view p{font-size:13px;line-height:2.5;color:#526b7a;margin:0 0 13px;white-space:pre-line}
+.article-source{border-top:1px solid #e8f0f3;padding-top:12px;margin-top:15px;font-size:11px;color:#82949e}
+.contact-modal{display:none;position:fixed;inset:0;z-index:40;align-items:flex-end;justify-content:center}
+.contact-modal.open{display:flex}
+.contact-backdrop{position:absolute;inset:0;background:#102b40a6;backdrop-filter:blur(4px)}
 .contact-panel{position:relative;width:min(100%,560px);padding:25px 20px calc(28px + env(safe-area-inset-bottom));background:#fff;border-radius:25px 25px 0 0;box-shadow:0 -8px 35px #17354a22}
 .contact-close{position:absolute;left:17px;top:14px;border:0;width:36px;height:36px;border-radius:12px;background:#edf7fb;color:#31566c;font-size:24px}
-.contact-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.contact-head-icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#e6f7ff,#e4f7ef);color:#1685c6}
+.contact-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.contact-head-icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#e6f7ff,#e4f7ef);color:#1685c6}
 .contact-head-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.contact-panel h2{font-size:18px;margin:0 0 5px}.contact-panel p{font-size:12px;line-height:2;color:var(--muted);margin:0 0 15px}
-.contact-link{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:var(--ink);background:#f3f9fc;border:1px solid #e2f0f4;border-radius:15px;padding:14px;margin-top:9px;font-size:13px}.contact-link strong{direction:ltr;color:#187fbd;font-size:12px;overflow-wrap:anywhere}
+.contact-panel h2{font-size:18px;margin:0 0 5px}
+.contact-panel p{font-size:12px;line-height:2;color:var(--muted);margin:0 0 15px}
+.contact-link{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:var(--ink);background:#f3f9fc;border:1px solid #e2f0f4;border-radius:15px;padding:14px;margin-top:9px;font-size:13px}
+.contact-link strong{direction:ltr;color:#187fbd;font-size:12px;overflow-wrap:anywhere}
 footer{text-align:center;padding:28px 10px;font-size:11px;line-height:2.2;color:#82949e}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid #dcebf0;display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom))}
-.nav-item{border:0;background:none;color:#82949e;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:68px}.nav-item svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nav-item.active{color:var(--blue)}.nav-item.active svg{stroke-width:2.3;transform:translateY(-2px)}
-@media(max-width:390px){.container{padding:10px}header{padding:13px 12px;min-height:78px}.brand-name{font-size:25px}.brand-caption{font-size:10px}.support-btn{min-height:43px;padding:0 10px;font-size:11px}.support-btn svg{width:21px;height:21px}.main-banner{border-radius:19px}.banner-support{left:10px;bottom:10px;min-height:40px;padding:0 10px;font-size:11px}.news-image{width:88px;min-width:88px;height:96px}.news-info h3{font-size:13px}.article-view h1{font-size:18px}}
-  /* ===== طراحی تازه رصد نیوز ===== */
-:root{--blue:#087bc7;--blue2:#27a8e5;--green:#08b9a5;--ink:#102f50;--muted:#7189a3}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{font-family:Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#eaf8ff 0%,#f6fbff 45%,#edf8fc 100%);color:var(--ink);padding-bottom:100px}
-.container{max-width:760px;padding:14px 16px 22px}
-header{border:0;border-radius:0;background:transparent;box-shadow:none;min-height:70px;padding:5px 3px 15px;margin-bottom:4px}
-.brand{gap:10px}.brand:before{content:'ر';display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#087bc7,#08b9a5);color:white;font-size:31px;font-weight:900;box-shadow:0 8px 18px #087bc733}
-.brand-name{font-size:29px;letter-spacing:-1.2px;background:linear-gradient(100deg,#0757a5,#078bd0 60%,#08a98f);-webkit-background-clip:text;background-clip:text}
-.brand-line{height:3px;width:92px}.brand-caption{font-size:11px;color:#64839d}
-.support-btn{border:1px solid #d5ebf7;background:#fff;color:#087bc7;box-shadow:0 5px 16px #236b9814;border-radius:15px;font-size:12px}
-.main-banner{margin:0 0 16px;border-radius:24px;min-height:0;box-shadow:0 12px 30px #146a9b20}
-.main-banner>img{width:100%;height:auto;min-height:0;aspect-ratio:1903/826;object-fit:cover}
-.banner-support{left:14px;bottom:13px;min-height:42px;border-radius:14px;padding:0 13px;background:#fffffff2}
-.tehran-clock-card{margin:0 0 14px;padding:13px 16px;min-height:62px;border-radius:18px;border:1px solid #e1f0f8;box-shadow:0 6px 20px #276b9910}
-.tehran-date strong{font-size:12px;color:#456781}.tehran-date span{font-size:15px;color:#087bc7;background:#eef8ff;border-radius:11px}
-.search-box{margin:0 0 5px;padding:7px;border-radius:17px;border:1px solid #dcecf6;box-shadow:0 5px 16px #246e9910}
-.search-box input{font-size:14px;padding:8px 11px}.search-box button{min-width:84px;border-radius:12px;font-size:13px;background:linear-gradient(110deg,#087bc7,#08b9a5);padding:11px 15px}
-.categories{gap:9px;padding:14px 0 13px}
-.category{padding:10px 17px;border:1px solid #e0edf5;background:#fff;color:#34536d;font-size:13px;font-weight:600;box-shadow:0 3px 10px #246e9908}
-.category.active{background:linear-gradient(110deg,#087bc7,#08b9a5);box-shadow:0 5px 14px #078bc333}
-.hero{margin-top:4px;padding:22px 20px;border-radius:22px;background:linear-gradient(120deg,#dff3ff 0%,#e1f8f1 100%);border:1px solid #fff;box-shadow:0 8px 22px #276b9910;position:relative;overflow:hidden}
-.hero:after{content:'رصد نیوز';position:absolute;left:18px;bottom:5px;font-size:36px;font-weight:900;color:#ffffff80;pointer-events:none}
-.hero small{font-size:12px;color:#3984a9;font-weight:700}.hero h2{font-size:clamp(20px,5vw,25px);line-height:1.8;margin:8px 0;color:#103d63}.hero p{font-size:13px;line-height:2.15;color:#5c7890;max-width:95%}
-.section-title{margin:25px 2px 13px;padding-right:11px;border-right:4px solid #078bd0;min-height:30px}
-.section-title h2{font-size:19px;font-weight:900;color:#123d63}.section-title span{font-size:11px;color:#8298aa}
-.news-list{gap:13px}
-.news-card{padding:12px;border:1px solid #e2eef6;border-radius:20px;gap:12px;box-shadow:0 7px 20px #236b9810;align-items:stretch}
-.news-image{width:112px;min-width:112px;height:112px;border-radius:15px;background:linear-gradient(145deg,#d9f0fc,#dff5ed);font-size:36px}
-.news-info h3{font-size:15px;line-height:1.9;margin:6px 0;color:#153c5c;font-weight:800}
-.news-info p{font-size:12px;line-height:2;color:#71879a}
-.news-category{font-size:10px;background:#e7f5ff;color:#087bc7;font-weight:700;padding:5px 10px}
-.news-meta{font-size:10px;margin-top:8px;color:#8297a8}.save-btn{background:#eff8fd;color:#087bc7;font-size:18px}
-.article-view{border-radius:22px;padding:18px;box-shadow:0 8px 25px #236b9810}
-.article-view h1{font-size:21px;line-height:1.9}.article-view p{font-size:14px;line-height:2.5}
-.bottom-nav{padding:9px 5px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #e2edf3;box-shadow:0 -6px 24px #1d5b8510;background:#ffffffed}
-.nav-item{font-size:11px;min-width:64px;gap:5px;color:#8294a2}.nav-item svg{width:25px;height:25px}.nav-item.active{color:#087bc7;font-weight:800}.nav-item.active svg{stroke-width:2.2}
-footer{padding-bottom:22px}
-@media(max-width:420px){.container{padding:11px 13px 20px}.brand-name{font-size:26px}.brand:before{width:43px;height:43px}.support-btn{padding:0 10px}.main-banner{border-radius:21px}.hero{padding:19px 17px}.hero h2{font-size:20px}.news-image{width:96px;min-width:96px;height:104px}.news-info h3{font-size:14px}.nav-item{min-width:58px}}
-
+.nav-item{border:0;background:none;color:#82949e;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:68px}
+.nav-item svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:var(--blue)}
+.nav-item.active svg{stroke-width:2.3;transform:translateY(-2px)}
+@media(max-width:390px){
+.container{padding:10px}
+header{padding:13px 12px;min-height:78px}
+.brand-name{font-size:25px}
+.brand-caption{font-size:10px}
+.support-btn{min-height:43px;padding:0 10px;font-size:11px}
+.support-btn svg{width:21px;height:21px}
+.main-banner{border-radius:19px}
+.banner-support{left:10px;bottom:10px;min-height:40px;padding:0 10px;font-size:11px}
+.news-image{width:88px;min-width:88px;height:96px}
+.news-info h3{font-size:13px}
+.article-view h1{font-size:18px}
+}
 </style>
 </head>
 <body>
 <div class="container">
 <section class="main-banner" aria-label="سربرگ تصویری رصد نیوز">
- <img src="./heritage-banner.jpg" alt="رصد نیوز؛ مرجع جامع و دقیق اخبار ایران" fetchpriority="high" onerror="this.hidden=true;this.parentElement.classList.add('banner-fallback')">
- <button type="button" class="support-btn banner-support" onclick="showContact()" aria-label="ارتباط با ما" title="ارتباط با ما">
-  <svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19a5 5 0 0 1-5 3h-1"/></svg>
-  <span>ارتباط با ما</span>
- </button>
+<img src="./rasad-banner-65.png" alt="رصد نیوز؛ مرجع جامع و دقیق اخبار ایران" fetchpriority="high" onerror="this.hidden=true;this.parentElement.classList.add('banner-fallback')">
+<button type="button" class="support-btn banner-support" onclick="showContact()" aria-label="ارتباط با ما" title="ارتباط با ما">
+<svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19a5 5 0 0 1-5 3h-1"/></svg>
+<span>ارتباط با ما</span>
+</button>
 </section>
 <div class="tehran-clock-card"><div class="tehran-date"><strong id="tehranDate">در حال دریافت تاریخ...</strong><span id="tehranTime">--:--:--</span></div></div>
 <div class="ad-slot" id="ad-top"></div>
 <div class="search-box"><input id="searchInput" type="search" placeholder="جستجو در اخبار..."><button onclick="searchNews()">جستجو</button></div>
-<div class="categories"><button class="category active" onclick="filterNews('همه',this)">همه</button><button class="category" onclick="filterNews('سیاسی',this)">سیاسی</button><button class="category" onclick="filterNews('اقتصادی',this)">اقتصادی</button><button class="category" onclick="filterNews('ورزشی',this)">ورزشی</button><button class="category" onclick="filterNews('فرهنگ',this)">فرهنگ</button></div>
-<section class="hero"><small>رسانه خبری رصد نیوز</small><h2>نگاهی دقیق‌تر به خبرهای ایران</h2><p>تازه‌ترین خبرها را در حوزه‌های سیاسی، اقتصادی، ورزشی و فرهنگ دنبال کنید.</p></section>
-<div id="homeContent"><div class="section-title"><h2>آخرین اخبار</h2><span>رصد نیوز</span></div>
+<div class="categories">
+<button class="category active" onclick="filterNews('همه',this)">همه</button>
+<button class="category" onclick="filterNews('سیاسی',this)">سیاسی</button>
+<button class="category" onclick="filterNews('اقتصادی',this)">اقتصادی</button>
+<button class="category" onclick="filterNews('ورزشی',this)">ورزشی</button>
+<button class="category" onclick="filterNews('فرهنگ',this)">فرهنگ</button>
+</div>
+<section class="hero">
+<small>رسانه خبری رصد نیوز</small>
+<h2>نگاهی دقیق‌تر به خبرهای ایران</h2>
+<p>تازه‌ترین خبرها را در حوزه‌های سیاسی، اقتصادی، ورزشی و فرهنگ دنبال کنید.</p>
+</section>
+<div id="homeContent">
+<div class="section-title"><h2>آخرین اخبار</h2><span>رصد نیوز</span></div>
 <div class="news-list" id="newsList">
-<article class="news-card" data-id="news1" data-category="سیاسی" onclick="openArticle('news1')"><div class="news-image">📰</div><div class="news-info"><span class="news-category">سیاسی</span><h3>تحولات و رویدادهای مهم کشور</h3><p>مروری بر مهم‌ترین رویدادها و برنامه‌های روز ایران.</p><div class="news-meta"><span>نمونه خبر · امروز</span><button class="save-btn" onclick="toggleSave(event,'news1')">☆</button></div></div></article>
+<article class="news-card" data-id="news1" data-category="سیاسی" onclick="openArticle('news1')">
+<div class="news-image">📰</div><div class="news-info">
+<span class="news-category">سیاسی</span><h3>تحولات و رویدادهای مهم کشور</h3>
+<p>مروری بر مهم‌ترین رویدادها و برنامه‌های روز ایران.</p>
+<div class="news-meta"><span>نمونه خبر · امروز</span>
+<button class="save-btn" aria-label="ذخیره خبر" title="ذخیره خبر" onclick="toggleSave(event,'news1')">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4z"/></svg>
+</button></div></div></article>
 <div class="ad-slot" id="ad-middle"></div>
-<article class="news-card" data-id="news2" data-category="اقتصادی" onclick="openArticle('news2')"><div class="news-image">📊</div><div class="news-info"><span class="news-category">اقتصادی</span><h3>نگاهی به وضعیت اقتصاد و بازارها</h3><p>گزارشی کوتاه درباره شاخص‌های اقتصادی و بازار.</p><div class="news-meta"><span>نمونه خبر · امروز</span><button class="save-btn" onclick="toggleSave(event,'news2')">☆</button></div></div></article>
-<article class="news-card" data-id="news3" data-category="ورزشی" onclick="openArticle('news3')"><div class="news-image">⚽</div><div class="news-info"><span class="news-category">ورزشی</span><h3>تازه‌ترین خبرهای ورزش ایران</h3><p>مروری بر اتفاقات و رویدادهای ورزشی کشور.</p><div class="news-meta"><span>نمونه خبر · امروز</span><button class="save-btn" onclick="toggleSave(event,'news3')">☆</button></div></div></article>
-<article class="news-card" data-id="news4" data-category="فرهنگ" onclick="openArticle('news4')"><div class="news-image">🏛️</div><div class="news-info"><span class="news-category">فرهنگ</span><h3>میراث فرهنگی؛ روایت تاریخ و تمدن ایران</h3><p>نگاهی به آثار تاریخی و میراث ارزشمند ایران.</p><div class="news-meta"><span>نمونه خبر · امروز</span><button class="save-btn" onclick="toggleSave(event,'news4')">☆</button></div></div></article>
-</div><div class="ad-slot" id="ad-bottom"></div></div>
-<div id="savedContent" style="display:none"><div class="section-title"><h2>خبرهای ذخیره‌شده</h2></div><div id="savedList" class="news-list"></div></div>
-<div id="articleView" class="article-view"><div class="article-toolbar"><button class="back-btn" onclick="backToNews()">← بازگشت به اخبار</button><span class="article-date" id="articleDate"></span></div><span class="article-category" id="articleCategory"></span><h1 id="articleTitle"></h1><p class="article-lead" id="articleLead"></p><div id="articleBody"></div><div class="article-source">رصد نیوز | این متن نمونه برای نمایش صفحه جزئیات خبر است.</div><div class="ad-slot" id="ad-article"></div></div>
-<div class="contact-modal" id="contactModal" aria-hidden="true"><div class="contact-backdrop" onclick="closeContact()"></div><section class="contact-panel" role="dialog" aria-modal="true"><button class="contact-close" onclick="closeContact()" aria-label="بستن">×</button><div class="contact-head"><div class="contact-head-icon"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19a5 5 0 0 1-5 3h-1"/></svg></div><div><h2>ارتباط با رصد نیوز</h2><p>برای ارتباط با ما یکی از راه‌های زیر را انتخاب کنید.</p></div></div><a class="contact-link" href="tel:09331247460"><span>تماس تلفنی</span><strong>09331247460</strong></a><a class="contact-link" href="mailto:mahyar13897@gmail.com"><span>ایمیل</span><strong>mahyar13897@gmail.com</strong></a></section></div>
+<article class="news-card" data-id="news2" data-category="اقتصادی" onclick="openArticle('news2')">
+<div class="news-image">📊</div><div class="news-info">
+<span class="news-category">اقتصادی</span><h3>نگاهی به وضعیت اقتصاد و بازارها</h3>
+<p>گزارشی کوتاه درباره شاخص‌های اقتصادی و بازار.</p>
+<div class="news-meta"><span>نمونه خبر · امروز</span>
+<button class="save-btn" aria-label="ذخیره خبر" title="ذخیره خبر" onclick="toggleSave(event,'news2')">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4z"/></svg>
+</button></div></div></article>
+<article class="news-card" data-id="news3" data-category="ورزشی" onclick="openArticle('news3')">
+<div class="news-image">⚽</div><div class="news-info">
+<span class="news-category">ورزشی</span><h3>تازه‌ترین خبرهای ورزش ایران</h3>
+<p>مروری بر اتفاقات و رویدادهای ورزشی کشور.</p>
+<div class="news-meta"><span>نمونه خبر · امروز</span>
+<button class="save-btn" aria-label="ذخیره خبر" title="ذخیره خبر" onclick="toggleSave(event,'news3')">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4z"/></svg>
+</button></div></div></article>
+<article class="news-card" data-id="news4" data-category="فرهنگ" onclick="openArticle('news4')">
+<div class="news-image">🏛️</div><div class="news-info">
+<span class="news-category">فرهنگ</span><h3>میراث فرهنگی؛ روایت تاریخ و تمدن ایران</h3>
+<p>نگاهی به آثار تاریخی و میراث ارزشمند ایران.</p>
+<div class="news-meta"><span>نمونه خبر · امروز</span>
+<button class="save-btn" aria-label="ذخیره خبر" title="ذخیره خبر" onclick="toggleSave(event,'news4')">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4z"/></svg>
+</button></div></div></article>
+</div>
+<div class="ad-slot" id="ad-bottom"></div>
+</div>
+<div id="savedContent" style="display:none">
+<div class="section-title"><h2>خبرهای ذخیره‌شده</h2></div>
+<div id="savedList" class="news-list"></div>
+</div>
+<div id="articleView" class="article-view">
+<div class="article-toolbar"><button class="back-btn" onclick="backToNews()">← بازگشت به اخبار</button><span class="article-date" id="articleDate"></span></div>
+<span class="article-category" id="articleCategory"></span>
+<h1 id="articleTitle"></h1><p class="article-lead" id="articleLead"></p>
+<div id="articleBody"></div>
+<div class="article-source">رصد نیوز | این متن نمونه برای نمایش صفحه جزئیات خبر است.</div>
+<div class="ad-slot" id="ad-article"></div>
+</div>
+<div class="contact-modal" id="contactModal" aria-hidden="true">
+<div class="contact-backdrop" onclick="closeContact()"></div>
+<section class="contact-panel" role="dialog" aria-modal="true">
+<button class="contact-close" onclick="closeContact()" aria-label="بستن">×</button>
+<div class="contact-head">
+<div class="contact-head-icon"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19a5 5 0 0 1-5 3h-1"/></svg></div>
+<div><h2>ارتباط با رصد نیوز</h2><p>برای ارتباط با ما یکی از راه‌های زیر را انتخاب کنید.</p></div>
+</div>
+<a class="contact-link" href="tel:09331247460"><span>تماس تلفنی</span><strong>09331247460</strong></a>
+<a class="contact-link" href="mailto:mahyar13897@gmail.com"><span>ایمیل</span><strong>mahyar13897@gmail.com</strong></a>
+</section></div>
 <footer><strong>رصد نیوز</strong><br>رسانه خبری ایران<br>تمامی حقوق محفوظ است.</footer>
 </div>
-<nav class="bottom-nav"><button class="nav-item active" onclick="showHome(this)"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>خانه</span></button><button class="nav-item" onclick="showLatest(this)"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>آخرین خبر</span></button><button class="nav-item" onclick="showCategories(this)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>دسته‌بندی‌ها</span></button><button class="nav-item" onclick="showSaved(this)"><svg viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z"/></svg><span>ذخیره‌ها</span></button></nav>
+<nav class="bottom-nav">
+<button class="nav-item active" onclick="showHome(this)"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>خانه</span></button>
+<button class="nav-item" onclick="showCategories(this)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>دسته‌بندی‌ها</span></button>
+<button class="nav-item" onclick="focusSearch()"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.3 4.3"/></svg><span>جستجو</span></button>
+<button class="nav-item" onclick="showSaved(this)"><svg viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z"/></svg><span>ذخیره‌ها</span></button>
+</nav>
 <script>
-let currentCategory='همه';
+  let currentCategory='همه';
 const articleData={
- news1:{category:'سیاسی',title:'تحولات و رویدادهای مهم کشور',lead:'مروری بر مهم‌ترین رویدادها و برنامه‌های روز ایران.',body:['در این بخش متن کامل خبر قرار می‌گیرد. در نسخه نهایی، عنوان، خلاصه، متن اصلی و منبع خبر از پنل مدیریت دریافت می‌شوند.','این مطلب صرفاً محتوای نمونه است تا نحوه نمایش صفحه جزئیات، خوانایی متن و دکمه بازگشت در سایت مشخص شود.'],date:'امروز'},
- news2:{category:'اقتصادی',title:'نگاهی به وضعیت اقتصاد و بازارها',lead:'گزارشی کوتاه درباره شاخص‌های اقتصادی و بازار.',body:['در صفحه هر خبر، متن کامل به‌صورت جداگانه و با فاصله‌گذاری مناسب نمایش داده می‌شود.','این محتوای آزمایشی است و خبر واقعی یا داده اقتصادی روز محسوب نمی‌شود.'],date:'امروز'},
- news3:{category:'ورزشی',title:'تازه‌ترین خبرهای ورزش ایران',lead:'مروری بر اتفاقات و رویدادهای ورزشی کشور.',body:['اینجا متن کامل خبر ورزشی نمایش داده می‌شود. می‌توان در نسخه متصل به پنل مدیریت، تصویر خبر، زمان انتشار و منبع را نیز اضافه کرد.','این مطلب برای آزمایش عملکرد باز شدن خبر و بازگشت به فهرست قرار داده شده است.'],date:'امروز'},
- news4:{category:'فرهنگ',title:'میراث فرهنگی؛ روایت تاریخ و تمدن ایران',lead:'نگاهی به آثار تاریخی و میراث ارزشمند ایران.',body:['ایران دارای آثار تاریخی و فرهنگی ارزشمندی است که هرکدام بخشی از هویت و پیشینه این سرزمین را روایت می‌کنند. از محوطه‌های باستانی مانند تخت جمشید تا آرامگاه بزرگان ادب فارسی و بناهای مذهبی، این میراث بخش مهمی از حافظه فرهنگی کشور است.','شناساندن و نگهداری این آثار، علاوه بر حفظ تاریخ، به آشنایی نسل‌های جدید با فرهنگ و تمدن ایران کمک می‌کند.'],date:'امروز'}
+news1:{category:'سیاسی',title:'تحولات و رویدادهای مهم کشور',lead:'مروری بر مهم‌ترین رویدادها و برنامه‌های روز ایران.',body:['در این بخش متن کامل خبر قرار می‌گیرد. در نسخه نهایی، عنوان، خلاصه، متن اصلی و منبع خبر از پنل مدیریت دریافت می‌شوند.','این مطلب صرفاً محتوای نمونه است تا نحوه نمایش صفحه جزئیات، خوانایی متن و دکمه بازگشت در سایت مشخص شود.'],date:'امروز'},
+news2:{category:'اقتصادی',title:'نگاهی به وضعیت اقتصاد و بازارها',lead:'گزارشی کوتاه درباره شاخص‌های اقتصادی و بازار.',body:['در صفحه هر خبر، متن کامل به‌صورت جداگانه و با فاصله‌گذاری مناسب نمایش داده می‌شود.','این محتوای آزمایشی است و خبر واقعی یا داده اقتصادی روز محسوب نمی‌شود.'],date:'امروز'},
+news3:{category:'ورزشی',title:'تازه‌ترین خبرهای ورزش ایران',lead:'مروری بر اتفاقات و رویدادهای ورزشی کشور.',body:['اینجا متن کامل خبر ورزشی نمایش داده می‌شود. می‌توان در نسخه متصل به پنل مدیریت، تصویر خبر، زمان انتشار و منبع را نیز اضافه کرد.','این مطلب برای آزمایش عملکرد باز شدن خبر و بازگشت به فهرست قرار داده شده است.'],date:'امروز'},
+news4:{category:'فرهنگ',title:'میراث فرهنگی؛ روایت تاریخ و تمدن ایران',lead:'نگاهی به آثار تاریخی و میراث ارزشمند ایران.',body:['ایران دارای آثار تاریخی و فرهنگی ارزشمندی است که هرکدام بخشی از هویت و پیشینه این سرزمین را روایت می‌کنند. از محوطه‌های باستانی مانند تخت جمشید تا آرامگاه بزرگان ادب فارسی و بناهای مذهبی، این میراث بخش مهمی از حافظه فرهنگی کشور است.','شناساندن و نگهداری این آثار، علاوه بر حفظ تاریخ، به آشنایی نسل‌های جدید با فرهنگ و تمدن ایران کمک می‌کند.'],date:'امروز'}
 };
 function updateLocalClock(){
- const dateEl=document.getElementById('tehranDate');
- const timeEl=document.getElementById('tehranTime');
- if(!dateEl||!timeEl)return;
- const now=new Date();
- try{
-  dateEl.textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{
-   weekday:'long',year:'numeric',month:'long',day:'numeric'
-  }).format(now);
-  timeEl.textContent=new Intl.DateTimeFormat('fa-IR',{
-   hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
-  }).format(now);
- }catch(err){
-  dateEl.textContent=now.toLocaleDateString('fa-IR',{calendar:'persian',weekday:'long',year:'numeric',month:'long',day:'numeric'});
-  timeEl.textContent=now.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
- }
+const dateEl=document.getElementById('tehranDate');
+const timeEl=document.getElementById('tehranTime');
+if(!dateEl||!timeEl)return;
+const now=new Date();
+try{
+dateEl.textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(now);
+timeEl.textContent=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(now);
+}catch(err){
+dateEl.textContent=now.toLocaleDateString('fa-IR',{calendar:'persian',weekday:'long',year:'numeric',month:'long',day:'numeric'});
+timeEl.textContent=now.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+}
 }
 updateLocalClock();
 setInterval(updateLocalClock,1000);
 const rasadAds={top:null,middle:null,bottom:null,article:null};
-function renderAd(id,ad){const slot=document.getElementById(id);if(!slot||!ad||!ad.image)return;const img=document.createElement('img');img.src=ad.image;img.alt=ad.text||'تبلیغ';const link=document.createElement('a');link.href=ad.link||'#';link.appendChild(img);if(ad.text){const p=document.createElement('p');p.textContent=ad.text;link.appendChild(p)}slot.replaceChildren(link);slot.classList.add('is-visible')}
-renderAd('ad-top',rasadAds.top);renderAd('ad-middle',rasadAds.middle);renderAd('ad-bottom',rasadAds.bottom);renderAd('ad-article',rasadAds.article);
-function setActiveNav(btn){document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active')}
-function showHomeNav(){document.getElementById('homeContent').style.display='block';document.getElementById('savedContent').style.display='none';document.getElementById('articleView').style.display='none'}
-function showLatest(btn){showHomeNav();setActiveNav(btn);document.getElementById('newsList').scrollIntoView({behavior:'smooth',block:'start'})}
-function showHome(btn){showHomeNav();setActiveNav(btn);window.scrollTo({top:0,behavior:'smooth'})}
-function showCategories(btn){showHomeNav();setActiveNav(btn);document.querySelector('.categories').scrollIntoView({behavior:'smooth',block:'center'})}
-function focusSearch(){showHomeNav();document.getElementById('searchInput').focus();document.querySelector('.search-box').scrollIntoView({behavior:'smooth',block:'center'})}
-function filterNews(cat,btn){currentCategory=cat;document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');applyFilters();showHomeNav()}
-function applyFilters(){const q=document.getElementById('searchInput').value.trim().toLocaleLowerCase();document.querySelectorAll('#newsList .news-card').forEach(card=>{const okCat=currentCategory==='همه'||card.dataset.category===currentCategory;const okText=card.innerText.toLocaleLowerCase().includes(q);card.style.display=okCat&&okText?'flex':'none'})}
-function searchNews(){showHomeNav();applyFilters()}document.getElementById('searchInput').addEventListener('input',searchNews);
-function openArticle(id){const a=articleData[id];if(!a)return;document.getElementById('homeContent').style.display='none';document.getElementById('savedContent').style.display='none';const view=document.getElementById('articleView');view.style.display='block';document.getElementById('articleCategory').textContent=a.category;document.getElementById('articleTitle').textContent=a.title;document.getElementById('articleLead').textContent=a.lead;document.getElementById('articleDate').textContent=a.date;const body=document.getElementById('articleBody');body.replaceChildren();a.body.forEach(t=>{const p=document.createElement('p');p.textContent=t;body.appendChild(p)});history.pushState({page:'article',id},'','#article-'+id);window.scrollTo({top:0,behavior:'smooth'})}
-function backToNews(){if(location.hash.startsWith('#article-')){history.back()}else{showHomeNav();window.scrollTo({top:0,behavior:'smooth'})}}
-window.addEventListener('popstate',()=>{if(location.hash.startsWith('#article-')){const id=location.hash.replace('#article-','');openArticleWithoutHistory(id)}else{showHomeNav();window.scrollTo({top:0,behavior:'smooth'})}});
-function openArticleWithoutHistory(id){const a=articleData[id];if(!a)return;document.getElementById('homeContent').style.display='none';document.getElementById('savedContent').style.display='none';document.getElementById('articleView').style.display='block';document.getElementById('articleCategory').textContent=a.category;document.getElementById('articleTitle').textContent=a.title;document.getElementById('articleLead').textContent=a.lead;document.getElementById('articleDate').textContent=a.date;const body=document.getElementById('articleBody');body.replaceChildren();a.body.forEach(t=>{const p=document.createElement('p');p.textContent=t;body.appendChild(p)})}
-function getSaved(){try{return JSON.parse(localStorage.getItem('rasadSavedIds')||'[]')}catch(e){return []}}
-function toggleSave(event,id){event.stopPropagation();let saved=getSaved();if(saved.includes(id))saved=saved.filter(x=>x!==id);else saved.push(id);try{localStorage.setItem('rasadSavedIds',JSON.stringify(saved))}catch(e){}refreshSaveButtons()}
-function refreshSaveButtons(){const saved=getSaved();document.querySelectorAll('.news-card').forEach(card=>{const b=card.querySelector('.save-btn');if(!b)return;const yes=saved.includes(card.dataset.id);b.classList.toggle('saved',yes);b.textContent=yes?'★':'☆'})}
-function showSaved(btn){document.getElementById('homeContent').style.display='none';document.getElementById('articleView').style.display='none';document.getElementById('savedContent').style.display='block';const list=document.getElementById('savedList');list.replaceChildren();const ids=getSaved();ids.forEach(id=>{const original=document.querySelector('#newsList [data-id="'+id+'"]');if(original){const clone=original.cloneNode(true);clone.querySelector('.save-btn').onclick=(e)=>toggleSave(e,id);list.appendChild(clone)}});if(!list.children.length)list.innerHTML='<div class="empty">هنوز خبری ذخیره نکرده‌اید.</div>';setActiveNav(btn);window.scrollTo({top:0,behavior:'smooth'})}
-function showContact(){const m=document.getElementById('contactModal');if(!m)return;m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';const close=m.querySelector('.contact-close');if(close)close.focus()}
-function closeContact(){const m=document.getElementById('contactModal');if(!m)return;m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeContact()});
-document.addEventListener('click',e=>{const trigger=e.target.closest('[data-open-contact]');if(trigger)showContact()});
+function renderAd(id,ad){
+const slot=document.getElementById(id);
+if(!slot||!ad||!ad.image)return;
+const img=document.createElement('img');
+img.src=ad.image;
+img.alt=ad.text||'تبلیغ';
+const link=document.createElement('a');
+link.href=ad.link||'#';
+link.appendChild(img);
+if(ad.text){
+const p=document.createElement('p');
+p.textContent=ad.text;
+link.appendChild(p);
+}
+slot.replaceChildren(link);
+slot.classList.add('is-visible');
+}
+renderAd('ad-top',rasadAds.top);
+renderAd('ad-middle',rasadAds.middle);
+renderAd('ad-bottom',rasadAds.bottom);
+renderAd('ad-article',rasadAds.article);
+function setActiveNav(btn){
+document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+if(btn)btn.classList.add('active');
+}
+function showHomeNav(){
+document.getElementById('homeContent').style.display='block';
+document.getElementById('savedContent').style.display='none';
+document.getElementById('articleView').style.display='none';
+}
+function showHome(btn){
+showHomeNav();
+setActiveNav(btn);
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function showCategories(btn){
+showHomeNav();
+setActiveNav(btn);
+document.querySelector('.categories').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function focusSearch(){
+showHomeNav();
+setActiveNav(document.querySelectorAll('.nav-item')[2]);
+document.getElementById('searchInput').focus();
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function filterNews(cat,btn){
+currentCategory=cat;
+document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));
+if(btn)btn.classList.add('active');
+applyFilters();
+showHomeNav();
+}
+function applyFilters(){
+const q=document.getElementById('searchInput').value.trim().toLocaleLowerCase();
+document.querySelectorAll('#newsList .news-card').forEach(card=>{
+const okCat=currentCategory==='همه'||card.dataset.category===currentCategory;
+const okText=card.innerText.toLocaleLowerCase().includes(q);
+card.style.display=okCat&&okText?'flex':'none';
+});
+}
+function searchNews(){
+showHomeNav();
+applyFilters();
+}
+document.getElementById('searchInput').addEventListener('input',searchNews);
+function openArticle(id){
+const a=articleData[id];
+if(!a)return;
+document.getElementById('homeContent').style.display='none';
+document.getElementById('savedContent').style.display='none';
+const view=document.getElementById('articleView');
+view.style.display='block';
+document.getElementById('articleCategory').textContent=a.category;
+document.getElementById('articleTitle').textContent=a.title;
+document.getElementById('articleLead').textContent=a.lead;
+document.getElementById('articleDate').textContent=a.date;
+const body=document.getElementById('articleBody');
+body.replaceChildren();
+a.body.forEach(t=>{
+const p=document.createElement('p');
+p.textContent=t;
+body.appendChild(p);
+});
+history.pushState({page:'article',id},'','#article-'+id);
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToNews(){
+if(location.hash.startsWith('#article-'))history.back();
+else{
+showHomeNav();
+window.scrollTo({top:0,behavior:'smooth'});
+}
+}
+window.addEventListener('popstate',()=>{
+if(location.hash.startsWith('#article-')){
+const id=location.hash.replace('#article-','');
+openArticleWithoutHistory(id);
+}else{
+showHomeNav();
+window.scrollTo({top:0,behavior:'smooth'});
+}
+});
+function openArticleWithoutHistory(id){
+const a=articleData[id];
+if(!a)return;
+document.getElementById('homeContent').style.display='none';
+document.getElementById('savedContent').style.display='none';
+document.getElementById('articleView').style.display='block';
+document.getElementById('articleCategory').textContent=a.category;
+document.getElementById('articleTitle').textContent=a.title;
+document.getElementById('articleLead').textContent=a.lead;
+document.getElementById('articleDate').textContent=a.date;
+const body=document.getElementById('articleBody');
+body.replaceChildren();
+a.body.forEach(t=>{
+const p=document.createElement('p');
+p.textContent=t;
+body.appendChild(p);
+});
+       function getSaved(){
+try{return JSON.parse(localStorage.getItem('rasadSavedIds')||'[]');}
+catch(e){return [];}
+}
+function toggleSave(event,id){
+event.stopPropagation();
+let saved=getSaved();
+if(saved.includes(id))saved=saved.filter(x=>x!==id);
+else saved.push(id);
+try{localStorage.setItem('rasadSavedIds',JSON.stringify(saved));}
+catch(e){}
+refreshSaveButtons();
+if(document.getElementById('savedContent').style.display==='block')renderSavedList();
+}
+function refreshSaveButtons(){
+const saved=getSaved();
+document.querySelectorAll('.news-card').forEach(card=>{
+const b=card.querySelector('.save-btn');
+if(!b)return;
+const yes=saved.includes(card.dataset.id);
+b.classList.toggle('saved',yes);
+b.setAttribute('aria-label',yes?'حذف از ذخیره‌ها':'ذخیره خبر');
+b.title=yes?'حذف از ذخیره‌ها':'ذخیره خبر';
+});
+}
+function renderSavedList(){
+const list=document.getElementById('savedList');
+list.replaceChildren();
+const ids=getSaved();
+ids.forEach(id=>{
+const original=document.querySelector('#newsList [data-id="'+id+'"]');
+if(original){
+const clone=original.cloneNode(true);
+const button=clone.querySelector('.save-btn');
+if(button)button.onclick=(e)=>toggleSave(e,id);
+list.appendChild(clone);
+}
+});
+if(!list.children.length)list.innerHTML='<div class="empty">هنوز خبری ذخیره نکرده‌اید.</div>';
+}
+function showSaved(btn){
+document.getElementById('homeContent').style.display='none';
+document.getElementById('articleView').style.display='none';
+document.getElementById('savedContent').style.display='block';
+renderSavedList();
+setActiveNav(btn);
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function showContact(){
+const m=document.getElementById('contactModal');
+if(!m)return;
+m.classList.add('open');
+m.setAttribute('aria-hidden','false');
+document.body.style.overflow='hidden';
+const close=m.querySelector('.contact-close');
+if(close)close.focus();
+}
+function closeContact(){
+const m=document.getElementById('contactModal');
+if(!m)return;
+m.classList.remove('open');
+m.setAttribute('aria-hidden','true');
+document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape')closeContact();
+});
+document.addEventListener('click',e=>{
+const trigger=e.target.closest('[data-open-contact]');
+if(trigger)showContact();
+});
 refreshSaveButtons();
 </script>
 </body>
-</html>
+</html>                                        }
+  
