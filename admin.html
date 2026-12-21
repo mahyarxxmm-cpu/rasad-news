@@ -2,134 +2,309 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eaf7fb">
 <title>پنل مدیریت | رصد نیوز</title>
 <style>
-:root{--bg:#edf9fb;--card:#fff;--blue:#258bd1;--blue2:#65bce9;--green:#55b99b;--ink:#17354a;--muted:#718795;--line:#dcecf2;--shadow:0 8px 24px rgba(45,130,170,.09)}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e5f6fb 0,#f8fcfd 40%,#edf9f8 100%);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
-.top{position:sticky;top:0;z-index:5;background:rgba(239,250,252,.94);backdrop-filter:blur(14px);border-bottom:1px solid #d7edf3;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px}.logo{width:45px;height:45px;border-radius:15px;background:linear-gradient(135deg,#238bd1,#54c5c1);display:grid;place-items:center;color:white;font-size:25px;box-shadow:0 5px 14px #91d7e7}.brand b{display:block;font-size:19px;color:#17649b}.brand small{color:var(--muted);font-size:11px}.profile{border:1px solid #cfe8f0;background:#fff;border-radius:24px;padding:9px 12px;color:#286c91;font-size:12px}
-.wrap{max-width:980px;margin:auto;padding:18px 15px 100px}.welcome{background:linear-gradient(115deg,#dff5fb,#effbfa 65%,#d7f4ed);border:1px solid #c5eaf1;border-radius:24px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}.welcome:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:#a7e4e7;opacity:.28;left:-35px;top:-75px}.welcome small{color:#44849d}.welcome h1{font-size:21px;margin:9px 0 6px;color:#164d79}.welcome p{margin:0;color:#668391;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center;box-shadow:var(--shadow)}.stat .ico{font-size:22px}.stat strong{display:block;font-size:23px;margin:6px 0;color:#17588c}.stat span{font-size:12px;color:var(--muted)}
-.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px;scrollbar-width:none}.tabs button{white-space:nowrap;background:#fff;border:1px solid #d8ebf1;color:#527589;border-radius:14px;padding:11px 15px;font-size:13px}.tabs button.active{background:linear-gradient(120deg,#258bd1,#55b8bd);color:white;border-color:transparent;box-shadow:0 5px 14px #a8dce8}
-.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:22px;padding:17px;box-shadow:var(--shadow);margin-top:3px}.panel.active{display:block}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.head h2{font-size:18px;margin:0;color:#1c5c83}.hint{font-size:12px;color:var(--muted)}
-.btn{border-radius:13px;padding:11px 15px;background:linear-gradient(120deg,#258bd1,#56b9c1);color:white;font-size:13px;box-shadow:0 5px 12px #c5e6ef}.btn.secondary{background:#eaf6fb;color:#286d91;box-shadow:none;border:1px solid #d2e9f0}.btn.danger{background:#fff0f0;color:#d34e55;box-shadow:none;border:1px solid #f5d7d9}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}.field label{font-size:13px;color:#315f78}.field input,.field textarea,.field select{width:100%;border:1px solid #d4e6ed;border-radius:12px;padding:12px;background:#fbfeff;color:#17354a;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#62b7dc;box-shadow:0 0 0 3px #e6f5fb}.field textarea{min-height:115px;resize:vertical}.wide{grid-column:1/-1}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
-.list{display:flex;flex-direction:column;gap:10px}.row{display:flex;align-items:center;gap:11px;border:1px solid #e2eef2;border-radius:15px;padding:10px}.thumb{width:65px;height:58px;border-radius:12px;background:linear-gradient(135deg,#d9f1f7,#e2f7ed);display:grid;place-items:center;color:#3195bd;font-size:22px;overflow:hidden;flex-shrink:0}.thumb img{width:100%;height:100%;object-fit:cover}.rowmain{min-width:0;flex:1}.rowmain b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rowmain small{font-size:11px;color:var(--muted);display:block;margin-top:6px}.rowactions{display:flex;gap:5px}.iconbtn{background:#eef8fb;color:#287eaa;border:1px solid #d9edf3;border-radius:10px;padding:8px;font-size:12px}.empty{padding:25px;text-align:center;color:#8299a5;background:#f8fcfd;border:1px dashed #d7e9ef;border-radius:15px;font-size:13px}
-.adpreview{border:1px dashed #a8d8e7;background:#f3fbfd;border-radius:15px;min-height:95px;display:grid;place-items:center;color:#6d9caf;text-align:center;padding:12px;margin:10px 0}.adpreview img{max-width:100%;max-height:160px;border-radius:10px}
-.note{background:#fff9e9;border:1px solid #f1e2b7;border-radius:13px;padding:12px;color:#866b32;font-size:12px;line-height:1.9;margin-top:15px}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:6;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid #d9edf2;display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}.bottom button{background:none;color:#77909d;font-size:11px;display:grid;gap:4px;justify-items:center}.bottom button b{font-size:20px;font-weight:400}.bottom button.active{color:#238bd1}
-.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#173f59;color:white;padding:11px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1}
-@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.wrap{padding:13px 12px 100px}.panel{padding:14px}.head h2{font-size:16px}.profile{font-size:11px}.row{gap:8px}.thumb{width:54px;height:52px}.rowactions{flex-direction:column}.rowactions button{padding:6px}}
+*{box-sizing:border-box}
+body{margin:0;background:#edf8fa;color:#17354a;font-family:Tahoma,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.header{background:#fff;padding:15px;border-bottom:1px solid #dcecf0}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand h2{margin:0;color:#258bd1;font-size:23px}
+.brand small{display:block;color:#78909c;margin-top:7px}
+.status{background:#e9f7f7;color:#268d91;border-radius:25px;padding:10px;font-size:12px}
+.banner{margin:16px;border-radius:22px;overflow:hidden;box-shadow:0 7px 22px #b8dce466}
+.banner img{width:100%;display:block;min-height:120px;object-fit:cover}
+.welcome{margin:16px;padding:23px;background:linear-gradient(120deg,#d8f3f8,#e0f6eb);border:1px solid #d0e9e9;border-radius:25px}
+.welcome small{color:#56869a;font-size:14px}
+.welcome h2{margin:14px 0;font-size:25px}
+.welcome p{color:#6e8791;line-height:2;margin:0;font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px}
+.stat{background:white;border:1px solid #deebef;border-radius:20px;padding:18px;text-align:center}
+.stat strong{display:block;font-size:27px;color:#258bd1;margin-bottom:9px}
+.stat span{color:#718795;font-size:13px}
+main{padding:0 16px 100px}
+.section{display:none}
+.section.active{display:block}
+.box{background:#fff;border:1px solid #deebef;border-radius:20px;padding:18px;margin:14px 0}
+.box h3{margin:0 0 16px;font-size:18px}
+.field{margin:13px 0}
+.field label{display:block;font-size:13px;color:#607d8b;margin-bottom:8px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #dce9ed;background:#f8fcfd;border-radius:13px;padding:13px;outline:none;color:#17354a}
+.field textarea{min-height:100px;resize:vertical}
+.btn{border:0;border-radius:13px;padding:13px 17px;background:linear-gradient(110deg,#258bd1,#55b99b);color:#fff}
+.btn.secondary{background:#eaf5f8;color:#287a9e}
+.btn.danger{background:#fff0ef;color:#c45b55}
+.full{width:100%}
+.item{padding:13px;border:1px solid #e2edf0;border-radius:14px;margin:10px 0;background:#fbfefe}
+.item b{display:block;margin-bottom:8px}
+.item small{color:#81939a}
 </style>
 </head>
 <body>
-<header class="top">
- <div class="brand"><div class="logo">◉</div><div><b>رصد نیوز</b><small>پنل مدیریت سایت</small></div></div>
- <div class="profile">● مدیر سایت　⌄</div>
-</header>
-<main class="wrap">
- <section class="welcome"><small>مدیریت محتوای رصد نیوز</small><h1>سلام، مدیر عزیز 👋</h1><p>از این بخش اخبار، تبلیغات و دسته‌بندی‌های سایت را مدیریت کن.</p></section>
- <section class="stats">
-  <div class="stat"><div class="ico">▤</div><strong id="totalNews">۰</strong><span>کل اخبار</span></div>
-  <div class="stat"><div class="ico">✓</div><strong id="publishedNews">۰</strong><span>منتشرشده</span></div>
-  <div class="stat"><div class="ico">◷</div><strong id="draftNews">۰</strong><span>پیش‌نویس</span></div>
-  <div class="stat"><div class="ico">▣</div><strong id="totalAds">۰</strong><span>تبلیغات</span></div>
- </section>
- <nav class="tabs">
-  <button class="active" data-tab="dashboard">داشبورد</button><button data-tab="news">مدیریت اخبار</button><button data-tab="ads">مدیریت تبلیغات</button><button data-tab="categories">دسته‌بندی‌ها</button><button data-tab="settings">تنظیمات</button>
- </nav>
- <section class="panel active" id="dashboard">
-  <div class="head"><h2>دسترسی سریع</h2><span class="hint">مدیریت سایت</span></div>
-  <div class="grid">
-       <button class="btn" onclick="showTab('news')">＋ ثبت خبر جدید</button>
-   <button class="btn secondary" onclick="showTab('ads')">▣ افزودن تبلیغ</button>
-   <button class="btn secondary" onclick="showTab('categories')">▦ مدیریت دسته‌بندی‌ها</button>
-   <button class="btn secondary" onclick="showTab('settings')">⚙ تنظیمات پنل</button>
+
+<header class="header">
+ <div class="brand">
+  <div>
+   <h2>رصد نیوز</h2>
+   <small>پنل مدیریت سایت خبری</small>
   </div>
-  <div class="note">این نسخه، رابط اولیه پنل است. اطلاعاتی که این نسخه ذخیره می‌کند فقط روی همین مرورگر می‌ماند؛ برای انتشار واقعی در سایت و دسترسی امن مدیر، باید اتصال دیتابیس و ورود امن راه‌اندازی شود.</div>
- </section>
- <section class="panel" id="news">
-  <div class="head"><h2>ثبت و مدیریت خبر</h2><span class="hint">خبر جدید</span></div>
-  <form id="newsForm">
-   <input type="hidden" id="editNewsId">
-   <div class="field"><label>عنوان خبر *</label><input id="newsTitle" required maxlength="140" placeholder="عنوان خبر را وارد کنید"></div>
-   <div class="grid">
-    <div class="field"><label>دسته‌بندی</label><select id="newsCategory"><option>سیاسی</option><option>اقتصادی</option><option>ورزشی</option><option>فرهنگ</option></select></div>
-    <div class="field"><label>وضعیت</label><select id="newsStatus"><option value="published">منتشرشده</option><option value="draft">پیش‌نویس</option></select></div>
-   </div>
-   <div class="field"><label>تصویر خبر</label><input id="newsImage" type="file" accept="image/*"></div>
-   <div class="field"><label>خلاصه خبر</label><textarea id="newsSummary" maxlength="300" placeholder="خلاصه کوتاه برای صفحه اصلی"></textarea></div>
-   <div class="field"><label>متن کامل خبر</label><textarea id="newsBody" placeholder="متن کامل خبر را وارد کنید"></textarea></div>
-   <div class="actions"><button class="btn" type="submit">ذخیره خبر</button><button class="btn secondary" type="button" onclick="resetNewsForm()">پاک کردن فرم</button></div>
-  </form>
-  <hr style="border:0;border-top:1px solid #e5eff2;margin:18px 0">
-  <div class="head"><h2>فهرست خبرها</h2><span class="hint" id="newsCount">۰ خبر</span></div>
-  <div class="list" id="newsList"></div>
- </section>
- <section class="panel" id="ads">
-  <div class="head"><h2>مدیریت تبلیغات</h2><span class="hint">بنر و لینک تبلیغ</span></div>
-  <form id="adForm">
-   <input type="hidden" id="editAdId">
-   <div class="field"><label>عنوان تبلیغ *</label><input id="adTitle" required placeholder="مثلاً تبلیغ فروشگاه"></div>
-   <div class="field"><label>لینک مقصد</label><input id="adLink" type="url" placeholder="https://example.com"></div>
-   <div class="grid">
-    <div class="field"><label>محل نمایش</label><select id="adPlace"><option>بالای صفحه اصلی</option><option>بین خبرها</option><option>پایین صفحه اصلی</option><option>صفحه خبر</option></select></div>
-    <div class="field"><label>وضعیت</label><select id="adStatus"><option value="active">فعال</option><option value="inactive">غیرفعال</option></select></div>
-   </div>
-   <div class="field"><label>تصویر بنر</label><input id="adImage" type="file" accept="image/*"></div>
-   <div class="adpreview" id="adPreview">پیش‌نمایش بنر تبلیغاتی</div>
-   <div class="actions"><button class="btn" type="submit">ذخیره تبلیغ</button><button class="btn secondary" type="button" onclick="resetAdForm()">پاک کردن فرم</button></div>
-  </form>
-  <hr style="border:0;border-top:1px solid #e5eff2;margin:18px 0">
-  <div class="head"><h2>تبلیغات ثبت‌شده</h2></div><div class="list" id="adsList"></div>
- </section>
- <section class="panel" id="categories">
-  <div class="head"><h2>دسته‌بندی‌ها</h2></div>
-  <div class="field"><label>افزودن دسته‌بندی جدید</label><div style="display:flex;gap:8px"><input id="newCategory" placeholder="نام دسته‌بندی"><button class="btn" onclick="addCategory()" type="button">افزودن</button></div></div>
-  <div class="list" id="categoryList"></div>
- </section>
- <section class="panel" id="settings">
-  <div class="head"><h2>تنظیمات پنل</h2></div>
-  <div class="field"><label>نام سایت</label><input value="رصد نیوز" disabled></div>
-  <div class="field"><label>رنگ‌بندی</label><input value="آبی آسمانی، سفید و سبز نعنایی" disabled></div>
-  <div class="note">امنیت ورود مدیر و اتصال به دیتابیس در مرحله بعدی با سرویس بک‌اند انجام می‌شود. رمز عبور را داخل فایل HTML قرار نمی‌دهیم؛ این کار امن نیست.</div>
- </section>
+  <span class="status">● مدیر سایت</span>
+ </div>
+</header>
+
+<div class="banner">
+ <img src="./rasad-banner-65.png" alt="رصد نیوز"
+ onerror="this.style.display='none'">
+</div>
+
+<div class="welcome">
+ <small>مدیریت محتوای رصد نیوز</small>
+ <h2>سلام، مدیر عزیز 👋</h2>
+ <p>از این بخش می‌توانی اخبار، تبلیغات و دسته‌بندی‌های سایت را مدیریت کنی.</p>
+</div>
+
+<div class="stats">
+ <div class="stat"><strong id="newsCount">۰</strong><span>کل اخبار ثبت‌شده</span></div>
+ <div class="stat"><strong id="adCount">۰</strong><span>تبلیغات ثبت‌شده</span></div>
+ <div class="stat"><strong id="catCount">۵</strong><span>دسته‌بندی‌ها</span></div>
+ <div class="stat"><strong>مدیریت</strong><span>وضعیت پنل</span></div>
+</div>
+
+<main>
+ <section class="section active" id="dashboard">
+ <div class="box">
+  <h3>دسترسی سریع</h3>
+  <button class="btn full" onclick="showSection('news')">✚ انتشار خبر جدید</button>
+  <br><br>
+  <button class="btn secondary full" onclick="showSection('ads')">▣ مدیریت تبلیغات</button>
+  <br><br>
+  <button class="btn secondary full" onclick="showSection('categories')">▤ مدیریت دسته‌بندی‌ها</button>
+ </div>
+ <div class="box">
+  <h3>راهنمای پنل</h3>
+  <p style="line-height:2;color:#718795;font-size:14px">
+   از قسمت مدیریت اخبار، خبر جدید ثبت کن. در قسمت تبلیغات، تصویر و مشخصات تبلیغ را وارد کن.
+  </p>
+ </div>
+</section>
+
+<section class="section" id="news">
+ <div class="box">
+  <h3>✚ انتشار خبر جدید</h3>
+  <div class="field">
+   <label>عنوان خبر</label>
+   <input id="newsTitle" placeholder="عنوان خبر را بنویس">
+  </div>
+  <div class="field">
+   <label>دسته‌بندی خبر</label>
+   <select id="newsCategory">
+    <option>سیاسی</option><option>اقتصادی</option>
+    <option>ورزشی</option><option>فرهنگ</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>متن خبر</label>
+   <textarea id="newsText" placeholder="متن کامل خبر..."></textarea>
+  </div>
+  <div class="field">
+   <label>تصویر خبر</label>
+   <input type="file" id="newsImage" accept="image/*">
+  </div>
+  <button class="btn full" onclick="addNews()">ثبت خبر</button>
+ </div>
+ <div class="box">
+  <h3>اخبار ثبت‌شده</h3>
+  <div id="newsList"></div>
+ </div>
+</section>
+
+<section class="section" id="ads">
+ <div class="box">
+  <h3>▣ بارگذاری تبلیغات</h3>
+  <div class="field">
+   <label>عنوان تبلیغ</label>
+   <input id="adTitle" placeholder="عنوان تبلیغ">
+  </div>
+  <div class="field">
+   <label>تصویر تبلیغ</label>
+   <input type="file" id="adImage" accept="image/*">
+  </div>
+  <div class="field">
+   <label>آدرس مقصد تبلیغ</label>
+   <input id="adLink" placeholder="https://example.com">
+  </div>
+  <button class="btn full" onclick="addAd()">ثبت تبلیغ</button>
+ </div>
+ <div class="box">
+  <h3>تبلیغات ثبت‌شده</h3>
+  <div id="adList"></div>
+ </div>
+</section>
+
+<section class="section" id="categories">
+ <div class="box">
+  <h3>▤ دسته‌بندی‌های سایت</h3>
+  <div id="categoryList"></div>
+  <div class="field">
+   <label>افزودن دسته‌بندی جدید</label>
+   <input id="newCategory" placeholder="نام دسته‌بندی">
+  </div>
+  <button class="btn full" onclick="addCategory()">افزودن دسته‌بندی</button>
+ </div>
+</section>
+
+<section class="section" id="settings">
+ <div class="box">
+  <h3>⚙️ تنظیمات پنل</h3>
+  <p style="color:#718795;line-height:2;font-size:14px">
+   این نسخه فعلاً اطلاعات را در مرورگر همین دستگاه نگهداری می‌کند.
+   برای انتشار واقعی اخبار و تبلیغات برای همه کاربران، باید پنل را به یک پایگاه داده و سایت متصل کنیم.
+  </p>
+  <button class="btn secondary full" onclick="showSection('dashboard')">بازگشت به داشبورد</button>
+ </div>
+</section>
+
 </main>
+
 <nav class="bottom">
- <button class="active" data-tab="dashboard"><b>⌂</b>خانه</button><button data-tab="news"><b>▤</b>اخبار</button><button data-tab="ads"><b>▣</b>تبلیغات</button><button data-tab="categories"><b>▦</b>دسته‌ها</button><button data-tab="settings"><b>⚙</b>تنظیمات</button>
+ <button onclick="showSection('dashboard')" data-page="dashboard">⌂<span>داشبورد</span></button>
+ <button onclick="showSection('news')" data-page="news">▤<span>مدیریت اخبار</span></button>
+ <button onclick="showSection('ads')" data-page="ads">▣<span>تبلیغات</span></button>
+ <button onclick="showSection('categories')" data-page="categories">▦<span>دسته‌بندی‌ها</span></button>
+ <button onclick="showSection('settings')" data-page="settings">⚙<span>تنظیمات</span></button>
 </nav>
-<div class="toast" id="toast"></div>
+<style>
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;background:#fff;
+ border-top:1px solid #dcebef;display:flex;
+ justify-content:space-around;padding:9px 2px 7px;
+ padding-bottom:max(7px,env(safe-area-inset-bottom));
+ box-shadow:0 -5px 20px #a9d4df30;z-index:10
+}
+.bottom button{
+ border:0;background:transparent;color:#84969d;
+ font-size:23px;display:flex;flex-direction:column;
+ align-items:center;gap:6px;min-width:0;flex:1
+}
+.bottom button span{font-size:10px;white-space:nowrap}
+.bottom button.active{color:#258bd1}
+@media(min-width:700px){
+ main,.welcome,.stats,.banner{max-width:700px;margin-left:auto;margin-right:auto}
+ .bottom{max-width:700px;margin:auto}
+}
+</style>
+
 <script>
 const $=id=>document.getElementById(id);
-const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}};
-const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let news=read('rasad_admin_news',[]), ads=read('rasad_admin_ads',[]), cats=read('rasad_admin_cats',['سیاسی','اقتصادی','ورزشی','فرهنگ']);
-let newsImageData='',adImageData='';
-function fa(n){return Number(n).toLocaleString('fa-IR')}
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
-function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-function stats(){$('totalNews').textContent=fa(news.length);$('publishedNews').textContent=fa(news.filter(x=>x.status==='published').length);$('draftNews').textContent=fa(news.filter(x=>x.status==='draft').length);$('totalAds').textContent=fa(ads.length);$('newsCount').textContent=fa(news.length)+' خبر'}
-  function imageToData(file,cb){if(!file){cb('');return}if(file.size>1500000){toast('حجم تصویر باید کمتر از ۱.۵ مگابایت باشد');return}const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file)}
-$('newsImage').addEventListener('change',e=>imageToData(e.target.files[0],v=>newsImageData=v));
-$('adImage').addEventListener('change',e=>imageToData(e.target.files[0],v=>{adImageData=v;$('adPreview').innerHTML=v?'<img alt="پیش‌نمایش بنر" src="'+v+'">':'پیش‌نمایش بنر تبلیغاتی'}));
-$('newsForm').addEventListener('submit',e=>{e.preventDefault();const id=$('editNewsId').value||String(Date.now());const old=news.find(x=>x.id===id);const item={id,title:$('newsTitle').value.trim(),category:$('newsCategory').value,status:$('newsStatus').value,summary:$('newsSummary').value,body:$('newsBody').value,image:newsImageData||old?.image||'',date:new Date().toLocaleString('fa-IR')};news=old?news.map(x=>x.id===id?item:x):[item,...news];write('rasad_admin_news',news);resetNewsForm();render();toast('خبر در پیش‌نویس محلی پنل ذخیره شد')});
-function resetNewsForm(){$('newsForm').reset();$('editNewsId').value='';newsImageData=''}
-function editNews(id){const x=news.find(n=>n.id===id);if(!x)return;$('editNewsId').value=x.id;$('newsTitle').value=x.title;$('newsCategory').value=x.category;$('newsStatus').value=x.status;$('newsSummary').value=x.summary;$('newsBody').value=x.body;newsImageData=x.image||'';showTab('news');window.scrollTo({top:250,behavior:'smooth'})}
-function delNews(id){if(confirm('این خبر از فهرست محلی حذف شود؟')){news=news.filter(x=>x.id!==id);write('rasad_admin_news',news);render()}}
-$('adForm').addEventListener('submit',e=>{e.preventDefault();const id=$('editAdId').value||String(Date.now());const old=ads.find(x=>x.id===id);const item={id,title:$('adTitle').value.trim(),link:$('adLink').value,place:$('adPlace').value,status:$('adStatus').value,image:adImageData||old?.image||''};ads=old?ads.map(x=>x.id===id?item:x):[item,...ads];write('rasad_admin_ads',ads);resetAdForm();render();toast('تبلیغ در پنل محلی ذخیره شد')});
-function resetAdForm(){$('adForm').reset();$('editAdId').value='';adImageData='';$('adPreview').textContent='پیش‌نمایش بنر تبلیغاتی'}
-function editAd(id){const x=ads.find(a=>a.id===id);if(!x)return;$('editAdId').value=x.id;$('adTitle').value=x.title;$('adLink').value=x.link;$('adPlace').value=x.place;$('adStatus').value=x.status;adImageData=x.image||'';$('adPreview').innerHTML=x.image?'<img alt="بنر" src="'+x.image+'">':'پیش‌نمایش بنر تبلیغاتی';showTab('ads')}
-function delAd(id){if(confirm('این تبلیغ حذف شود؟')){ads=ads.filter(x=>x.id!==id);write('rasad_admin_ads',ads);render()}}
-function render(){stats();$('newsList').innerHTML=news.length?news.map(x=>`<div class="row"><div class="thumb">${x.image?`<img src="${x.image}" alt="">`:'▤'}</div><div class="rowmain"><b>${escapeHtml(x.title)}</b><small>${escapeHtml(x.category)} · ${x.status==='published'?'منتشرشده':'پیش‌نویس'} · ${escapeHtml(x.date||'')}</small></div><div class="rowactions"><button class="iconbtn" onclick="editNews('${x.id}')">ویرایش</button><button class="iconbtn" onclick="delNews('${x.id}')">حذف</button></div></div>`).join(''):'<div class="empty">هنوز خبری ثبت نشده است.</div>';
-$('adsList').innerHTML=ads.length?ads.map(x=>`<div class="row"><div class="thumb">${x.image?`<img src="${x.image}" alt="">`:'▣'}</div><div class="rowmain"><b>${escapeHtml(x.title)}</b><small>${escapeHtml(x.place)} · ${x.status==='active'?'فعال':'غیرفعال'}</small></div><div class="rowactions"><button class="iconbtn" onclick="editAd('${x.id}')">ویرایش</button><button class="iconbtn" onclick="delAd('${x.id}')">حذف</button></div></div>`).join(''):'<div class="empty">هنوز تبلیغی ثبت نشده است.</div>';
-$('categoryList').innerHTML=cats.map((c,i)=>`<div class="row"><div class="rowmain"><b>${escapeHtml(c)}</b></div><button class="iconbtn" onclick="removeCategory(${i})">حذف</button></div>`).join('')}
-function addCategory(){const v=$('newCategory').value.trim();if(!v)return;if(cats.includes(v)){toast('این دسته‌بندی وجود دارد');return}cats.push(v);write('rasad_admin_cats',cats);$('newCategory').value='';render();toast('دسته‌بندی اضافه شد')}
-function removeCategory(i){if(confirm('دسته‌بندی حذف شود؟')){cats.splice(i,1);write('rasad_admin_cats',cats);render()}}
-function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-render();
+let news=JSON.parse(localStorage.getItem('rasad_admin_news')||'[]');
+let ads=JSON.parse(localStorage.getItem('rasad_admin_ads')||'[]');
+let categories=JSON.parse(localStorage.getItem('rasad_admin_categories')||'["سیاسی","اقتصادی","ورزشی","فرهنگ","همه"]');
+
+function save(){
+ localStorage.setItem('rasad_admin_news',JSON.stringify(news));
+ localStorage.setItem('rasad_admin_ads',JSON.stringify(ads));
+ localStorage.setItem('rasad_admin_categories',JSON.stringify(categories));
+ update();
+}
+
+function showSection(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelector('[data-page="'+id+'"]').classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function addNews(){
+ let title=$('newsTitle').value.trim();
+ let content=$('newsText').value.trim();
+ if(!title||!content){alert('عنوان و متن خبر را وارد کن');return}
+ news.unshift({
+  id:Date.now(),title,content,
+  category:$('newsCategory').value,
+  date:new Date().toLocaleDateString('fa-IR')
+ });
+ $('newsTitle').value='';
+ $('newsText').value='';
+ $('newsImage').value='';
+ save();
+ alert('خبر در پنل ثبت شد');
+}
+
+function addAd(){
+ let title=$('adTitle').value.trim();
+ let link=$('adLink').value.trim();
+ if(!title){alert('عنوان تبلیغ را وارد کن');return}
+ ads.unshift({id:Date.now(),title,link});
+ $('adTitle').value='';
+ $('adLink').value='';
+ $('adImage').value='';
+ save();
+ alert('تبلیغ در پنل ثبت شد');
+}
+
+function addCategory(){
+ let name=$('newCategory').value.trim();
+ if(!name){alert('نام دسته‌بندی را وارد کن');return}
+ if(categories.includes(name)){alert('این دسته‌بندی وجود دارد');return}
+ categories.push(name);
+ $('newCategory').value='';
+ save();
+}
+
+function deleteNews(id){
+ if(confirm('این خبر حذف شود؟')){
+  news=news.filter(n=>n.id!==id);save();
+ }
+}
+function deleteAd(id){
+ if(confirm('این تبلیغ حذف شود؟')){
+  ads=ads.filter(a=>a.id!==id);save();
+ }
+}
+function deleteCategory(name){
+ if(confirm('این دسته‌بندی حذف شود؟')){
+  categories=categories.filter(c=>c!==name);save();
+ }
+}
+
+function update(){
+ $('newsCount').textContent=news.length;
+ $('adCount').textContent=ads.length;
+ $('catCount').textContent=categories.length;
+
+ $('newsList').innerHTML=news.length?news.map(n=>`
+ <div class="item">
+ <b>${escapeHTML(n.title)}</b>
+ <small>${escapeHTML(n.category)} | ${n.date}</small>
+ <br><br><button class="btn danger" onclick="deleteNews(${n.id})">حذف خبر</button>
+ </div>`).join(''):'<p style="color:#84969d">هنوز خبری ثبت نشده است.</p>';
+
+ $('adList').innerHTML=ads.length?ads.map(a=>`
+ <div class="item">
+ <b>${escapeHTML(a.title)}</b>
+ <small>${escapeHTML(a.link||'بدون لینک')}</small>
+ <br><br><button class="btn danger" onclick="deleteAd(${a.id})">حذف تبلیغ</button>
+ </div>`).join(''):'<p style="color:#84969d">هنوز تبلیغی ثبت نشده است.</p>';
+
+ $('categoryList').innerHTML=categories.map(c=>`
+ <div class="item">
+ <b>${escapeHTML(c)}</b>
+ <button class="btn danger" onclick="deleteCategory('${c.replace(/'/g,"\\'")}')">حذف</button>
+ </div>`).join('');
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+update();
+document.querySelector('[data-page="dashboard"]').classList.add('active');
 </script>
 </body>
 </html>
