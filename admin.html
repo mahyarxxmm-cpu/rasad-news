@@ -8,245 +8,67 @@
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-
 :root{
- --blue:#258bd1;
- --blue2:#65bce9;
- --green:#55b99b;
- --ink:#17354a;
- --muted:#718795;
- --bg:#eef7fa;
- --white:#fff;
- --border:#e5edf1;
+ --blue:#258bd1;--blue2:#65bce9;--green:#55b99b;
+ --ink:#17354a;--muted:#718795;--bg:#eef7fa;
+ --white:#fff;--border:#e5edf1;
  --shadow:0 8px 28px rgba(35,91,120,.07);
 }
 *{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--ink);
- font-family:Vazirmatn,Tahoma,sans-serif;
- padding-bottom:100px;
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;padding-bottom:100px}
 button,input,textarea,select{font-family:inherit}
 button{cursor:pointer}
-.header{
- height:220px;
- position:relative;
- overflow:hidden;
- border-radius:0 0 25px 25px;
- background:#dceef8;
-}
-.header img{
- width:100%;
- height:100%;
- object-fit:cover;
-}
-.header:after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(0deg,rgba(0,35,60,.48),transparent 75%);
-}
-.header-content{
- position:absolute;
- z-index:2;
- bottom:20px;
- right:20px;
- color:white;
-}
+.header{height:220px;position:relative;overflow:hidden;border-radius:0 0 25px 25px;background:#dceef8}
+.header img{width:100%;height:100%;object-fit:cover}
+.header:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,35,60,.48),transparent 75%)}
+.header-content{position:absolute;z-index:2;bottom:20px;right:20px;color:white}
 .header-content h1{font-size:25px;margin:0 0 4px;font-weight:800}
 .header-content p{margin:0;font-size:12px}
-.admin-badge{
- position:absolute;
- z-index:3;
- left:17px;
- top:17px;
- padding:9px 14px;
- border-radius:13px;
- background:rgba(255,255,255,.9);
- color:var(--ink);
- font-size:12px;
- font-weight:700;
-}
-.container{
- width:min(100% - 30px,850px);
- margin:22px auto;
-}
-.page-heading{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- margin:22px 0 17px;
-}
+.admin-badge{position:absolute;z-index:3;left:17px;top:17px;padding:9px 14px;border-radius:13px;background:rgba(255,255,255,.9);color:var(--ink);font-size:12px;font-weight:700}
+.container{width:min(100% - 30px,850px);margin:22px auto}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 17px}
 .page-heading h2{font-size:20px;margin:0}
 .page-heading small{color:var(--muted)}
-.card{
- background:white;
- border:1px solid var(--border);
- border-radius:22px;
- padding:20px;
- margin-bottom:17px;
- box-shadow:var(--shadow);
-}
-.stats{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.stat{
- background:white;
- border:1px solid var(--border);
- border-radius:19px;
- padding:17px;
- box-shadow:var(--shadow);
-}
-.stat-icon{
- width:40px;height:40px;
- display:grid;place-items:center;
- border-radius:13px;
- background:#e9f5fc;
- color:var(--blue);
- font-size:20px;
- margin-bottom:12px;
-}
+.card{background:white;border:1px solid var(--border);border-radius:22px;padding:20px;margin-bottom:17px;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:white;border:1px solid var(--border);border-radius:19px;padding:17px;box-shadow:var(--shadow)}
+.stat-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#e9f5fc;color:var(--blue);font-size:20px;margin-bottom:12px}
 .stat strong{font-size:24px;display:block}
 .stat span{font-size:12px;color:var(--muted)}
 .field{margin-bottom:17px}
-.field label{
- display:block;
- margin-bottom:8px;
- font-size:14px;
- font-weight:600;
-}
-input,textarea,select{
- width:100%;
- border:1px solid #dfe8ed;
- background:#fbfdfe;
- color:var(--ink);
- padding:14px;
- border-radius:14px;
- outline:none;
- font-size:14px;
- transition:.2s;
-}
-input:focus,textarea:focus,select:focus{
- border-color:var(--blue);
- box-shadow:0 0 0 3px rgba(37,139,209,.1);
-}
+.field label{display:block;margin-bottom:8px;font-size:14px;font-weight:600}
+input,textarea,select{width:100%;border:1px solid #dfe8ed;background:#fbfdfe;color:var(--ink);padding:14px;border-radius:14px;outline:none;font-size:14px;transition:.2s}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,139,209,.1)}
 textarea{min-height:130px;resize:vertical}
-.btn{
- border:0;
- border-radius:13px;
- padding:12px 19px;
- font-size:14px;
- font-weight:600;
- display:inline-flex;
- justify-content:center;
- align-items:center;
- gap:7px;
-}
+.btn{border:0;border-radius:13px;padding:12px 19px;font-size:14px;font-weight:600;display:inline-flex;justify-content:center;align-items:center;gap:7px}
 .btn-primary{background:var(--green);color:white}
 .btn-blue{background:var(--blue);color:white}
 .btn-light{background:#edf6fa;color:var(--blue)}
 .btn-danger{background:#fff0f0;color:#d65c5c}
 .btn:active{transform:scale(.97)}
-.actions{
- display:flex;
- flex-wrap:wrap;
- gap:9px;
- margin-top:17px;
-}
-.item{
- padding:15px;
- border:1px solid var(--border);
- border-radius:16px;
- margin-top:11px;
- background:#fff;
-}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.item{padding:15px;border:1px solid var(--border);border-radius:16px;margin-top:11px;background:#fff}
 .item h3{font-size:15px;margin:0 0 7px}
 .item p{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:2}
 .item-actions{display:flex;gap:8px;flex-wrap:wrap}
 .item-actions button{font-size:12px;padding:8px 12px}
-.empty{
- text-align:center;
- padding:30px 12px;
- color:var(--muted);
- font-size:13px;
-}
+.empty{text-align:center;padding:30px 12px;color:var(--muted);font-size:13px}
 .back-row{margin-bottom:15px}
-.bottom-nav{
- position:fixed;
- z-index:50;
- bottom:0;
- left:0;
- right:0;
- background:rgba(255,255,255,.97);
- border-top:1px solid var(--border);
- box-shadow:0 -5px 25px rgba(25,70,95,.07);
- padding:9px 7px calc(9px + env(safe-area-inset-bottom));
- display:grid;
- grid-template-columns:repeat(5,1fr);
- gap:3px;
-}
-.nav-btn{
- border:0;
- background:transparent;
- color:#8295a0;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:4px;
- min-height:58px;
- border-radius:13px;
- font-size:10px;
- font-weight:600;
-}
+.bottom-nav{position:fixed;z-index:50;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);border-top:1px solid var(--border);box-shadow:0 -5px 25px rgba(25,70,95,.07);padding:9px 7px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.nav-btn{border:0;background:transparent;color:#8295a0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;border-radius:13px;font-size:10px;font-weight:600}
 .nav-btn .icon{font-size:21px;line-height:1}
-.nav-btn.active{
- background:#eaf6fb;
- color:var(--blue);
-}
-.toast{
- position:fixed;
- z-index:100;
- bottom:90px;
- left:50%;
- transform:translateX(-50%);
- background:#18394c;
- color:white;
- padding:12px 20px;
- border-radius:13px;
- font-size:13px;
- box-shadow:var(--shadow);
- display:none;
- white-space:nowrap;
-}
+.nav-btn.active{background:#eaf6fb;color:var(--blue)}
+.toast{position:fixed;z-index:100;bottom:90px;left:50%;transform:translateX(-50%);background:#18394c;color:white;padding:12px 20px;border-radius:13px;font-size:13px;box-shadow:var(--shadow);display:none;white-space:nowrap}
 .hidden{display:none!important}
-.status{
- display:inline-block;
- padding:5px 10px;
- border-radius:20px;
- background:#e9f8f2;
- color:#329b78;
- font-size:11px;
-}
-@media(min-width:650px){
- .stats{grid-template-columns:repeat(4,1fr)}
- .header{height:270px}
- .container{margin-top:30px}
-}
+.status{display:inline-block;padding:5px 10px;border-radius:20px;background:#e9f8f2;color:#329b78;font-size:11px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.header{height:270px}.container{margin-top:30px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
 <header class="header">
- <img src="./rasad-banner-65.png"
-      alt="رصد نیوز"
-      onerror="this.style.display='none'">
+ <img src="./rasad-banner-65.png" alt="رصد نیوز" onerror="this.style.display='none'">
  <div class="admin-badge">پنل مدیریت</div>
  <div class="header-content">
   <h1>رصد نیوز</h1>
@@ -268,7 +90,6 @@ textarea{min-height:130px;resize:vertical}
 </section>
 
 <main class="container hidden" id="adminMain">
-
  <div class="page-heading">
   <h2 id="pageTitle">داشبورد</h2>
   <small id="todayDate"></small>
@@ -276,73 +97,32 @@ textarea{min-height:130px;resize:vertical}
 
  <section id="dashboardPage">
   <div class="stats">
-   <div class="stat">
-    <div class="stat-icon">▤</div>
-    <strong id="newsCount">۰</strong>
-    <span>اخبار ثبت‌شده</span>
-   </div>
-   <div class="stat">
-    <div class="stat-icon">▣</div>
-    <strong id="adsCount">۰</strong>
-    <span>تبلیغات</span>
-   </div>
-   <div class="stat">
-    <div class="stat-icon">▤</div>
-    <strong id="catCount">۰</strong>
-    <span>دسته‌بندی‌ها</span>
-   </div>
-   <div class="stat">
-    <div class="stat-icon">◉</div>
-    <strong id="noticeCount">۰</strong>
-    <span>اطلاعیه‌ها</span>
-   </div>
+   <div class="stat"><div class="stat-icon">▤</div><strong id="newsCount">۰</strong><span>اخبار ثبت‌شده</span></div>
+   <div class="stat"><div class="stat-icon">▣</div><strong id="adsCount">۰</strong><span>تبلیغات</span></div>
+   <div class="stat"><div class="stat-icon">▤</div><strong id="catCount">۰</strong><span>دسته‌بندی‌ها</span></div>
+   <div class="stat"><div class="stat-icon">◉</div><strong id="noticeCount">۰</strong><span>اطلاعیه‌ها</span></div>
   </div>
-
-  <div class="page-heading">
-   <h2>دسترسی سریع</h2>
-  </div>
-
+  <div class="page-heading"><h2>دسترسی سریع</h2></div>
   <div class="card">
    <button class="btn btn-primary" onclick="openPage('news')">＋ انتشار خبر</button>
    <button class="btn btn-light" onclick="openPage('announcements')">ثبت اطلاعیه</button>
    <button class="btn btn-light" onclick="openPage('ads')">مدیریت تبلیغات</button>
   </div>
-
   <div class="page-heading"><h2>آخرین اخبار ثبت‌شده</h2></div>
   <div id="dashboardNews"></div>
  </section>
 
  <section id="newsPage" class="hidden">
-  <div class="back-row">
-   <button class="btn btn-light" onclick="goBack()">← بازگشت</button>
-  </div>
+  <div class="back-row"><button class="btn btn-light" onclick="goBack()">← بازگشت</button></div>
   <div class="card">
    <h3 id="newsFormTitle">انتشار خبر جدید</h3>
    <form id="newsForm">
     <input type="hidden" id="newsEditId">
-    <div class="field">
-     <label>عنوان خبر</label>
-     <input id="newsTitle" required placeholder="عنوان خبر را وارد کنید">
-    </div>
-    <div class="field">
-     <label>دسته‌بندی</label>
-     <select id="newsCategory"></select>
-    </div>
-    <div class="field">
-     <label>تصویر خبر (آدرس تصویر)</label>
-     <input id="newsImage" type="url" placeholder="https://...">
-    </div>
-    <div class="field">
-     <label>وضعیت انتشار</label>
-     <select id="newsStatus">
-      <option value="draft">پیش‌نویس</option>
-      <option value="published">منتشرشده</option>
-     </select>
-    </div>
-    <div class="field">
-     <label>متن خبر</label>
-     <textarea id="newsBody" required placeholder="متن کامل خبر..."></textarea>
-    </div>
+    <div class="field"><label>عنوان خبر</label><input id="newsTitle" required placeholder="عنوان خبر را وارد کنید"></div>
+    <div class="field"><label>دسته‌بندی</label><select id="newsCategory"></select></div>
+    <div class="field"><label>تصویر خبر (آدرس تصویر)</label><input id="newsImage" type="url" placeholder="https://..."></div>
+    <div class="field"><label>وضعیت انتشار</label><select id="newsStatus"><option value="draft">پیش‌نویس</option><option value="published">منتشرشده</option></select></div>
+    <div class="field"><label>متن خبر</label><textarea id="newsBody" required placeholder="متن کامل خبر..."></textarea></div>
     <div class="actions">
      <button class="btn btn-primary" type="submit">ذخیره خبر</button>
      <button class="btn btn-light" type="button" onclick="resetNewsForm()">پاک کردن فرم</button>
@@ -358,18 +138,9 @@ textarea{min-height:130px;resize:vertical}
    <h3 id="adsFormTitle">ثبت تبلیغ جدید</h3>
    <form id="adsForm">
     <input type="hidden" id="adsEditId">
-    <div class="field">
-     <label>عنوان تبلیغ</label>
-     <input id="adsTitle" required placeholder="عنوان تبلیغ">
-    </div>
-    <div class="field">
-     <label>آدرس تصویر</label>
-     <input id="adsImage" type="url" placeholder="https://...">
-    </div>
-    <div class="field">
-     <label>لینک مقصد</label>
-     <input id="adsLink" type="url" placeholder="https://...">
-    </div>
+    <div class="field"><label>عنوان تبلیغ</label><input id="adsTitle" required placeholder="عنوان تبلیغ"></div>
+    <div class="field"><label>آدرس تصویر</label><input id="adsImage" type="url" placeholder="https://..."></div>
+    <div class="field"><label>لینک مقصد</label><input id="adsLink" type="url" placeholder="https://..."></div>
     <div class="field">
      <label>محل نمایش تبلیغ</label>
      <select id="adsPlacement">
@@ -379,14 +150,8 @@ textarea{min-height:130px;resize:vertical}
       <option value="bottom">پایین صفحه</option>
      </select>
     </div>
-    <div class="field">
-     <label>شروع نمایش (اختیاری)</label>
-     <input id="adsStarts" type="datetime-local">
-    </div>
-    <div class="field">
-     <label>پایان نمایش (اختیاری)</label>
-     <input id="adsEnds" type="datetime-local">
-    </div>
+    <div class="field"><label>شروع نمایش (اختیاری)</label><input id="adsStarts" type="datetime-local"></div>
+    <div class="field"><label>پایان نمایش (اختیاری)</label><input id="adsEnds" type="datetime-local"></div>
     <div class="actions">
      <button class="btn btn-primary">ذخیره تبلیغ</button>
      <button class="btn btn-light" type="button" onclick="resetAdsForm()">پاک کردن</button>
@@ -403,9 +168,7 @@ textarea{min-height:130px;resize:vertical}
    <h3>مدیریت دسته‌بندی‌ها</h3>
    <form id="categoryForm">
     <input id="categoryName" required placeholder="نام دسته‌بندی جدید">
-    <div class="actions">
-     <button class="btn btn-primary">افزودن دسته‌بندی</button>
-    </div>
+    <div class="actions"><button class="btn btn-primary">افزودن دسته‌بندی</button></div>
    </form>
   </div>
   <div id="categoryList"></div>
@@ -417,14 +180,8 @@ textarea{min-height:130px;resize:vertical}
    <h3 id="noticeFormTitle">ثبت اطلاعیه جدید</h3>
    <form id="noticeForm">
     <input type="hidden" id="noticeEditId">
-    <div class="field">
-     <label>عنوان اطلاعیه</label>
-     <input id="noticeTitle" required placeholder="عنوان اطلاعیه">
-    </div>
-    <div class="field">
-     <label>متن اطلاعیه</label>
-     <textarea id="noticeBody" required placeholder="متن اطلاعیه"></textarea>
-    </div>
+    <div class="field"><label>عنوان اطلاعیه</label><input id="noticeTitle" required placeholder="عنوان اطلاعیه"></div>
+    <div class="field"><label>متن اطلاعیه</label><textarea id="noticeBody" required placeholder="متن اطلاعیه"></textarea></div>
     <button class="btn btn-primary">ثبت اطلاعیه</button>
    </form>
   </div>
@@ -437,26 +194,15 @@ textarea{min-height:130px;resize:vertical}
   <div class="card">
    <h3>تنظیمات سایت</h3>
    <form id="settingsForm">
-    <div class="field">
-     <label>نام سایت</label>
-     <input id="siteName" value="رصد نیوز">
-    </div>
-    <div class="field">
-     <label>ایمیل تماس</label>
-     <input id="siteEmail" type="email">
-    </div>
-    <div class="field">
-     <label>شماره تماس</label>
-     <input id="sitePhone">
-    </div>
+    <div class="field"><label>نام سایت</label><input id="siteName" value="رصد نیوز"></div>
+    <div class="field"><label>ایمیل تماس</label><input id="siteEmail" type="email"></div>
+    <div class="field"><label>شماره تماس</label><input id="sitePhone"></div>
     <button class="btn btn-primary">ذخیره تنظیمات</button>
    </form>
   </div>
   <div class="card">
    <h3>پشتیبان‌گیری اطلاعات</h3>
-   <p style="font-size:12px;color:var(--muted);line-height:2">
-    می‌توانی از اطلاعات ذخیره‌شده نسخه پشتیبان بگیری یا آن را بازیابی کنی.
-   </p>
+   <p style="font-size:12px;color:var(--muted);line-height:2">می‌توانی از اطلاعات ذخیره‌شده نسخه پشتیبان بگیری یا آن را بازیابی کنی.</p>
    <div class="actions">
     <button class="btn btn-blue" onclick="exportData()">دریافت پشتیبان</button>
     <button class="btn btn-light" onclick="document.getElementById('importFile').click()">بازیابی اطلاعات</button>
@@ -464,25 +210,14 @@ textarea{min-height:130px;resize:vertical}
    </div>
   </div>
  </section>
-
 </main>
 
 <nav class="bottom-nav hidden" id="adminNav">
- <button class="nav-btn active" data-page="dashboard" onclick="openPage('dashboard')">
-  <span class="icon">▦</span><span>داشبورد</span>
- </button>
- <button class="nav-btn" data-page="news" onclick="openPage('news')">
-  <span class="icon">▤</span><span>اخبار</span>
- </button>
- <button class="nav-btn" data-page="ads" onclick="openPage('ads')">
-  <span class="icon">▣</span><span>تبلیغات</span>
- </button>
- <button class="nav-btn" data-page="categories" onclick="openPage('categories')">
-  <span class="icon">☷</span><span>دسته‌ها</span>
- </button>
- <button class="nav-btn" data-page="settings" onclick="openPage('settings')">
-  <span class="icon">⚙</span><span>تنظیمات</span>
- </button>
+ <button class="nav-btn active" data-page="dashboard" onclick="openPage('dashboard')"><span class="icon">▦</span><span>داشبورد</span></button>
+ <button class="nav-btn" data-page="news" onclick="openPage('news')"><span class="icon">▤</span><span>اخبار</span></button>
+ <button class="nav-btn" data-page="ads" onclick="openPage('ads')"><span class="icon">▣</span><span>تبلیغات</span></button>
+ <button class="nav-btn" data-page="categories" onclick="openPage('categories')"><span class="icon">☷</span><span>دسته‌ها</span></button>
+ <button class="nav-btn" data-page="settings" onclick="openPage('settings')"><span class="icon">⚙</span><span>تنظیمات</span></button>
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -492,10 +227,7 @@ const SUPABASE_KEY='sb_publishable_TGTUvPHqwHVxFkmMwugS4w_s7Jh9eek';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let data={
- news:[],
- ads:[],
- categories:[],
- announcements:[],
+ news:[],ads:[],categories:[],announcements:[],
  settings:{siteName:'رصد نیوز',siteEmail:'',sitePhone:''}
 };
 let currentPage='dashboard',pageStack=[];
@@ -519,12 +251,14 @@ function showPanel(on){
  $('adminMain').classList.toggle('hidden',!on);
  $('adminNav').classList.toggle('hidden',!on);
 }
+
+/* بررسی دسترسی مدیر با تابع امن دیتابیس */
 async function verifyAdmin(user){
- const {data:row,error}=await db.from('admin_users')
-  .select('user_id').eq('user_id',user.id).maybeSingle();
+ const {data,error}=await db.rpc('is_admin');
  if(error)throw error;
- return !!row;
+ return data===true;
 }
+
 async function loadAll(){
  const [n,a,c]=await Promise.all([
   db.from('news').select('*').order('created_at',{ascending:false}),
@@ -532,7 +266,6 @@ async function loadAll(){
   db.from('categories').select('*').order('name',{ascending:true})
  ]);
  for(const r of [n,a,c])if(r.error)throw r.error;
-
  data.news=(n.data||[]).map(x=>({
   ...x,
   category:(c.data||[]).find(z=>z.id===x.category_id)?.name||'بدون دسته',
@@ -540,9 +273,7 @@ async function loadAll(){
   image:x.image_url||'',
   date:dateFa(x.published_at||x.created_at)
  }));
- data.ads=(a.data||[]).map(x=>({
-  ...x,image:x.image_url||'',link:x.target_url||''
- }));
+ data.ads=(a.data||[]).map(x=>({...x,image:x.image_url||'',link:x.target_url||''}));
  data.categories=c.data||[];
  updateAll();
 }
@@ -604,12 +335,8 @@ async function logout(){
   b.classList.toggle('active',b.dataset.page===page)
  );
  const t={
-  dashboard:'داشبورد',
-  news:'مدیریت اخبار',
-  ads:'مدیریت تبلیغات',
-  categories:'دسته‌بندی‌ها',
-  announcements:'اطلاعیه‌ها',
-  settings:'تنظیمات'
+  dashboard:'داشبورد',news:'مدیریت اخبار',ads:'مدیریت تبلیغات',
+  categories:'دسته‌بندی‌ها',announcements:'اطلاعیه‌ها',settings:'تنظیمات'
  };
  $('pageTitle').textContent=t[page]||'رصد نیوز';
  updateAll();
@@ -621,20 +348,14 @@ function updateAll(){
  $('adsCount').textContent=data.ads.length;
  $('catCount').textContent=data.categories.length;
  $('noticeCount').textContent=data.announcements.length;
- renderNews();
- renderAds();
- renderCategories();
- renderAnnouncements();
- renderDashboard();
- renderCategorySelect();
+ renderNews();renderAds();renderCategories();
+ renderAnnouncements();renderDashboard();renderCategorySelect();
 }
 function renderDashboard(){
  const box=$('dashboardNews');
  box.innerHTML=data.news.slice(0,4).map(n=>`
- <div class="item">
-  <h3>${safe(n.title)}</h3>
-  <p>${safe(n.category)} · ${safe(n.date)}</p>
- </div>`).join('')||
+ <div class="item"><h3>${safe(n.title)}</h3>
+ <p>${safe(n.category)} · ${safe(n.date)}</p></div>`).join('')||
  '<div class="card empty">هنوز خبری ثبت نشده است.</div>';
 }
 function renderNews(){
@@ -653,9 +374,7 @@ function renderCategorySelect(){
  const el=$('newsCategory');
  if(!el)return;
  const old=el.value;
- el.innerHTML=data.categories.map(c=>
-  `<option value="${c.id}">${safe(c.name)}</option>`
- ).join('');
+ el.innerHTML=data.categories.map(c=>`<option value="${c.id}">${safe(c.name)}</option>`).join('');
  if(data.categories.some(c=>String(c.id)===old))el.value=old;
 }
 function resetNewsForm(){
@@ -676,14 +395,11 @@ $('newsForm').addEventListener('submit',async e=>{
   updated_at:new Date().toISOString()
  };
  try{
-  let q=id?
-   db.from('news').update(payload).eq('id',Number(id)):
+  const q=id?db.from('news').update(payload).eq('id',Number(id)):
    db.from('news').insert(payload);
   const {error}=await q;
   if(error)throw error;
-  resetNewsForm();
-  await loadAll();
-  toast('خبر در دیتابیس ذخیره شد');
+  resetNewsForm();await loadAll();toast('خبر در دیتابیس ذخیره شد');
  }catch(err){toast('خطا در ذخیره خبر: '+err.message)}
 });
 function editNews(id){
@@ -702,12 +418,10 @@ async function deleteNews(id){
  if(!confirm('این خبر حذف شود؟'))return;
  const {error}=await db.from('news').delete().eq('id',Number(id));
  if(error){toast('خطا: '+error.message);return}
- await loadAll();
- toast('خبر حذف شد');
+ await loadAll();toast('خبر حذف شد');
 }
 function resetAdsForm(){
- $('adsForm').reset();
- $('adsEditId').value='';
+ $('adsForm').reset();$('adsEditId').value='';
  $('adsFormTitle').textContent='ثبت تبلیغ جدید';
 }
 $('adsForm').addEventListener('submit',async e=>{
@@ -727,9 +441,7 @@ $('adsForm').addEventListener('submit',async e=>{
    await db.from('ads').update(payload).eq('id',Number(id)):
    await db.from('ads').insert(payload);
   if(error)throw error;
-  resetAdsForm();
-  await loadAll();
-  toast('تبلیغ در دیتابیس ذخیره شد');
+  resetAdsForm();await loadAll();toast('تبلیغ در دیتابیس ذخیره شد');
  }catch(err){toast('خطا در ذخیره تبلیغ: '+err.message)}
 });
 function renderAds(){
@@ -761,8 +473,7 @@ async function deleteAd(id){
  if(!confirm('این تبلیغ حذف شود؟'))return;
  const {error}=await db.from('ads').delete().eq('id',Number(id));
  if(error){toast('خطا: '+error.message);return}
- await loadAll();
- toast('تبلیغ حذف شد');
+ await loadAll();toast('تبلیغ حذف شد');
 }
 $('categoryForm').addEventListener('submit',async e=>{
  e.preventDefault();
@@ -771,9 +482,7 @@ $('categoryForm').addEventListener('submit',async e=>{
  const slug=name.toLowerCase().replace(/\s+/g,'-');
  const {error}=await db.from('categories').insert({name,slug});
  if(error){toast('خطا: '+error.message);return}
- e.target.reset();
- await loadAll();
- toast('دسته‌بندی ذخیره شد');
+ e.target.reset();await loadAll();toast('دسته‌بندی ذخیره شد');
 });
 function renderCategories(){
  $('categoryList').innerHTML=data.categories.map(c=>`
@@ -786,66 +495,49 @@ async function deleteCategory(id){
  if(!confirm('دسته‌بندی حذف شود؟'))return;
  const {error}=await db.from('categories').delete().eq('id',Number(id));
  if(error){toast('خطا: '+error.message);return}
- await loadAll();
- toast('دسته‌بندی حذف شد');
+ await loadAll();toast('دسته‌بندی حذف شد');
 }
 
 // اطلاعیه‌ها فعلاً فقط در همین مرورگر ذخیره می‌شوند.
 const NOTICE_KEY='rasad_local_notices';
-try{
- data.announcements=JSON.parse(localStorage.getItem(NOTICE_KEY)||'[]');
-}catch{}
+try{data.announcements=JSON.parse(localStorage.getItem(NOTICE_KEY)||'[]')}catch{}
 $('noticeForm').addEventListener('submit',e=>{
  e.preventDefault();
  const id=$('noticeEditId').value;
- const item={
-  id:id||Date.now().toString(),
-  title:$('noticeTitle').value.trim(),
-  body:$('noticeBody').value.trim()
- };
+ const item={id:id||Date.now().toString(),title:$('noticeTitle').value.trim(),body:$('noticeBody').value.trim()};
  if(id){
   const i=data.announcements.findIndex(x=>x.id===id);
   if(i>=0)data.announcements[i]=item;
  }else data.announcements.push(item);
  localStorage.setItem(NOTICE_KEY,JSON.stringify(data.announcements));
- e.target.reset();
- $('noticeEditId').value='';
- renderAnnouncements();
- toast('اطلاعیه فقط در این مرورگر ذخیره شد');
+ e.target.reset();$('noticeEditId').value='';
+ renderAnnouncements();toast('اطلاعیه فقط در این مرورگر ذخیره شد');
 });
 function renderAnnouncements(){
  $('noticeList').innerHTML=data.announcements.map(n=>`
- <div class="item">
-  <h3>${safe(n.title)}</h3>
-  <p>${safe(n.body)}</p>
-  <div class="item-actions">
-   <button class="btn btn-danger" onclick="deleteNotice('${n.id}')">حذف</button>
-  </div>
+ <div class="item"><h3>${safe(n.title)}</h3><p>${safe(n.body)}</p>
+ <div class="item-actions"><button class="btn btn-danger" onclick="deleteNotice('${n.id}')">حذف</button></div>
  </div>`).join('')||'<div class="card empty">اطلاعیه‌ای ثبت نشده است.</div>';
 }
 function deleteNotice(id){
  data.announcements=data.announcements.filter(n=>n.id!==id);
  localStorage.setItem(NOTICE_KEY,JSON.stringify(data.announcements));
- renderAnnouncements();
- toast('اطلاعیه حذف شد');
+ renderAnnouncements();toast('اطلاعیه حذف شد');
 }
 $('settingsForm').addEventListener('submit',e=>{
  e.preventDefault();
  toast('تنظیمات تماس هنوز به جدول تنظیمات متصل نیست');
 });
 $('todayDate').textContent=new Date().toLocaleDateString('fa-IR');
-
 const logoutBtn=document.createElement('button');
 logoutBtn.className='btn btn-light';
 logoutBtn.textContent='خروج از حساب';
 logoutBtn.style.margin='12px 15px 0';
 logoutBtn.onclick=logout;
 $('adminMain').prepend(logoutBtn);
-
 updateAll();
 showPanel(false);
 refreshSession();
 </script>
-
 </body>
 </html>
