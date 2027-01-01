@@ -239,6 +239,7 @@ textarea{min-height:130px;resize:vertical}
  .container{margin-top:30px}
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -253,7 +254,20 @@ textarea{min-height:130px;resize:vertical}
  </div>
 </header>
 
-<main class="container">
+<section id="loginBox" class="container" style="max-width:460px;margin-top:28px">
+ <div class="card">
+  <h2 style="margin-top:0">ورود مدیر رصد نیوز</h2>
+  <p style="font-size:13px;color:var(--muted);line-height:2">برای دسترسی به پنل، با حساب مدیر وارد شوید.</p>
+  <form id="loginForm">
+   <div class="field"><label>ایمیل مدیر</label><input id="loginEmail" type="email" autocomplete="username" required></div>
+   <div class="field"><label>رمز عبور</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+   <button class="btn btn-primary" type="submit">ورود به پنل</button>
+  </form>
+  <p id="loginMessage" style="font-size:12px;color:#c45b5b;line-height:2"></p>
+ </div>
+</section>
+
+<main class="container hidden" id="adminMain">
 
  <div class="page-heading">
   <h2 id="pageTitle">داشبورد</h2>
@@ -319,6 +333,13 @@ textarea{min-height:130px;resize:vertical}
      <input id="newsImage" type="url" placeholder="https://...">
     </div>
     <div class="field">
+     <label>وضعیت انتشار</label>
+     <select id="newsStatus">
+      <option value="draft">پیش‌نویس</option>
+      <option value="published">منتشرشده</option>
+     </select>
+    </div>
+    <div class="field">
      <label>متن خبر</label>
      <textarea id="newsBody" required placeholder="متن کامل خبر..."></textarea>
     </div>
@@ -348,6 +369,23 @@ textarea{min-height:130px;resize:vertical}
     <div class="field">
      <label>لینک مقصد</label>
      <input id="adsLink" type="url" placeholder="https://...">
+    </div>
+    <div class="field">
+     <label>محل نمایش تبلیغ</label>
+     <select id="adsPlacement">
+      <option value="top">بالای صفحه</option>
+      <option value="middle">بین خبرها</option>
+      <option value="popup">پنجره شناور</option>
+      <option value="bottom">پایین صفحه</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>شروع نمایش (اختیاری)</label>
+     <input id="adsStarts" type="datetime-local">
+    </div>
+    <div class="field">
+     <label>پایان نمایش (اختیاری)</label>
+     <input id="adsEnds" type="datetime-local">
     </div>
     <div class="actions">
      <button class="btn btn-primary">ذخیره تبلیغ</button>
@@ -429,7 +467,7 @@ textarea{min-height:130px;resize:vertical}
 
 </main>
 
-<nav class="bottom-nav">
+<nav class="bottom-nav hidden" id="adminNav">
  <button class="nav-btn active" data-page="dashboard" onclick="openPage('dashboard')">
   <span class="icon">▦</span><span>داشبورد</span>
  </button>
@@ -449,68 +487,123 @@ textarea{min-height:130px;resize:vertical}
 
 <div class="toast" id="toast"></div>
 <script>
-const STORAGE_KEY='rasad_news_admin_v3';
+const SUPABASE_URL='https://vqolhfwocflxbpjxxhty.supabase.co';
+const SUPABASE_KEY='sb_publishable_TGTUvPHqwHVxFkmMwugS4w_s7Jh9eek';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const defaults={
+let data={
  news:[],
  ads:[],
- categories:['سیاسی','اقتصادی','ورزشی','فرهنگی','اجتماعی','فناوری'],
+ categories:[],
  announcements:[],
- settings:{
-  siteName:'رصد نیوز',
-  siteEmail:'mahyar13897@gmail.com',
-  sitePhone:'09331247460'
- }
+ settings:{siteName:'رصد نیوز',siteEmail:'',sitePhone:''}
 };
-
-let data=loadData();
-let currentPage='dashboard';
-let pageStack=[];
-
-function loadData(){
- try{
-  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if(saved){
-   return {
-    ...defaults,
-    ...saved,
-    settings:{...defaults.settings,...saved.settings}
-   };
-  }
- }catch(e){}
- return JSON.parse(JSON.stringify(defaults));
-}
-
-function saveData(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
- updateAll();
-}
-
-function uid(){
- return Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-}
+let currentPage='dashboard',pageStack=[];
+const $=id=>document.getElementById(id);
 
 function toast(message){
- const el=document.getElementById('toast');
+ const el=$('toast');
  el.textContent=message;
  el.style.display='block';
  clearTimeout(window.toastTimer);
  window.toastTimer=setTimeout(()=>el.style.display='none',2300);
 }
+function safe(v){
+ return String(v??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+function dateFa(v){return v?new Date(v).toLocaleString('fa-IR'):'—'}
+function showPanel(on){
+ $('loginBox').classList.toggle('hidden',on);
+ $('adminMain').classList.toggle('hidden',!on);
+ $('adminNav').classList.toggle('hidden',!on);
+}
+async function verifyAdmin(user){
+ const {data:row,error}=await db.from('admin_users')
+  .select('user_id').eq('user_id',user.id).maybeSingle();
+ if(error)throw error;
+ return !!row;
+}
+async function loadAll(){
+ const [n,a,c]=await Promise.all([
+  db.from('news').select('*').order('created_at',{ascending:false}),
+  db.from('ads').select('*').order('created_at',{ascending:false}),
+  db.from('categories').select('*').order('name',{ascending:true})
+ ]);
+ for(const r of [n,a,c])if(r.error)throw r.error;
 
-function openPage(page,remember=true){
- if(!document.getElementById(page+'Page'))return;
- if(remember && currentPage!==page)pageStack.push(currentPage);
- currentPage=page;
-
- document.querySelectorAll('main section').forEach(el=>el.classList.add('hidden'));
- document.getElementById(page+'Page').classList.remove('hidden');
-
- document.querySelectorAll('.nav-btn').forEach(btn=>{
-  btn.classList.toggle('active',btn.dataset.page===page);
+ data.news=(n.data||[]).map(x=>({
+  ...x,
+  category:(c.data||[]).find(z=>z.id===x.category_id)?.name||'بدون دسته',
+  body:x.content||'',
+  image:x.image_url||'',
+  date:dateFa(x.published_at||x.created_at)
+ }));
+ data.ads=(a.data||[]).map(x=>({
+  ...x,image:x.image_url||'',link:x.target_url||''
+ }));
+ data.categories=c.data||[];
+ updateAll();
+}
+async function refreshSession(){
+ try{
+  const {data:{session}}=await db.auth.getSession();
+  if(!session){showPanel(false);return}
+  if(!(await verifyAdmin(session.user))){
+   await db.auth.signOut();
+   showPanel(false);
+   $('loginMessage').textContent='این حساب دسترسی مدیر ندارد.';
+   return;
+  }
+  showPanel(true);
+  await loadAll();
+ }catch(e){
+  showPanel(false);
+  $('loginMessage').textContent='خطا در اتصال: '+e.message;
+ }
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ $('loginMessage').textContent='در حال ورود...';
+ const {data:res,error}=await db.auth.signInWithPassword({
+  email:$('loginEmail').value.trim(),
+  password:$('loginPassword').value
  });
-
- const titles={
+ if(error){
+  $('loginMessage').textContent='ورود ناموفق: '+error.message;
+  return;
+ }
+ try{
+  if(!(await verifyAdmin(res.user))){
+   await db.auth.signOut();
+   $('loginMessage').textContent='این حساب در فهرست مدیران نیست.';
+   return;
+  }
+  showPanel(true);
+  $('loginMessage').textContent='';
+  await loadAll();
+  toast('ورود موفق بود');
+ }catch(err){
+  $('loginMessage').textContent='خطا: '+err.message;
+ }
+});
+async function logout(){
+ await db.auth.signOut();
+ showPanel(false);
+ $('loginForm').reset();
+ toast('خارج شدید');
+}
+ function openPage(page,remember=true){
+ if(!$(`${page}Page`))return;
+ if(remember&&currentPage!==page)pageStack.push(currentPage);
+ currentPage=page;
+ document.querySelectorAll('main section').forEach(el=>el.classList.add('hidden'));
+ $(`${page}Page`).classList.remove('hidden');
+ document.querySelectorAll('.nav-btn').forEach(b=>
+  b.classList.toggle('active',b.dataset.page===page)
+ );
+ const t={
   dashboard:'داشبورد',
   news:'مدیریت اخبار',
   ads:'مدیریت تبلیغات',
@@ -518,31 +611,16 @@ function openPage(page,remember=true){
   announcements:'اطلاعیه‌ها',
   settings:'تنظیمات'
  };
-
- document.getElementById('pageTitle').textContent=titles[page]||'رصد نیوز';
+ $('pageTitle').textContent=t[page]||'رصد نیوز';
  updateAll();
  window.scrollTo({top:0,behavior:'smooth'});
 }
-
-function goBack(){
- if(pageStack.length){
-  const previous=pageStack.pop();
-  openPage(previous,false);
- }else{
-  openPage('dashboard',false);
- }
-}
-
-window.addEventListener('popstate',()=>{
- goBack();
-});
-
+function goBack(){openPage(pageStack.pop()||'dashboard',false)}
 function updateAll(){
- document.getElementById('newsCount').textContent=data.news.length;
- document.getElementById('adsCount').textContent=data.ads.length;
- document.getElementById('catCount').textContent=data.categories.length;
- document.getElementById('noticeCount').textContent=data.announcements.length;
-
+ $('newsCount').textContent=data.news.length;
+ $('adsCount').textContent=data.ads.length;
+ $('catCount').textContent=data.categories.length;
+ $('noticeCount').textContent=data.announcements.length;
  renderNews();
  renderAds();
  renderCategories();
@@ -550,294 +628,224 @@ function updateAll(){
  renderDashboard();
  renderCategorySelect();
 }
-
-function safe(text){
- return String(text??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-    "'":'&#39;'
- }[c]));
-}
-
 function renderDashboard(){
- const box=document.getElementById('dashboardNews');
- const list=data.news.slice().reverse().slice(0,4);
- box.innerHTML=list.length?list.map(n=>`
+ const box=$('dashboardNews');
+ box.innerHTML=data.news.slice(0,4).map(n=>`
  <div class="item">
   <h3>${safe(n.title)}</h3>
   <p>${safe(n.category)} · ${safe(n.date)}</p>
- </div>`).join(''):'<div class="card empty">هنوز خبری ثبت نشده است.</div>';
+ </div>`).join('')||
+ '<div class="card empty">هنوز خبری ثبت نشده است.</div>';
 }
-
 function renderNews(){
- const box=document.getElementById('newsList');
- box.innerHTML=data.news.length?data.news.slice().reverse().map(n=>`
+ $('newsList').innerHTML=data.news.map(n=>`
  <div class="item">
   <h3>${safe(n.title)}</h3>
-  <p>${safe(n.category)} · ${safe(n.date)}</p>
-  <p>${safe(n.body.slice(0,180))}</p>
+  <p>${safe(n.category)} · ${safe(n.date)} · ${safe(n.status)}</p>
+  <p>${safe((n.body||'').slice(0,180))}</p>
   <div class="item-actions">
    <button class="btn btn-light" onclick="editNews('${n.id}')">ویرایش</button>
    <button class="btn btn-danger" onclick="deleteNews('${n.id}')">حذف</button>
   </div>
- </div>`).join(''):'<div class="card empty">خبری ثبت نشده است.</div>';
+ </div>`).join('')||'<div class="card empty">خبری ثبت نشده است.</div>';
 }
-
 function renderCategorySelect(){
- const select=document.getElementById('newsCategory');
- if(!select)return;
- const old=select.value;
- select.innerHTML=data.categories.map(c=>
- `<option value="${safe(c)}">${safe(c)}</option>`).join('');
- if(data.categories.includes(old))select.value=old;
+ const el=$('newsCategory');
+ if(!el)return;
+ const old=el.value;
+ el.innerHTML=data.categories.map(c=>
+  `<option value="${c.id}">${safe(c.name)}</option>`
+ ).join('');
+ if(data.categories.some(c=>String(c.id)===old))el.value=old;
 }
-
 function resetNewsForm(){
- document.getElementById('newsForm').reset();
- document.getElementById('newsEditId').value='';
- document.getElementById('newsFormTitle').textContent='انتشار خبر جدید';
+ $('newsForm').reset();
+ $('newsEditId').value='';
+ $('newsFormTitle').textContent='انتشار خبر جدید';
 }
-
-document.getElementById('newsForm').addEventListener('submit',e=>{
+$('newsForm').addEventListener('submit',async e=>{
  e.preventDefault();
- const id=document.getElementById('newsEditId').value;
- const item={
-  id:id||uid(),
-  title:document.getElementById('newsTitle').value.trim(),
-  category:document.getElementById('newsCategory').value,
-  image:document.getElementById('newsImage').value.trim(),
-  body:document.getElementById('newsBody').value.trim(),
-  date:new Date().toLocaleString('fa-IR')
+ const id=$('newsEditId').value;
+ const payload={
+  title:$('newsTitle').value.trim(),
+  content:$('newsBody').value.trim(),
+  image_url:$('newsImage').value.trim()||null,
+  category_id:$('newsCategory').value?Number($('newsCategory').value):null,
+  status:$('newsStatus').value,
+  published_at:$('newsStatus').value==='published'?new Date().toISOString():null,
+  updated_at:new Date().toISOString()
  };
- if(id){
-  const index=data.news.findIndex(n=>n.id===id);
-  if(index!==-1)data.news[index]=item;
-  toast('خبر ویرایش شد');
- }else{
-  data.news.push(item);
-  toast('خبر ذخیره شد');
- }
- resetNewsForm();
- saveData();
+ try{
+  let q=id?
+   db.from('news').update(payload).eq('id',Number(id)):
+   db.from('news').insert(payload);
+  const {error}=await q;
+  if(error)throw error;
+  resetNewsForm();
+  await loadAll();
+  toast('خبر در دیتابیس ذخیره شد');
+ }catch(err){toast('خطا در ذخیره خبر: '+err.message)}
 });
-
 function editNews(id){
- const n=data.news.find(x=>x.id===id);
+ const n=data.news.find(x=>String(x.id)===String(id));
  if(!n)return;
  openPage('news');
- document.getElementById('newsEditId').value=n.id;
- document.getElementById('newsTitle').value=n.title;
- document.getElementById('newsCategory').value=n.category;
- document.getElementById('newsImage').value=n.image||'';
- document.getElementById('newsBody').value=n.body;
- document.getElementById('newsFormTitle').textContent='ویرایش خبر';
- window.scrollTo({top:0,behavior:'smooth'});
+ $('newsEditId').value=n.id;
+ $('newsTitle').value=n.title;
+ $('newsCategory').value=n.category_id??'';
+ $('newsImage').value=n.image||'';
+ $('newsBody').value=n.body||'';
+ $('newsStatus').value=n.status||'draft';
+ $('newsFormTitle').textContent='ویرایش خبر';
 }
-
-function deleteNews(id){
+async function deleteNews(id){
  if(!confirm('این خبر حذف شود؟'))return;
- data.news=data.news.filter(n=>n.id!==id);
- saveData();
+ const {error}=await db.from('news').delete().eq('id',Number(id));
+ if(error){toast('خطا: '+error.message);return}
+ await loadAll();
  toast('خبر حذف شد');
 }
-
 function resetAdsForm(){
- document.getElementById('adsForm').reset();
- document.getElementById('adsEditId').value='';
- document.getElementById('adsFormTitle').textContent='ثبت تبلیغ جدید';
+ $('adsForm').reset();
+ $('adsEditId').value='';
+ $('adsFormTitle').textContent='ثبت تبلیغ جدید';
 }
-
-document.getElementById('adsForm').addEventListener('submit',e=>{
+$('adsForm').addEventListener('submit',async e=>{
  e.preventDefault();
- const id=document.getElementById('adsEditId').value;
- const item={
-  id:id||uid(),
-  title:document.getElementById('adsTitle').value.trim(),
-  image:document.getElementById('adsImage').value.trim(),
-  link:document.getElementById('adsLink').value.trim()
+ const id=$('adsEditId').value;
+ const payload={
+  title:$('adsTitle').value.trim(),
+  image_url:$('adsImage').value.trim()||null,
+  target_url:$('adsLink').value.trim()||null,
+  placement:$('adsPlacement').value,
+  is_active:true,
+  starts_at:$('adsStarts').value?new Date($('adsStarts').value).toISOString():null,
+  ends_at:$('adsEnds').value?new Date($('adsEnds').value).toISOString():null
  };
- if(id){
-  const i=data.ads.findIndex(a=>a.id===id);
-  if(i!==-1)data.ads[i]=item;
- }else data.ads.push(item);
- resetAdsForm();
- saveData();
- toast('تبلیغ ذخیره شد');
+ try{
+  const {error}=id?
+   await db.from('ads').update(payload).eq('id',Number(id)):
+   await db.from('ads').insert(payload);
+  if(error)throw error;
+  resetAdsForm();
+  await loadAll();
+  toast('تبلیغ در دیتابیس ذخیره شد');
+ }catch(err){toast('خطا در ذخیره تبلیغ: '+err.message)}
 });
-
 function renderAds(){
- const box=document.getElementById('adsList');
- box.innerHTML=data.ads.length?data.ads.map(a=>`
+ $('adsList').innerHTML=data.ads.map(a=>`
  <div class="item">
   <h3>${safe(a.title)}</h3>
+  <p>محل نمایش: ${safe(a.placement)} · ${a.is_active?'فعال':'غیرفعال'}</p>
   <p>${safe(a.link||'بدون لینک مقصد')}</p>
   <div class="item-actions">
    <button class="btn btn-light" onclick="editAd('${a.id}')">ویرایش</button>
    <button class="btn btn-danger" onclick="deleteAd('${a.id}')">حذف</button>
   </div>
- </div>`).join(''):'<div class="card empty">تبلیغی ثبت نشده است.</div>';
+ </div>`).join('')||'<div class="card empty">تبلیغی ثبت نشده است.</div>';
 }
-
 function editAd(id){
- const a=data.ads.find(x=>x.id===id);
+ const a=data.ads.find(x=>String(x.id)===String(id));
  if(!a)return;
  openPage('ads');
- document.getElementById('adsEditId').value=a.id;
- document.getElementById('adsTitle').value=a.title;
- document.getElementById('adsImage').value=a.image;
- document.getElementById('adsLink').value=a.link;
- document.getElementById('adsFormTitle').textContent='ویرایش تبلیغ';
+ $('adsEditId').value=a.id;
+ $('adsTitle').value=a.title;
+ $('adsImage').value=a.image||'';
+ $('adsLink').value=a.link||'';
+ $('adsPlacement').value=a.placement||'top';
+ $('adsStarts').value=a.starts_at?new Date(a.starts_at).toISOString().slice(0,16):'';
+ $('adsEnds').value=a.ends_at?new Date(a.ends_at).toISOString().slice(0,16):'';
+ $('adsFormTitle').textContent='ویرایش تبلیغ';
 }
-
-function deleteAd(id){
+async function deleteAd(id){
  if(!confirm('این تبلیغ حذف شود؟'))return;
- data.ads=data.ads.filter(a=>a.id!==id);
- saveData();
+ const {error}=await db.from('ads').delete().eq('id',Number(id));
+ if(error){toast('خطا: '+error.message);return}
+ await loadAll();
  toast('تبلیغ حذف شد');
 }
-
-document.getElementById('categoryForm').addEventListener('submit',e=>{
+$('categoryForm').addEventListener('submit',async e=>{
  e.preventDefault();
- const name=document.getElementById('categoryName').value.trim();
+ const name=$('categoryName').value.trim();
  if(!name)return;
- if(data.categories.includes(name)){
-  toast('این دسته‌بندی وجود دارد');
-  return;
- }
- data.categories.push(name);
+ const slug=name.toLowerCase().replace(/\s+/g,'-');
+ const {error}=await db.from('categories').insert({name,slug});
+ if(error){toast('خطا: '+error.message);return}
  e.target.reset();
- saveData();
- toast('دسته‌بندی اضافه شد');
+ await loadAll();
+ toast('دسته‌بندی ذخیره شد');
 });
-
 function renderCategories(){
- const box=document.getElementById('categoryList');
- box.innerHTML=data.categories.map(c=>`
+ $('categoryList').innerHTML=data.categories.map(c=>`
  <div class="item" style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-  <strong>${safe(c)}</strong>
-  <button class="btn btn-danger" onclick="deleteCategory('${safe(c)}')">حذف</button>
- </div>`).join('');
+  <strong>${safe(c.name)}</strong>
+  <button class="btn btn-danger" onclick="deleteCategory('${c.id}')">حذف</button>
+ </div>`).join('')||'<div class="card empty">دسته‌بندی‌ای وجود ندارد.</div>';
 }
-
-function deleteCategory(name){
+async function deleteCategory(id){
  if(!confirm('دسته‌بندی حذف شود؟'))return;
- if(data.news.some(n=>n.category===name)){
-  toast('ابتدا اخبار این دسته را تغییر دهید');
-  return;
- }
- data.categories=data.categories.filter(c=>c!==name);
- saveData();
+ const {error}=await db.from('categories').delete().eq('id',Number(id));
+ if(error){toast('خطا: '+error.message);return}
+ await loadAll();
  toast('دسته‌بندی حذف شد');
 }
 
-document.getElementById('noticeForm').addEventListener('submit',e=>{
+// اطلاعیه‌ها فعلاً فقط در همین مرورگر ذخیره می‌شوند.
+const NOTICE_KEY='rasad_local_notices';
+try{
+ data.announcements=JSON.parse(localStorage.getItem(NOTICE_KEY)||'[]');
+}catch{}
+$('noticeForm').addEventListener('submit',e=>{
  e.preventDefault();
- const id=document.getElementById('noticeEditId').value;
+ const id=$('noticeEditId').value;
  const item={
-  id:id||uid(),
-  title:document.getElementById('noticeTitle').value.trim(),
-  body:document.getElementById('noticeBody').value.trim(),
-  date:new Date().toLocaleString('fa-IR')
+  id:id||Date.now().toString(),
+  title:$('noticeTitle').value.trim(),
+  body:$('noticeBody').value.trim()
  };
  if(id){
-  const i=data.announcements.findIndex(n=>n.id===id);
-  if(i!==-1)data.announcements[i]=item;
+  const i=data.announcements.findIndex(x=>x.id===id);
+  if(i>=0)data.announcements[i]=item;
  }else data.announcements.push(item);
+ localStorage.setItem(NOTICE_KEY,JSON.stringify(data.announcements));
  e.target.reset();
- document.getElementById('noticeEditId').value='';
- document.getElementById('noticeFormTitle').textContent='ثبت اطلاعیه جدید';
- saveData();
- toast('اطلاعیه ذخیره شد');
+ $('noticeEditId').value='';
+ renderAnnouncements();
+ toast('اطلاعیه فقط در این مرورگر ذخیره شد');
 });
-
 function renderAnnouncements(){
- const box=document.getElementById('noticeList');
- box.innerHTML=data.announcements.length?
- data.announcements.slice().reverse().map(n=>`
+ $('noticeList').innerHTML=data.announcements.map(n=>`
  <div class="item">
   <h3>${safe(n.title)}</h3>
   <p>${safe(n.body)}</p>
   <div class="item-actions">
-   <button class="btn btn-light" onclick="editNotice('${n.id}')">ویرایش</button>
    <button class="btn btn-danger" onclick="deleteNotice('${n.id}')">حذف</button>
   </div>
- </div>`).join(''):'<div class="card empty">اطلاعیه‌ای ثبت نشده است.</div>';
+ </div>`).join('')||'<div class="card empty">اطلاعیه‌ای ثبت نشده است.</div>';
 }
-
-function editNotice(id){
- const n=data.announcements.find(x=>x.id===id);
- if(!n)return;
- openPage('announcements');
- document.getElementById('noticeEditId').value=n.id;
- document.getElementById('noticeTitle').value=n.title;
- document.getElementById('noticeBody').value=n.body;
- document.getElementById('noticeFormTitle').textContent='ویرایش اطلاعیه';
-}
-
 function deleteNotice(id){
- if(!confirm('اطلاعیه حذف شود؟'))return;
  data.announcements=data.announcements.filter(n=>n.id!==id);
- saveData();
+ localStorage.setItem(NOTICE_KEY,JSON.stringify(data.announcements));
+ renderAnnouncements();
  toast('اطلاعیه حذف شد');
 }
-
-document.getElementById('settingsForm').addEventListener('submit',e=>{
+$('settingsForm').addEventListener('submit',e=>{
  e.preventDefault();
- data.settings={
-  siteName:document.getElementById('siteName').value,
-  siteEmail:document.getElementById('siteEmail').value,
-  sitePhone:document.getElementById('sitePhone').value
- };
- saveData();
- toast('تنظیمات ذخیره شد');
+ toast('تنظیمات تماس هنوز به جدول تنظیمات متصل نیست');
 });
+$('todayDate').textContent=new Date().toLocaleDateString('fa-IR');
 
-function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
- a.href=url;
- a.download='rasad-news-backup.json';
- a.click();
- URL.revokeObjectURL(url);
- toast('نسخه پشتیبان آماده شد');
-}
-
-document.getElementById('importFile').addEventListener('change',async e=>{
- const file=e.target.files[0];
- if(!file)return;
- try{
-  const imported=JSON.parse(await file.text());
-  if(!imported||!Array.isArray(imported.news)||!Array.isArray(imported.categories)){
-   throw new Error('invalid');
-  }
-  if(!confirm('اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟'))return;
-  data={
-   ...defaults,
-   ...imported,
-   settings:{...defaults.settings,...imported.settings}
-  };
-  saveData();
-  toast('اطلاعات بازیابی شد');
- }catch(err){
-  toast('فایل پشتیبان معتبر نیست');
- }
- e.target.value='';
-});
-
-document.getElementById('siteName').value=data.settings.siteName;
-document.getElementById('siteEmail').value=data.settings.siteEmail;
-document.getElementById('sitePhone').value=data.settings.sitePhone;
-
-document.getElementById('todayDate').textContent=
- new Date().toLocaleDateString('fa-IR');
+const logoutBtn=document.createElement('button');
+logoutBtn.className='btn btn-light';
+logoutBtn.textContent='خروج از حساب';
+logoutBtn.style.margin='12px 15px 0';
+logoutBtn.onclick=logout;
+$('adminMain').prepend(logoutBtn);
 
 updateAll();
-openPage('dashboard',false);
+showPanel(false);
+refreshSession();
 </script>
 
 </body>
 </html>
-  
